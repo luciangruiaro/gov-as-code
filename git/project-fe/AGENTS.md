@@ -16,7 +16,7 @@ npm test         # tokens match project-gov's, no raw colours, dependencies with
 - The page has three states: loading, the message, and an error with "Try again".
 
 ## Governance
-Governed by `project-gov` (cloned beside this repository, in `../project-gov`), at commit `97fa3f6` on `ciklum-devtalks-2026`.
+Governed by `project-gov` (cloned beside this repository, in `../project-gov`), at commit `97fa3f6` on `wawtech-2026`.
 ADRs this repository keeps:
 - ADR-004: one job per repository, two contracts, a dependency budget, port 47101. Never talks to the database.
 - ADR-007: React on Vite, `react` and `react-dom` only, the UI kit as the only source of style, one page with three states, WCAG 2.2 AA.

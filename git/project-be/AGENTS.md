@@ -21,7 +21,7 @@ On macOS and Linux, use `python3` for `py -3.12` and `cp` for `copy`.
 CORS: only `ALLOWED_ORIGIN` (the web app) gets `Access-Control-Allow-Origin`.
 
 ## Governance
-Governed by `project-gov` (cloned beside this repository, in `../project-gov`), at commit `97fa3f6` on `ciklum-devtalks-2026`.
+Governed by `project-gov` (cloned beside this repository, in `../project-gov`), at commit `97fa3f6` on `wawtech-2026`.
 ADRs this repository keeps:
 - ADR-004: one job per repository, two contracts, a dependency budget, port 47102.
 - ADR-006: one endpoint, the standard library plus `psycopg` only, one CORS origin, configuration from the environment, read-only.

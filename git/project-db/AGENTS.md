@@ -15,7 +15,7 @@ Start again from an empty database: `docker compose down -v`, then `up -d`.
 - Secrets live only in `.env`.
 
 ## Governance
-Governed by `project-gov` (cloned beside this repository, in `../project-gov`), at commit `97fa3f6` on `ciklum-devtalks-2026`.
+Governed by `project-gov` (cloned beside this repository, in `../project-gov`), at commit `97fa3f6` on `wawtech-2026`.
 ADRs this repository keeps:
 - ADR-004: one job per repository, two contracts, a dependency budget, port 47103.
 - ADR-005: the official `postgres` image, append-only SQL, a read-only role for the API, credentials in `.env`.

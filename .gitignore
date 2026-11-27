@@ -21,7 +21,7 @@ __pycache__/
 /git/*
 !/git/README.md
 !/git/project-gov/
-# DevTalks demo: Hello World's three repositories, kept here as plain folders (git/README.md)
+# WAW Tech demo: Hello World's three repositories, kept here as plain folders (git/README.md)
 !/git/project-db/
 !/git/project-be/
 !/git/project-fe/
