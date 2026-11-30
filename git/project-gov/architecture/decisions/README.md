@@ -32,4 +32,5 @@ Generated from the ADRs' headers by `py -3.12 tools/architecture/adr_index.py`. 
 | [ADR-005](ADR-005-sample-hello-world-postgres.md) | SAMPLE: Postgres holds the greeting, and the schema is plain SQL | DRAFT | 2026-11-20 | FR-006, CFG-002, GR-002, NFR-006 |
 | [ADR-006](ADR-006-sample-hello-world-python-api.md) | SAMPLE: The API is one Python endpoint on the standard library | DRAFT | 2026-11-20 | FR-006, FR-007, NFR-006 |
 | [ADR-007](ADR-007-sample-hello-world-react-web.md) | SAMPLE: The web app is React on Vite, styled only by the UI kit | DRAFT | 2026-11-20 | FR-006, FR-007, NFR-003, NFR-005, NFR-006 |
+| [ADR-008](ADR-008-wawtech-brand-on-the-wawtech-branch.md) | The wawtech-2026 branch wears the WAWTech 2026 brand, through the same token names | DRAFT | 2026-11-27 | NFR-003, NFR-005 |
 <!-- ADR-INDEX:END -->

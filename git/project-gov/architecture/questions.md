@@ -7,6 +7,7 @@ Anything we state about the client's systems or the product that is **not yet co
 |---|---|---|---|---|---|
 | q1 | SAMPLE: Which identity provider does the organisation use, and does it support OpenID Connect with group claims? | FR-001, OI-001 | client IT lead | open | — |
 | q2 | SAMPLE: Does Hello World ever run outside developer machines, and does it then need sign-in first? | OI-003, FR-001 | client product owner | open | — |
+| q3 | NFR-005 names "the Prodigy Design System"; the `wawtech-2026` branch uses the WAWTech 2026 kit (ADR-008). Should the master PRD say "the project's UI kit" without naming a brand? | NFR-005 | client product owner | open | — |
 
 ## Assumptions
 | Id | Assumption | Requirements | Holds until | Status |

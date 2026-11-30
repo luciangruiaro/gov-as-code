@@ -11,3 +11,4 @@ The questions that need a decision, before they become ADRs. An entry is `open` 
 | adr-005 | SAMPLE: Where does Hello World's greeting live, and who owns the schema? | FR-006, CFG-002, GR-002, NFR-006 | partial | solution architect | [ADR-005](ADR-005-sample-hello-world-postgres.md) |
 | adr-006 | SAMPLE: What serves the greeting to the web app, and with what? | FR-006, FR-007, NFR-006 | partial | solution architect | [ADR-006](ADR-006-sample-hello-world-python-api.md) |
 | adr-007 | SAMPLE: How is the Hello World page built, and how does it follow the UI kit? | FR-006, FR-007, NFR-003, NFR-005, NFR-006 | partial | solution architect | [ADR-007](ADR-007-sample-hello-world-react-web.md) |
+| adr-008 | Which brand do the screens wear on the `wawtech-2026` branch, and how does it reach every page? | NFR-003, NFR-005 | partial | solution architect | [ADR-008](ADR-008-wawtech-brand-on-the-wawtech-branch.md) |
