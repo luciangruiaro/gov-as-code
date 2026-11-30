@@ -22,7 +22,9 @@ class UiKit(unittest.TestCase):
         self.dark = declarations(css.split(':root[data-theme="dark"]', 1)[1].split("@media", 1)[0])
 
     def test_light_tokens_match_the_css_variable_reference(self):
-        reference = self.md.split("## 9. CSS Variable Reference", 1)[1].split("### Superadmin SPA layout vars", 1)[0]
+        # Section 9 ends at the next top-level section (or at a kit's extra vars that are not in the CSS).
+        section = self.md.split("## 9. CSS Variable Reference", 1)[1]
+        reference = re.split(r"\n## |### Superadmin SPA layout vars", section, maxsplit=1)[0]
         expected = declarations(reference)
         self.assertTrue(expected, "section 9 has no declarations")
         for name, value in expected.items():

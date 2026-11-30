@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="The dev-* skills of this governance repository: the workflow that connects them, the catalog, recipes, and how to use and refresh them. Styled with the Prodigy Design System.">
   <title>Dev Skills guide</title>
-  <!-- Brand: the Prodigy Design System (resources/ui-kit/). Every colour, font, radius, shadow and duration below reads
+  <!-- Brand: the project's UI kit (resources/ui-kit/; WAWTech 2026 on this branch). Every colour, font, radius, shadow and duration below reads
        a token from prodigy-tokens.css, so a client kit that keeps the token names re-themes this page too. -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter+Tight:wght@500;600&display=swap">
   <link rel="stylesheet" href="../../resources/ui-kit/prodigy-tokens.css">
   <script>
     try {
@@ -21,7 +21,7 @@
     /* ---------- Page tokens: derived from the kit, never new colours ---------- */
     :root {
       color-scheme: light dark;
-      --on-primary: white;                          /* ui-kit 6.1: primary buttons carry white text */
+      --on-primary: white;                          /* ui-kit 6.1: white text on the violet primary (dark: see below) */
       --on-accent: var(--color-text-primary);       /* dark ink on the accent fill */
       --wf-flow: var(--color-primary);              /* delivery flow */
       --wf-program: var(--phase-synthesis);         /* program loop */
@@ -39,8 +39,9 @@
       --ink-brand: var(--color-primary);            /* brand-coloured text: links, skill names */
     }
     :root[data-theme="light"] { color-scheme: light; }
-    :root[data-theme="dark"] { color-scheme: dark; --on-accent: var(--color-bg-canvas); --ink-brand: var(--color-primary-strong); }
-    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --on-accent: var(--color-bg-canvas); --ink-brand: var(--color-primary-strong); } }
+    /* Dark: a light primary (WAWTech Lavender) carries dark ink, like the accent. */
+    :root[data-theme="dark"] { color-scheme: dark; --on-primary: var(--color-bg-canvas); --on-accent: var(--color-bg-canvas); --ink-brand: var(--color-primary-strong); }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --on-primary: var(--color-bg-canvas); --on-accent: var(--color-bg-canvas); --ink-brand: var(--color-primary-strong); } }
 
     /* ---------- Base ---------- */
     [hidden] { display: none !important; }

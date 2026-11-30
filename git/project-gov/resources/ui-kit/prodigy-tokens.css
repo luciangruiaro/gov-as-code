@@ -1,38 +1,42 @@
-/* Prodigy Design System: tokens for this repository's HTML pages (reports, dashboards, explainers).
+/* WAWTech 2026 UI kit: tokens for this repository's HTML pages (reports, dashboards, explainers) and the web app.
+   The WAWTech brand (Night canvas, mint, violet, magenta, IBM Plex) mapped onto the project's token names, so every
+   page that reads them re-themes without a change (ADR-008). The file keeps its old name for the same reason.
    Values come from ui-kit.md: section 1 (colours, light and dark) and section 9 (the CSS variable reference).
    They must stay equal to it; tests/test_ui_kit.py checks that. Fonts load from Google Fonts in the page (README).
-   Theme: light by default; dark with <html data-theme="dark">, or with the system setting unless data-theme="light". */
+   Theme: light by default; dark with <html data-theme="dark">, or with the system setting unless data-theme="light".
+   Dark is the brand's own stage (Night); light is derived from it for daytime screens. */
 
 :root {
-  /* Colours: light theme (ui-kit.md 1.1) */
-  --color-primary:            #001FBA;
-  --color-primary-strong:     #0820B3;
-  --color-accent:             #00FFBD;
-  --color-accent-soft:        #70E8C0;
-  --color-bg-canvas:          #f9fafb;
-  --color-bg-surface:         #ffffff;
-  --color-bg-surface-soft:    #f4f7ff;
-  --color-bg-tint:            #edf2ff;
-  --color-text-primary:       #0f173d;
-  --color-text-secondary:     #4e5d85;
-  --color-text-tertiary:      #6f7ca1;
-  --color-border-subtle:      #d8e0f2;
-  --color-border-strong:      #bcc9e8;
+  /* Colours: light theme (ui-kit.md 1.1), derived from the brand */
+  --color-primary:            #8236FB;
+  --color-primary-strong:     #461F95;
+  --color-accent:             #02FEB9;
+  --color-accent-soft:        #80FEDA;
+  --color-bg-canvas:          #FDFDFB;
+  --color-bg-surface:         #FFFFFF;
+  --color-bg-surface-soft:    #F6F2FE;
+  --color-bg-tint:            #EEE6FE;
+  --color-text-primary:       #0D021B;
+  --color-text-secondary:     #4F4366;
+  --color-text-tertiary:      #6E6582;
+  --color-border-subtle:      #E3DAF5;
+  --color-border-strong:      #C6B8EA;
 
-  /* Reasoning phase palette (ui-kit.md 8): contrasts on both canvases; also a categorical palette for charts */
-  --phase-planning:     #4F7FFF;
-  --phase-routing:      #00C9F0;
-  --phase-execution:    #00C896;
-  --phase-evaluation:   #F7A23B;
-  --phase-replan:       #F45B5B;
-  --phase-synthesis:    #7C5CFC;
+  /* Categorical palette (ui-kit.md 8): reads on both canvases; also the series colours for charts */
+  --phase-planning:     #655CFE;
+  --phase-routing:      #0093FC;
+  --phase-execution:    #00A87C;
+  --phase-evaluation:   #B05CFF;
+  --phase-replan:       #FF00AA;
+  --phase-synthesis:    #8236FB;
   --phase-conversation: var(--phase-execution);
   --phase-idle:         var(--color-text-tertiary);
 
   /* Typography (ui-kit.md 2) */
-  --font-body:    'Manrope', sans-serif;
-  --font-display: 'Sora', sans-serif;
-  --font-mono:    'JetBrains Mono', monospace;
+  --font-body:    'IBM Plex Sans', 'Segoe UI', Arial, sans-serif;
+  --font-display: 'IBM Plex Sans', 'Segoe UI', Arial, sans-serif;
+  --font-label:   'Inter Tight', 'IBM Plex Sans', Arial, sans-serif;
+  --font-mono:    'IBM Plex Mono', Consolas, monospace;
 
   --font-size-xs: 0.75rem;   /* 12px */
   --font-size-sm: 0.875rem;  /* 14px */
@@ -43,20 +47,23 @@
   --line-height-tight: 1.2;
   --line-height-copy:  1.6;
 
-  --letter-spacing-tight:  -0.02em;
-  --letter-spacing-normal:  0;
+  --letter-spacing-tight:  0;
+  --letter-spacing-normal: 0;
+  --letter-spacing-label:  0.08em;
 
-  /* Shadows, tinted with the brand primary (ui-kit.md 3) */
-  --shadow-brand-sm: 0 8px 20px rgba(0, 31, 186, 0.06);
-  --shadow-brand-md: 0 12px 32px rgba(0, 31, 186, 0.08);
-  --shadow-brand-lg: 0 20px 48px rgba(0, 31, 186, 0.12);
+  /* Shadows: none. The brand gets depth from colour blocks, never from shadows (ui-kit.md 3) */
+  --shadow-brand-sm: none;
+  --shadow-brand-md: none;
+  --shadow-brand-lg: none;
 
   /* Radius (ui-kit.md 4) */
   --radius-sm:  8px;
   --radius-md:  12px;
   --radius-lg:  16px;
   --radius-xl:  20px;
-  --radius-2xl: 24px;
+  --radius-2xl: 26px;
+  --radius-pill: 999px;
+  --radius-block: 0;
 
   /* Layout (ui-kit.md 5.2) */
   --layout-sidebar:           260px;
@@ -71,38 +78,38 @@
   --ease-expo:       cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Colours: dark theme (ui-kit.md 1.2) */
+/* Colours: dark theme (ui-kit.md 1.2), the brand's own stage */
 :root[data-theme="dark"] {
-  --color-primary:            #3b5bff;
-  --color-primary-strong:     #5a74ff;
-  --color-accent:             #00FFBD;
-  --color-accent-soft:        #1a6b52;
-  --color-bg-canvas:          #001528;
-  --color-bg-surface:         #0a2540;
-  --color-bg-surface-soft:    #0d2e4d;
-  --color-bg-tint:            #102a45;
-  --color-text-primary:       #ffffff;
-  --color-text-secondary:     #94a3c4;
-  --color-text-tertiary:      #6b7a9e;
-  --color-border-subtle:      #1c3a5c;
-  --color-border-strong:      #2a4f78;
+  --color-primary:            #A19CFE;
+  --color-primary-strong:     #D6C2FF;
+  --color-accent:             #02FEB9;
+  --color-accent-soft:        #06281F;
+  --color-bg-canvas:          #0D021B;
+  --color-bg-surface:         #000000;
+  --color-bg-surface-soft:    #1A0B36;
+  --color-bg-tint:            #271444;
+  --color-text-primary:       #FDFDFB;
+  --color-text-secondary:     #D8D8D8;
+  --color-text-tertiary:      #A5A5A5;
+  --color-border-subtle:      #3A2466;
+  --color-border-strong:      #4943B9;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --color-primary:            #3b5bff;
-    --color-primary-strong:     #5a74ff;
-    --color-accent:             #00FFBD;
-    --color-accent-soft:        #1a6b52;
-    --color-bg-canvas:          #001528;
-    --color-bg-surface:         #0a2540;
-    --color-bg-surface-soft:    #0d2e4d;
-    --color-bg-tint:            #102a45;
-    --color-text-primary:       #ffffff;
-    --color-text-secondary:     #94a3c4;
-    --color-text-tertiary:      #6b7a9e;
-    --color-border-subtle:      #1c3a5c;
-    --color-border-strong:      #2a4f78;
+    --color-primary:            #A19CFE;
+    --color-primary-strong:     #D6C2FF;
+    --color-accent:             #02FEB9;
+    --color-accent-soft:        #06281F;
+    --color-bg-canvas:          #0D021B;
+    --color-bg-surface:         #000000;
+    --color-bg-surface-soft:    #1A0B36;
+    --color-bg-tint:            #271444;
+    --color-text-primary:       #FDFDFB;
+    --color-text-secondary:     #D8D8D8;
+    --color-text-tertiary:      #A5A5A5;
+    --color-border-subtle:      #3A2466;
+    --color-border-strong:      #4943B9;
   }
 }
 
@@ -117,6 +124,7 @@ body {
 }
 h1, h2, h3 {
   font-family: var(--font-display);
+  font-weight: 500;
   line-height: var(--line-height-tight);
   letter-spacing: var(--letter-spacing-tight);
 }
