@@ -1,6 +1,6 @@
 # project-fe: Hello World's web app
 
-One page, React on Vite, styled only by the Prodigy Design System's tokens.
+One page, React on Vite, styled only by the UI kit's tokens (WAWTech 2026 on the `wawtech-2026` branch).
 
 ## Run
 ```

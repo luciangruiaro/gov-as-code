@@ -33,7 +33,7 @@ export default function App() {
             <button className="button" onClick={load}>Try again</button>
           </div>
         )}
-        <p className="footnote">Database → API → this page. Styled by the Prodigy Design System.</p>
+        <p className="footnote">Database → API → this page. Styled by the WAWTech 2026 UI kit.</p>
       </section>
       <ThemeToggle />
     </main>
