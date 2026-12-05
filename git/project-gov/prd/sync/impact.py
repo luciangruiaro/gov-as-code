@@ -14,8 +14,8 @@ Git is the time machine. After prd/sync/sync.py has rewritten the mirror, this s
 
 It prints a Markdown report. With --write it also starts the alignment worksheet,
 resources/audits/<date>_prd-adr-alignment.md: one question per changed id, with the decisions that cite it and blank
-Options, Recommendation and Answer lines for a person or an agent to fill in. The gov-adr skill then lands the
-answers in the decisions. This script never edits a decision: judgment stays with people.
+Options, Recommendation and Answer lines for a person or an agent to fill in. The answers are then landed in the
+decisions. This script never edits a decision: judgment stays with people.
 """
 from __future__ import annotations
 
@@ -173,7 +173,7 @@ def worksheet(found: list[Change], old_path: str | None, new_path: str, base: st
     lines = [f"# PRD → decisions alignment, {date}",
              "",
              f"> Started by `prd/sync/impact.py`, comparing {source} with the synced mirror `{new_path}`.",
-             "> Fill in every **Answer**, then land the answers in the decisions with the `gov-adr` skill. "
+             "> Fill in every **Answer**, then land the answers in the decisions. "
              "Keep this file once answered: it is the record of why the decisions moved.",
              "",
              "## Summary",
@@ -232,7 +232,7 @@ def main() -> int:
         AUDITS.mkdir(parents=True, exist_ok=True)
         target = free_name(args.date)
         target.write_text(worksheet(found, old_path, new_path, args.base, args.date), encoding="utf-8", newline="\n")
-        print(f"\nwrote:   {target.relative_to(ROOT).as_posix()} (fill in each Answer, then run the gov-adr skill)")
+        print(f"\nwrote:   {target.relative_to(ROOT).as_posix()} (fill in each Answer, then land them in the decisions)")
     return 0
 
 

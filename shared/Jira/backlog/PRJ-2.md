@@ -25,4 +25,4 @@ As a user, I sign in with my organisation account; the app keeps no passwords (F
 ## Comments
 _None._
 
-_Mirrored from Jira. Do not edit: run the gov-backlog-sync skill to refresh._
+_Mirrored from Jira. Do not edit: run tools/mirrors/backlog.py to refresh._

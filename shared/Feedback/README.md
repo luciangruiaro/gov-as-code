@@ -1,6 +1,6 @@
 # Feedback
 
-**Holds:** a **one-way mirror** of the feedback people send from inside the app. Every screen has a feedback button. The app stores each item in its own database, and `tools/mirrors/feedback.py` in the governance repo (the `gov-feedback-sync` skill) writes it here, so the whole team, and the daily digest, sees it without opening the app.
+**Holds:** a **one-way mirror** of the feedback people send from inside the app. Every screen has a feedback button. The app stores each item in its own database, and `tools/mirrors/feedback.py` in the governance repo writes it here, so the whole team, and the daily digest, sees it without opening the app.
 
 | Path | What |
 |---|---|

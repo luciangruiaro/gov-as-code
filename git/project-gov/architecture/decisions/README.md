@@ -1,6 +1,6 @@
 # Architectural decisions
 
-An ADR records one decision the code must obey: its context, the options weighed, the laws it sets and how we know they hold. Write a new one from [`_template.md`](_template.md) with the `gov-adr` skill, starting from an entry in the [ADR backlog](backlog.md) or an answered question in an alignment worksheet (`resources/audits/*_prd-adr-alignment.md`).
+An ADR records one decision the code must obey: its context, the options weighed, the laws it sets and how we know they hold. Write a new one from [`_template.md`](_template.md), starting from an entry in the [ADR backlog](backlog.md) or an answered question in an alignment worksheet (`resources/audits/*_prd-adr-alignment.md`).
 
 ## Rules
 1. **ADRs are vision.** An ADR reads the same whether the system is 10% or 100% built: no sprints, no deadlines, no file:line evidence.

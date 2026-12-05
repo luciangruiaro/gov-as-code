@@ -3,11 +3,11 @@
 The master PRD is a Word document on the shared drive, in `PRD/` ([`WORKSPACE.md`](../../WORKSPACE.md) section 5). The client reads, comments on and agrees it there. Its Markdown mirror sits in [`prd/`](../) under the Word file's own name with `.md`. Git keeps every synced version, so a diff shows exactly what changed. The mirror ends with a change log: one row per sync, with the date the Word file was saved, its version and what changed. The Word document stays the source: change it there, then sync. Never edit the mirror by hand.
 
 ```
-Word PRD (shared drive) ──sync.py──▶ prd/<name>.md ──git diff──▶ impact.py ──▶ alignment worksheet ──gov-adr──▶ ADRs
+Word PRD (shared drive) ──sync.py──▶ prd/<name>.md ──git diff──▶ impact.py ──▶ alignment worksheet ──answers──▶ ADRs
         people edit               deterministic         what moved      which decisions          people decide        the law
 ```
 
-When asked to sync the PRD, an agent follows these steps (the `gov-prd-sync` skill); so can a person. Run everything from the repository root. On macOS and Linux, use `python3` where this says `py -3.12`.
+When asked to sync the PRD, an agent follows these steps; so can a person. Run everything from the repository root. On macOS and Linux, use `python3` where this says `py -3.12`.
 
 ## 1. Convert
 ```
@@ -44,7 +44,7 @@ py -3.12 prd/sync/impact.py --base HEAD~1   # after the sync is committed: compa
 ```
 `impact.py` takes the mirror as committed at `--base` (default `HEAD`, the last committed sync) and compares it with the mirror on disk. It collects the requirement ids on changed lines (`[prd] id_pattern`: `FR-`, `NFR-`, `GR-`, `CFG-`, `SM-`, `TRG-`, `OI-`). It then lists every line in `architecture/` and `resources/work/` that cites them (`[prd] cited_in`). The script is deterministic and edits nothing.
 
-With `--write` it starts the **alignment worksheet**. Each changed id gets a question: *Before*, *After*, *Cited by*, *Decision needed*, *Options*, *Recommendation*, *Lands in* and a blank **Answer**. An agent may draft the Options and the Recommendation. Only the design authority writes an Answer. Once the questions are answered, the `gov-adr` skill lands them: it amends or supersedes ADRs, adds backlog entries, closes questions and proposes deviation rows. A sync itself changes only the mirror.
+With `--write` it starts the **alignment worksheet**. Each changed id gets a question: *Before*, *After*, *Cited by*, *Decision needed*, *Options*, *Recommendation*, *Lands in* and a blank **Answer**. An agent may draft the Options and the Recommendation. Only the design authority writes an Answer. Once the questions are answered, they are landed: ADRs amended or superseded, backlog entries added, questions closed and deviation rows proposed. A sync itself changes only the mirror.
 
 ## 5. Log and report
 Add the change-log row: `py -3.12 prd/sync/sync.py --log "…"`. Write one line on what changed, by id where there are ids, for example `FR-001 reworded; FR-005 added; OI-002 closed`. Then tell the user, in plain words:

@@ -24,4 +24,4 @@ Create the product repositories listed in the governance repo's `workspace.toml`
 ## Comments
 _None._
 
-_Mirrored from Jira. Do not edit: run the gov-backlog-sync skill to refresh._
+_Mirrored from Jira. Do not edit: run tools/mirrors/backlog.py to refresh._

@@ -10,7 +10,7 @@
 
 **Naming:** keep `(Master)` and the version `vN.N` in the file name. A new version in the name renames the mirror in Git, and its change log carries over.
 
-**Written by:** the client's product owner and the delivery team. **Read by:** `prd/sync/sync.py` (on request: the `gov-prd-sync` skill), and then everything in Git that cites a requirement id.
+**Written by:** the client's product owner and the delivery team. **Read by:** `prd/sync/sync.py` (on request: the steps in `prd/sync/SYNC.md`), and then everything in Git that cites a requirement id.
 
 **Rules:**
 - Edit here, never the mirror in Git.

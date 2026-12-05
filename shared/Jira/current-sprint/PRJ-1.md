@@ -25,4 +25,4 @@ As a requester, I submit a request with a title, a description and attachments, 
 ## Comments
 - 2026-01-14, backend engineer: API merged; the upload limit reads CFG-001 from configuration.
 
-_Mirrored from Jira. Do not edit: run the gov-backlog-sync skill to refresh._
+_Mirrored from Jira. Do not edit: run tools/mirrors/backlog.py to refresh._

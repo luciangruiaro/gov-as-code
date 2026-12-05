@@ -4,7 +4,7 @@ Reviews and audits, dated: `YYYY-MM-DD_slug.{md,html}`. A review that has severa
 
 | Kind | Written by |
 |---|---|
-| `*_prd-adr-alignment.md`: what a PRD change means for the decisions, question by question | `prd/sync/impact.py --write`, then people (the Answers) and `gov-adr` (landing them) |
+| `*_prd-adr-alignment.md`: what a PRD change means for the decisions, question by question | `prd/sync/impact.py --write`, then people (the Answers, and landing them) |
 | `*_architecture-review.md`: a design, diff or repository against the ratified ADRs | `dev-architecture-review` |
 | `*_spec-verify.md`: the code against the PRD or a plan, claim by claim | `dev-spec-verify` |
 | `*_doc-audit.md`: the documentation against the code | `dev-doc-audit` |

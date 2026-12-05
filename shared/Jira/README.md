@@ -12,7 +12,7 @@
 
 A ticket file opens with `# KEY-n: summary` and a Field/Value table (type, status, sprint, assignee role, points, epic, labels, parent, updated, link). Then come `## Description`, `## Acceptance criteria` and `## Comments`.
 
-**Written by:** `tools/mirrors/backlog.py` only (the `gov-backlog-sync` skill), on a schedule. It writes a file only when its content changed, so the drive's modified dates show what moved, and it removes files of tickets that left the project. **Read by:** the team, agents planning or verifying work, the daily digest.
+**Written by:** `tools/mirrors/backlog.py` only, on a schedule. It writes a file only when its content changed, so the drive's modified dates show what moved, and it removes files of tickets that left the project. **Read by:** the team, agents planning or verifying work, the daily digest.
 
 **Rules:**
 - Never edit these files: change the ticket, and the next pull rewrites it.
