@@ -6,9 +6,11 @@ from __future__ import annotations
 
 import contextlib
 import dataclasses
+import importlib.util
 import io
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -851,6 +853,26 @@ class Cli(unittest.TestCase):
         listed = subprocess.run([sys.executable, script, "sources"], cwd=ROOT.parent.parent, capture_output=True,
                                 encoding="utf-8")
         self.assertIn("Private: ask the owner for read access.", listed.stdout)
+
+
+NEW_PROJECT = ROOT.parents[1] / "new-project.py"
+
+
+@unittest.skipUnless(NEW_PROJECT.is_file(), "new-project.py exists only in the governance-as-code skeleton")
+class Bootstrap(unittest.TestCase):
+    def test_personal_files_stay_out_of_a_new_project(self):  # final review: sources.local.toml was copied
+        spec = importlib.util.spec_from_file_location("new_project", NEW_PROJECT)
+        bootstrap = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(bootstrap)
+        with tempfile.TemporaryDirectory() as tmp:
+            src, dst = Path(tmp) / "src", Path(tmp) / "dst"
+            for rel in ("resources/skills/sources.toml", "resources/skills/sources.local.toml", "CLAUDE.local.md",
+                        ".vscode/settings.json", "resources/skills/skillkit/__init__.py"):
+                (src / rel).parent.mkdir(parents=True, exist_ok=True)
+                (src / rel).write_text("x", encoding="utf-8")
+            shutil.copytree(src, dst, ignore=bootstrap.skip)
+            copied = sorted(p.relative_to(dst).as_posix() for p in dst.rglob("*") if p.is_file())
+            self.assertEqual(copied, ["resources/skills/skillkit/__init__.py", "resources/skills/sources.toml"])
 
 
 class TrustReview(SourceCase):

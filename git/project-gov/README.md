@@ -13,7 +13,7 @@ We version the code that defines our software, but the decisions, requirements a
 | Deviations | `architecture/deviations/README.md` | Where code departs from a ratified ADR, with an exit condition. |
 | Questions | `architecture/questions.md` | Unconfirmed claims carry a `q…` or `a…` id. |
 | The map | `WORKSPACE.md` + `shared/INDEX.md` | Current state only; the tree and the index are generated. |
-| Skills | `.agents/skills/` (`gov-*` and `dev-*`) | One set for every agent tool. The `dev-*` workflow has a visual guide: [`skills-guide.html`](.agents/skills/skills-guide.html). |
+| Skills | `resources/skills/` (trusted sources and their installer) | None committed: each developer installs them from pinned sources into their agents' folders. |
 | Code graphs | `graphify-out/` and `.gitnexus/` in each repository, refreshed by `tools/repos/scan.py` | Agents ask the graph before they read the code. |
 | Working material | `resources/work/` (brainstorms, plans, debug), `resources/audits/` | Dated, never deleted; superseded with a banner. |
 
@@ -27,7 +27,7 @@ We version the code that defines our software, but the decisions, requirements a
 ```
 py -3.12 --version                      # Python 3.12 or newer; pandoc 3+ for the PRD sync; git
 copy .env.example .env                  # then fill in what you use (cp on macOS/Linux)
-py -3.12 tools/skills/link.py           # Claude Code only: link the shared skills into .claude/skills/
+py -3.12 resources/skills/skills.py setup   # choose and install the skills (resources/skills/README.md)
 py -3.12 -m unittest discover -s tests  # everything green
 ```
 Link the shared drive in beside `git/` (WORKSPACE.md section 5), then `py -3.12 prd/sync/sync.py --check`.
@@ -35,5 +35,5 @@ Link the shared drive in beside `git/` (WORKSPACE.md section 5), then `py -3.12 
 ## Status
 | Part | State |
 |---|---|
-| PRD sync (`sync.py`), PRD impact (`impact.py`), ADR index, workspace index, code-graph scan (Graphify, GitNexus), skill linker, upstream skill sync, digest collector, chat sender (Google Chat webhooks) | Implemented and tested |
+| PRD sync (`sync.py`), PRD impact (`impact.py`), ADR index, workspace index, code-graph scan (Graphify, GitNexus), skills installer (`resources/skills/skills.py`), digest collector, chat sender (Google Chat webhooks) | Implemented and tested |
 | Backlog pull, feedback pull, code sync, dashboard | Stubs with full contracts in their docstrings (`tools/README.md`): implement per project |

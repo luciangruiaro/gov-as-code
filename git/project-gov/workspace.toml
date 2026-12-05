@@ -22,10 +22,6 @@ cited_in = ["architecture/**/*.md", "resources/work/**/*.md"]
 # Generated files that repeat citations (the ADR index), so a changed id is not reported twice.
 not_cited_in = ["architecture/decisions/README.md"]
 
-[skills]
-# Upstream of the generic dev-* skills: a local checkout or a git URL. tools/skills/sync_upstream.py copies from it.
-upstream = "https://github.com/luciangruiaro/dev-skills.git"
-
 # Product repositories, cloned next to this one in ../ (the workspace's git/ folder).
 # tools/repos/sync.py keeps them current; the daily digest reads their commits.
 [[repo]]

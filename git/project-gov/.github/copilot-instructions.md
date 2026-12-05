@@ -1,6 +1,6 @@
 # Copilot instructions for project-gov
 
-Read [`AGENTS.md`](../AGENTS.md) first: it is canonical for every agent, and it lists the skills in `.agents/skills/` and where their output lands. The hard rules are repeated here so they are always loaded. `tests/test_agent_files.py` keeps the two copies identical.
+Read [`AGENTS.md`](../AGENTS.md) first: it is canonical for every agent, and it says where skills come from (`resources/skills/`) and where their output lands. The hard rules are repeated here so they are always loaded. `tests/test_agent_files.py` keeps the two copies identical.
 
 <!-- HARD-RULES:BEGIN -->
 ## Hard rules

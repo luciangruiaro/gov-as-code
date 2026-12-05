@@ -22,7 +22,7 @@ __pycache__/
 !/git/README.md
 !/git/project-gov/
 
-# Claude Code's local folders: skill links made by tools/skills/link.py, GitNexus's installed skills, settings
+# Claude Code's local folders: skill links made by resources/skills/skills.py, GitNexus's installed skills, settings
 /.claude/
 /git/project-gov/.claude/
 

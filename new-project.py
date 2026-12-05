@@ -10,7 +10,7 @@ What it does:
    - With --shared, into that existing drive folder, adding only the files that are missing, then links it into the
      workspace as <dest>/<shared-name> (a junction on Windows, a symlink elsewhere).
    - Without --shared, as a plain folder <dest>/<shared-name>.
-2. Copies git/project-gov/ to <dest>/git/<slug>-gov/ (without .claude/, caches or .env).
+2. Copies git/project-gov/ to <dest>/git/<slug>-gov/ (without .claude/, caches, .env or *.local.* files).
 3. Drops the sample content, unless --keep-samples is given:
    - deletes the sample files (SAMPLES below);
    - removes SAMPLE:BEGIN/END blocks, and table rows, bullets and notes marked SAMPLE, from the files it keeps;
@@ -18,12 +18,13 @@ What it does:
 4. Replaces the placeholders: "Project Name", "Client Name", project-<repo> slugs, workspace.toml's slug and shared
    path, and the dates that start a project (ADR-001, WORKSPACE.md).
 5. Rebuilds the ADR index, the drive's INDEX.md and the tree in WORKSPACE.md. Runs `git init -b main` (unless
-   --no-git) and links the skills for Claude Code. It commits nothing.
+   --no-git). It commits nothing, and installs no skill: the next steps say how.
 """
 from __future__ import annotations
 
 import argparse
 import datetime as dt
+import fnmatch
 import os
 import re
 import shutil
@@ -34,8 +35,9 @@ from pathlib import Path
 SKELETON = Path(__file__).resolve().parent
 TEMPLATE_SHARED = SKELETON / "shared"
 TEMPLATE_GOV = SKELETON / "git" / "project-gov"
-SKIP = shutil.ignore_patterns(".claude", "__pycache__", ".pytest_cache", ".env", ".idea", "local", "graphify-out",
-                              ".gitnexus")
+DROPPED = {".claude", ".agents", "__pycache__", ".pytest_cache", ".env", ".idea", ".vscode", "local", "graphify-out",
+           ".gitnexus"}
+DROPPED_FILES = ("*.local.md", "*.local.toml", "*.pyc", ".DS_Store", "Thumbs.db", "desktop.ini", "~$*")  # as .gitignore
 TEXT = {".md", ".toml", ".py", ".txt", ".json", ".yml", ".yaml", ".example", ".cfg", ".ini", ""}
 
 # Sample files and folders, relative to the gov repo ("gov:") or the shared drive ("shared:").
@@ -70,6 +72,19 @@ EMPTY_INDEXES = {
 SAMPLE_BLOCK = re.compile(r"^<!-- SAMPLE:BEGIN.*?<!-- SAMPLE:END -->\n?", re.MULTILINE | re.DOTALL)
 SAMPLE_LINE = re.compile(r"^[|>-].*\bSAMPLE\b.*\n?", re.MULTILINE)
 EMPTY_DATED = re.compile(r"^## \d{4}-\d{2}-\d{2}\n\s*(?=^## |\Z)", re.MULTILINE)
+
+
+def skip(dirpath: str, names: list[str]) -> set[str]:
+    """shutil.copytree's ignore: local and generated folders anywhere, personal files (sources.local.toml and the
+    like), Copilot's skills folder, and any submodule checked out under resources/skills/ (a new project chooses its
+    own skills with resources/skills/skills.py)."""
+    here = Path(dirpath)
+    dropped = {n for n in names if n in DROPPED or any(fnmatch.fnmatch(n, p) for p in DROPPED_FILES)}
+    if here.name == ".github":
+        dropped |= {n for n in names if n == "skills"}
+    if here.parts[-2:] == ("resources", "skills"):
+        dropped |= {n for n in names if (here / n / ".git").exists()}
+    return dropped
 
 
 def say(text: str) -> None:
@@ -145,11 +160,8 @@ def sample_paths(gov: Path, shared: Path) -> list[Path]:
 
 
 def untouched(path: Path, root: Path, samples: list[Path]) -> bool:
-    """Files the placeholders never change: upstream dev-* skills (verbatim copies) and samples (kept consistent
-    with their Word source, so a kept sample PRD still matches its mirror)."""
-    parts = path.relative_to(root).parts
-    if parts[:2] == (".agents", "skills") and len(parts) > 2 and parts[2].startswith("dev-"):
-        return True
+    """Files the placeholders never change: the samples (kept consistent with their Word source, so a kept sample
+    PRD still matches its mirror)."""
     return any(path == s or s in path.parents for s in samples)
 
 
@@ -229,9 +241,9 @@ def main() -> int:
         say(f"shared: {len(added)} files added to the drive, {kept} already there and left alone; "
             f"linked as {shared.name}")
     else:
-        shutil.copytree(TEMPLATE_SHARED, shared, ignore=SKIP)
+        shutil.copytree(TEMPLATE_SHARED, shared, ignore=skip)
         say(f"shared: copied to {shared}")
-    shutil.copytree(TEMPLATE_GOV, gov, ignore=SKIP)
+    shutil.copytree(TEMPLATE_GOV, gov, ignore=skip)
     say(f"gov:    copied to {gov}")
     if not args.keep_samples:
         drop_samples(gov, shared, mine)
@@ -247,16 +259,16 @@ def main() -> int:
     if not args.no_git:
         run(["git", "init", "-q", "-b", "main"], gov)
         say("  git init: done (nothing committed)")
-    run([sys.executable, "tools/skills/link.py"], gov)
 
     say(f"""
 Next steps:
   1. cd "{gov}"
   2. Fill in workspace.toml: the [[repo]] urls, [backlog], [feedback], [digest].
-  3. copy .env.example .env, then fill in what you use.
-  4. Put the master PRD in Word into "{shared / 'PRD'}", then: py -3.12 prd/sync/sync.py --log "First mirror in Git"
-  5. Ratify ADR-001 at kickoff; fill in Team/ on the drive; clone the product repositories into "{dest / 'git'}".
-  6. py -3.12 -m unittest discover -s tests, then commit when ready.""")
+  3. py -3.12 resources/skills/skills.py setup   (choose your skills; see resources/skills/README.md)
+  4. copy .env.example .env, then fill in what you use.
+  5. Put the master PRD in Word into "{shared / 'PRD'}", then: py -3.12 prd/sync/sync.py --log "First mirror in Git"
+  6. Ratify ADR-001 at kickoff; fill in Team/ on the drive; clone the product repositories into "{dest / 'git'}".
+  7. py -3.12 -m unittest discover -s tests, then commit when ready.""")
     return 0
 
 

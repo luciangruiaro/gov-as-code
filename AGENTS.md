@@ -8,7 +8,7 @@ This file is canonical. [`CLAUDE.md`](CLAUDE.md) imports it, and every other age
 1. **No client content, ever.** No names, data or documents from a real client. Examples are fictional and marked `SAMPLE`, and `new-project.py` drops them.
 2. **Keep the two halves in step.** A folder added to `shared/` gets a README and a row in `git/project-gov/WORKSPACE.md`. A tool added to `git/project-gov/tools/` gets a test and a row in that folder's README.
 3. **Tests pass before you hand over:** `cd git/project-gov && py -3.12 -m unittest discover -s tests`.
-4. **Commit only when asked, and never push unless asked.** Group commits with the `dev-group-and-commit` skill.
+4. **Commit only when asked, and never push unless asked.** Group commits with the `dev-group-and-commit` skill, if installed.
 
 ## Code intelligence: read the code through its graphs
 This repository keeps two snapshots of its code, so an agent can answer from a graph instead of reading everything again every session. Most of the repository is Markdown, and the graphs cover its Python: the tools, the PRD sync and the bootstrap. For the documents, start from the map, [`git/project-gov/WORKSPACE.md`](git/project-gov/WORKSPACE.md).

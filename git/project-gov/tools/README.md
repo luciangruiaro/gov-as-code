@@ -9,9 +9,6 @@ tools/
 │   └── index.py        writes the shared drive's INDEX.md and the tree in WORKSPACE.md
 ├── architecture/   the decisions
 │   └── adr_index.py    rebuilds the ADR index in architecture/decisions/README.md
-├── skills/         the shared skills
-│   ├── link.py         links .agents/skills/* into .claude/skills/ for Claude Code
-│   └── sync_upstream.py  refreshes the dev-* skills from their upstream
 ├── mirrors/        one-way mirrors onto the shared drive                    (stubs)
 │   ├── backlog.py      Jira or Azure DevOps → Jira/, grouped by state
 │   └── feedback.py     the app's feedback table → Feedback/
@@ -26,19 +23,17 @@ tools/
 
 The PRD's own tools live with the PRD, in [`../prd/sync/`](../prd/sync/SYNC.md): `sync.py` (Word → Markdown mirror) and `impact.py` (mirror diff → the decisions it touches).
 
-| Tool | State | Skill | Run |
-|---|---|---|---|
-| `workspace/index.py` | implemented | `gov-workspace-map` | `py -3.12 tools/workspace/index.py [--check]` |
-| `architecture/adr_index.py` | implemented | `gov-adr` | `py -3.12 tools/architecture/adr_index.py [--check]` |
-| `skills/link.py` | implemented | — | `py -3.12 tools/skills/link.py` |
-| `skills/sync_upstream.py` | implemented | — | `py -3.12 tools/skills/sync_upstream.py [--from PATH] [--check]` |
-| `mirrors/backlog.py` | **stub** | `gov-backlog-sync` | `py -3.12 tools/mirrors/backlog.py [--full] [--dry-run]` |
-| `mirrors/feedback.py` | **stub** | `gov-feedback-sync` | `py -3.12 tools/mirrors/feedback.py [--full] [--dry-run]` |
-| `repos/sync.py` | **stub** | `gov-code-sync` | `py -3.12 tools/repos/sync.py [--check] [--clone]` |
-| `repos/scan.py` | implemented | `gov-code-sync` | `py -3.12 tools/repos/scan.py [--check] [--only graphify\|gitnexus] [PATH ...]` |
-| `reporting/digest.py` | implemented | `gov-digest` | `py -3.12 tools/reporting/digest.py [--since-last] [--hours N] [--until "YYYY-MM-DD HH:MM"] [--fetch]` |
-| `reporting/chat.py` | implemented | `gov-chat`, `gov-digest` | `py -3.12 tools/reporting/chat.py [--to SPACE] [--persona NAME] [--thread KEY] [--dry-run] ("message" \| --file PATH)` |
-| `reporting/dashboard.py` | **stub** | — | `py -3.12 tools/reporting/dashboard.py [--out FILE]` |
+| Tool | State | Run |
+|---|---|---|
+| `workspace/index.py` | implemented | `py -3.12 tools/workspace/index.py [--check]` |
+| `architecture/adr_index.py` | implemented | `py -3.12 tools/architecture/adr_index.py [--check]` |
+| `mirrors/backlog.py` | **stub** | `py -3.12 tools/mirrors/backlog.py [--full] [--dry-run]` |
+| `mirrors/feedback.py` | **stub** | `py -3.12 tools/mirrors/feedback.py [--full] [--dry-run]` |
+| `repos/sync.py` | **stub** | `py -3.12 tools/repos/sync.py [--check] [--clone]` |
+| `repos/scan.py` | implemented | `py -3.12 tools/repos/scan.py [--check] [--only graphify\|gitnexus] [PATH ...]` |
+| `reporting/digest.py` | implemented | `py -3.12 tools/reporting/digest.py [--since-last] [--hours N] [--until "YYYY-MM-DD HH:MM"] [--fetch]` |
+| `reporting/chat.py` | implemented | `py -3.12 tools/reporting/chat.py [--to SPACE] [--persona NAME] [--thread KEY] [--dry-run] ("message" \| --file PATH)` |
+| `reporting/dashboard.py` | **stub** | `py -3.12 tools/reporting/dashboard.py [--out FILE]` |
 
 **A stub** has its intended command line and its full contract in the module docstring: inputs, outputs and file formats, and rules. It exits 2, pointing to that contract. To implement one: plan it (`dev-plan`), write the tests first, and keep the contract, or change the docstring and this README in the same commit.
 

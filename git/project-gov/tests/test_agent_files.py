@@ -1,14 +1,22 @@
-"""The agent files agree: one set of hard rules, one skills table, skills every tool can load."""
+"""The agent files agree: one set of hard rules, the installer named, and no skill committed in this repository.
+
+Skills come from trusted sources through resources/skills/skills.py; none is committed here.
+"""
 from __future__ import annotations
 
 import json
-import re
+import sys
 import unittest
+from pathlib import Path
 
 from support import ROOT
 
-SKILLS = ROOT / ".agents" / "skills"
-ALLOWED_KEYS = {"name", "description", "argument-hint", "allowed-tools", "user_invocable"}
+if str(ROOT / "resources" / "skills") not in sys.path:
+    sys.path.insert(0, str(ROOT / "resources" / "skills"))
+
+from skillkit import sources  # noqa: E402
+
+SKILLS_DIR = ROOT / "resources" / "skills"
 
 
 def hard_rules(path) -> str:
@@ -16,16 +24,9 @@ def hard_rules(path) -> str:
     return text.split("<!-- HARD-RULES:BEGIN -->", 1)[1].split("<!-- HARD-RULES:END -->", 1)[0]
 
 
-def frontmatter(path) -> dict[str, str]:
-    text = path.read_text(encoding="utf-8")
-    if not text.startswith("---\n"):
-        return {}
-    block = text[4:].split("\n---", 1)[0]
-    return {k.strip(): v.strip() for k, _, v in (line.partition(":") for line in block.splitlines()) if k.strip()}
-
-
-def shared_skills() -> list:
-    return sorted(p for p in SKILLS.iterdir() if p.is_dir() and not p.name.startswith("local-"))
+def is_submodule_path(path: Path) -> bool:
+    """Whether path is inside a submodule under resources/skills/ (a folder there with a .git entry)."""
+    return any((parent / ".git").exists() for parent in path.parents if SKILLS_DIR in parent.parents)
 
 
 class AgentFiles(unittest.TestCase):
@@ -36,19 +37,20 @@ class AgentFiles(unittest.TestCase):
         first = (ROOT / "CLAUDE.md").read_text(encoding="utf-8").splitlines()[0]
         self.assertEqual(first, "@AGENTS.md")
 
-    def test_every_skill_has_valid_frontmatter(self):
-        for folder in shared_skills():
-            with self.subTest(skill=folder.name):
-                meta = frontmatter(folder / "SKILL.md")
-                self.assertEqual(meta.get("name"), folder.name, "name must match the folder")
-                self.assertTrue(meta.get("description"), "description is required")
-                self.assertLessEqual(set(meta), ALLOWED_KEYS, "only portable frontmatter keys")
-                self.assertRegex(folder.name, r"^(gov|dev)-[a-z0-9-]+$")
+    def test_no_skill_is_committed(self):
+        local = {".claude", ".agents", "local", "__pycache__"}
+        found = [p.relative_to(ROOT).as_posix() for p in ROOT.rglob("SKILL.md")
+                 if not local & set(p.relative_to(ROOT).parts) and not is_submodule_path(p)]
+        self.assertEqual(found, [], "skills come from trusted sources: resources/skills/skills.py setup")
 
-    def test_agents_md_lists_exactly_the_shared_skills(self):
-        text = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
-        listed = set(re.findall(r"^\| `((?:gov|dev)-[a-z0-9-]+)` \|", text, re.MULTILINE))
-        self.assertEqual(listed, {p.name for p in shared_skills()})
+    def test_skills_readme_names_every_source(self):
+        readme = (SKILLS_DIR / "README.md").read_text(encoding="utf-8")
+        for source in sources.load(SKILLS_DIR, use_local=False):
+            with self.subTest(source=source.name):
+                self.assertIn(source.name, readme)
+
+    def test_agents_md_points_to_the_installer(self):
+        self.assertIn("resources/skills/skills.py setup", (ROOT / "AGENTS.md").read_text(encoding="utf-8"))
 
     def test_no_tool_writes_its_own_block_into_the_agent_files(self):
         rc = json.loads((ROOT / ".gitnexusrc").read_text(encoding="utf-8"))
