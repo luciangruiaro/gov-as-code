@@ -1,0 +1,13 @@
+# Trusted sources of skills. A change to this file is a change to what the team trusts: review it in a PR.
+# The installer (skills.py) reads it; a developer's own sources and overrides go in sources.local.toml (gitignored).
+
+[[source]]
+name = "dev-skills"                       # kebab-case, unique
+url = "https://github.com/luciangruiaro/dev-skills.git"
+ref = "main"                              # the branch that update --latest follows
+commit = "d775daa5f33004f028ae800bfead476b9a3c0a78"   # the pinned commit: what everyone installs
+include = ["dev-*"]                       # skill folder globs (default: all)
+# path = ".agents/skills"                 # where its skills live; default: auto-detect .agents/skills, .claude/skills, skills/
+recommended = true
+about = "Generic SDLC workflow skills: brainstorm, map, plan, debug, dig, refactor, test scope, architecture review, spec verify, doc audit, group and commit, bump version, install."
+access = "Private: ask the owner for read access."

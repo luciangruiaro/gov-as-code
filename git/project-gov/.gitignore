@@ -4,8 +4,9 @@
 *.local.md
 *.local.toml
 
-# Personal skills and working files
-.agents/skills/local-*/
+# Installed skills and personal working files: resources/skills/skills.py links skills into .claude/ and .agents/
+.agents/
+resources/skills/local/
 resources/local/
 
 # Code graphs: local snapshots, refreshed by tools/repos/scan.py
