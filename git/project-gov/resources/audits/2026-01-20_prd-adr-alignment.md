@@ -1,6 +1,6 @@
 # PRD → decisions alignment, 2026-01-20
 
-> SAMPLE. Produced by the "Try it on the sample" walkthrough in `prd/sync/SYNC.md` (v0.1 → v0.2), then answered, to show the shape of an answered worksheet. The repository's mirror stays at v0.1, and these answers are not landed in the sample ADRs. A new project drops this file.
+> SAMPLE. Produced by the "Try it on the sample" walkthrough in `prd/sync/SYNC.md` (v0.1 → v0.2), then answered, to show the shape of an answered worksheet. That v0.2 was a trial and was never committed: the repository's own v0.2 adds Hello World instead, and these answers are not landed in the sample ADRs. A new project drops this file.
 
 > Started by `prd/sync/impact.py`, comparing `HEAD:prd/Product Requirements Document (Master) - Project Name v0.1.md` with the synced mirror `prd/Product Requirements Document (Master) - Project Name v0.2.md`.
 > Fill in every **Answer**, then land the answers in the decisions. Keep this file once answered: it is the record of why the decisions moved.
@@ -46,7 +46,7 @@
 
 **Lands in:** ADR-002, architecture/decisions/backlog.md, architecture/questions.md
 
-**Answer:** A. Amend ADR-002: add a law for guest one-time codes (expire in 15 minutes, single use, each use an audit event under NFR-002). Add `q2`: can guests approve, or only submit? Owner: client product owner. — solution architect, 2026-01-21
+**Answer:** A. Amend ADR-002: add a law for guest one-time codes (expire in 15 minutes, single use, each use an audit event under NFR-002). Add a question: can guests approve, or only submit? Owner: client product owner. — solution architect, 2026-01-21
 
 ### Q2. FR-005 added
 
@@ -66,7 +66,7 @@
 
 **Lands in:** architecture/decisions/backlog.md
 
-**Answer:** B. Add `adr-004`: "Who may hand a request over, to whom, and how is it audited?" (FR-005, NFR-002), status `open`. — solution architect, 2026-01-21
+**Answer:** B. Add a backlog entry: "Who may hand a request over, to whom, and how is it audited?" (FR-005, NFR-002), status `open`. — solution architect, 2026-01-21
 
 ### Q3. OI-002 removed
 

@@ -24,6 +24,7 @@ requirement follows from there.
 4. **Keep it in Word.** A Google Doc has no content on disk: download it as Word before a sync.
 
 <!-- SAMPLE:BEGIN -->
-> The `… - Project Name v0.1.docx` file is a SAMPLE, built from
-> `prd/templates/sample-master-prd.md`. A new project drops it.
+> The two `… - Project Name` files are SAMPLES: v0.1, a fictional request-approval portal, and
+> v0.2, which adds its first release, Hello World. Both are built from
+> `prd/templates/sample-master-prd.md`. A new project drops them.
 <!-- SAMPLE:END -->

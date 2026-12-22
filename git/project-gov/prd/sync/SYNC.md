@@ -120,14 +120,40 @@ commits of their own (`docs(adr): …`).
 <!-- SAMPLE:BEGIN (tools/workspace/new_project.py drops this section with the samples) -->
 ## Try it on the sample
 
-The skeleton ships a SAMPLE master PRD, built from [`../templates/sample-master-prd.md`](../templates/sample-master-prd.md), and its mirror. One decision, [ADR-002](../../architecture/decisions/ADR-002-sample-single-sign-on.md), cites `FR-001`, `NFR-002` and `OI-001`. To see the whole chain on a commit of your own:
+The skeleton ships a fictional master PRD, built from
+[`../templates/sample-master-prd.md`](../templates/sample-master-prd.md), and its mirror at v0.2.
+One decision, [ADR-002](../../architecture/decisions/ADR-002-sample-single-sign-on.md), cites
+`FR-001`, `NFR-002` and `OI-001`. Work on a copy of the repository, and commit it as it is, because
+`impact.py` compares the mirror with the last commit.
 
-```text
-git add -A && git commit -m "baseline"                     # impact.py compares with HEAD
-# change the sample: reword FR-001, add an FR-005 row, delete the OI-002 row, then build v0.2
-pandoc prd/templates/sample-master-prd.md -o "../../shared/PRD/Product Requirements Document (Master) - Project Name v0.2.docx"
-py -3.12 prd/sync/sync.py                                   # renames the mirror to v0.2, keeps the change log
-git add -A -- prd/ && git diff --staged -M --word-diff -- prd/   # FR-001 reworded, FR-005 added, OI-002 gone
-py -3.12 prd/sync/impact.py --write                         # FR-001 changed → ADR-002; FR-005 added; OI-002 removed
-```
+1. In the sample's Markdown, reword the `FR-001` row, add an `FR-005` row and delete the `OI-002`
+   row.
+2. Build v0.3 of the Word document, as the client would send it:
+
+   ```text
+   pandoc prd/templates/sample-master-prd.md -o "../../shared/PRD/Product Requirements Document (Master) - Project Name v0.3.docx"
+   ```
+
+3. Convert it. The mirror is renamed to v0.3 and keeps its change log:
+
+   ```text
+   py -3.12 prd/sync/sync.py
+   ```
+
+4. Read what changed. Git shows `FR-001` reworded, `FR-005` added and `OI-002` gone:
+
+   ```text
+   git add -A -- prd/
+   git diff --staged -M --word-diff -- prd/
+   ```
+
+5. Ask what it touches. `FR-001` leads to ADR-002, and the worksheet starts with one question per
+   changed id:
+
+   ```text
+   py -3.12 prd/sync/impact.py --write
+   ```
+
+An answered worksheet looks like
+[`2026-01-20_prd-adr-alignment.md`](../../resources/audits/2026-01-20_prd-adr-alignment.md).
 <!-- SAMPLE:END -->

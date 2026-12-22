@@ -46,7 +46,7 @@ TEXT = {".md", ".toml", ".py", ".txt", ".json", ".yml", ".yaml", ".example", ".c
 
 # Sample files and folders, relative to the gov repo ("gov:") or the shared drive ("shared:").
 SAMPLES = [
-    "gov:prd/Product Requirements Document (Master) - Project Name v0.1.md",
+    "gov:prd/Product Requirements Document (Master) - Project Name v0.2.md",
     "gov:prd/templates/sample-master-prd.md",
     "gov:architecture/decisions/ADR-002-sample-single-sign-on.md",
     "gov:resources/audits/2026-01-20_prd-adr-alignment.md",
@@ -54,6 +54,7 @@ SAMPLES = [
     "gov:resources/work/plans/2026-01",
     "gov:resources/work/debug/upload-limit-ignored",
     "shared:PRD/Product Requirements Document (Master) - Project Name v0.1.docx",
+    "shared:PRD/Product Requirements Document (Master) - Project Name v0.2.docx",
     "shared:Feedback/2026-01-15-a1b2c3d4.md",
     "shared:Feedback/images/2026-01-15-a1b2c3d4-1.png",
     "shared:Backlog/current/PRJ-1.md",
