@@ -13,6 +13,7 @@ One workspace where people and coding agents share the requirements, the decisio
 
 [Quick start](#quick-start) ·
 [How it works](#how-it-works) ·
+[Does it fit?](#does-it-fit-your-project) ·
 [The workspace](#the-workspace) ·
 [Philosophy](#philosophy) ·
 [Demos](#the-demos) ·
@@ -119,10 +120,24 @@ flowchart LR
 2. **A script finds what the change touches.** Every requirement has an id, and every decision
    names the ids it rests on.
 3. **A person decides.** An agent may draft the options, but only a person answers.
-4. **The decision binds the code.** Each product repository lists the decisions it keeps, in
-   the file its agents read first.
+4. **The decision guides the code.** Each product repository lists the decisions it keeps, in
+   the file its agents read first. Reviews check the code against them, and a rule that must hold
+   every time becomes a check.
 5. **What the team learns starts the next round:** feedback from users, reviews, and a daily
    digest of what moved.
+
+## Does it fit your project?
+
+It fits a team that builds software with coding agents, for someone whose requirements keep
+changing. It asks for upkeep in return: someone answers each worksheet, ratifies each decision and
+keeps the map current.
+
+| If… | Then… |
+|---|---|
+| the project is already running | make the workspace, clone your repositories into its `git/` folder, and [add each one to the map](git/project-gov/WORKSPACE.md#4-repositories) |
+| the requirements aren't in Word | [keep them in Markdown](git/project-gov/prd/README.md#without-a-word-document), and leave the sync out |
+| you are two or three people | one person can hold several roles. Start with the decision records, and add a part when you miss it |
+| the skeleton improves later | your project is a copy, so nothing in it changes. Compare the two, and take over what you want |
 
 ## The workspace
 
@@ -150,9 +165,9 @@ it and how it flows.
 | [Answers need context](PHILOSOPHY.md#an-answer-is-only-as-good-as-the-machinery-behind-it) | When every agent reads the same files, their answers agree and name their source |
 | [Start small](PHILOSOPHY.md#start-small) | One decision record, one skill, one daily digest |
 
-[The philosophy](PHILOSOPHY.md) tells the whole story, with a drawing for each idea.
-[The developer loop, rewired](docs/developer-loop.md) is its other half: how to build, evaluate
-and trace AI features with the same discipline.
+[The philosophy](PHILOSOPHY.md) tells the whole story, with a drawing for each idea. If your
+product has an AI feature, or gets one, [the developer loop, rewired](docs/developer-loop.md) says
+how to build, evaluate and trace it with the same discipline.
 
 ## The demos
 
@@ -187,8 +202,11 @@ network.
 |---|---|
 | The folders, the templates, the naming rules, and a README for each part | Complete |
 | One set of rules for every agent tool, in [`AGENTS.md`](git/project-gov/AGENTS.md) | Complete |
-| The sync from Word and its impact, the indexes, the code graphs, the digest's collector, the chat sender (Google Chat), the bootstrap | Implemented and tested |
+| The sync from Word and its impact, the indexes, the digest's collector, the chat sender (Google Chat), the bootstrap | Implemented and tested |
+| The scan that keeps the code graphs fresh | Implemented and tested, and optional: it needs Graphify and GitNexus |
 | The backlog's mirror, the feedback's mirror, the code sync, the dashboard | Stubs: each has its command line and its full contract, ready for your project's own systems |
+| Pipelines | None. People and their agents run the checks, until a repository adds a pipeline of its own |
+| The `dev-*` skills | Not in this repository: your agent installs them from [their source](git/project-gov/resources/skills/README.md) |
 
 [The tools' page](git/project-gov/tools/README.md) lists every command.
 
@@ -204,8 +222,9 @@ network.
 
 ## The sample
 
-Every example here is fictional and marked `SAMPLE`. A new project starts without them, unless
-you add `--keep-samples`. Together they show one product from end to end:
+Every example here is fictional and marked `SAMPLE`. A new project starts without them:
+`--keep-samples` keeps them all, except Hello World's code. Together they show one product from end
+to end:
 
 - **Requirements:** a request-approval portal, in Word and mirrored in Git.
 - **Decisions:** five draft records that cite them, and an answered worksheet.
