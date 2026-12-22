@@ -44,5 +44,6 @@ What gets easier, what gets harder, and what we accept.
 Rules (architecture/decisions/README.md):
 - An ADR is vision: it reads the same whether the system is 10% or 100% built. No sprints, no file:line evidence.
 - Code that departs from a ratified ADR is a row in ../deviations/README.md, never an edit that weakens the ADR.
-- To change a ratified decision, write a new ADR that supersedes it, and fill in both Supersedes lines.
+- A draft may change in place. To change a ratified decision, write a new ADR that supersedes it, and fill in both
+  Supersedes lines.
 -->

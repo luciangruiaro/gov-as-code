@@ -4,7 +4,7 @@ Hello World's web page. [`README.md`](README.md) says how to run and check it.
 
 ## Rules
 
-- Two runtime dependencies, `react` and `react-dom`. Any other needs a new ADR first.
+- Two runtime dependencies, `react` and `react-dom`. Any other starts with a change to ADR-007.
 - `src/ui-kit/` is a verbatim copy of `../project-gov/resources/ui-kit/lgro-ui.css` and
   `fonts.css`. Never edit it here.
 - Styles take every value from the kit's tokens, such as `var(--lg-accent)`. No raw colours.

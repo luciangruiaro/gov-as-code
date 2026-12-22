@@ -33,7 +33,7 @@ gives the API a read-only role on one table.
 1. **One endpoint, one contract.** `GET /api/hello` answers `200` with
    `{"message": "<the greeting>"}`. When the database cannot be reached it answers `503` with
    `{"error": "database unavailable"}`. Any other path answers `404`. This ADR is where the
-   contract is written down. Changing it needs a new ADR, and the web app changes with it.
+   contract is written down: it changes here first, and the web app changes with it.
 2. **Standard library, one dependency.** The API runs on Python 3.12 or newer, on `http.server`.
    Its only runtime dependency is `psycopg`. Its one start command is `py -3.12 -m hello`, which
    listens on port 47102 (ADR-004 law 5).

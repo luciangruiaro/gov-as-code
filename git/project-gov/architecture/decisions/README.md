@@ -15,8 +15,8 @@ To write one, copy [`_template.md`](_template.md). Start from an entry in the
    code departs from a ratified ADR, add a row there. Never weaken the ADR to fit the code.
 3. **Every ADR names its requirements by id**, in its header (`**Requirements:**`), so that a
    PRD change finds it.
-4. **Supersede a ratified decision, don't rewrite it.** Write a new ADR, and fill in both
-   `Supersedes` and `Superseded-by`.
+4. **Amend a draft, supersede a ratified decision.** A draft may change in place. A ratified one is
+   never rewritten: write a new ADR, and fill in both `Supersedes` and `Superseded-by`.
 5. **Files are named `ADR-0NN-kebab-slug.md`.** The numbers come from the backlog and are never
    reused.
 6. **A product repository may keep ADRs of its own** for local decisions. One that refines a
@@ -34,6 +34,16 @@ To write one, copy [`_template.md`](_template.md). Start from an entry in the
 A backlog entry goes from `open` to `partial` while its ADR is a draft, and to `decided` once the
 ADR is ratified. The ADR itself goes from `DRAFT` to `VISION-RATIFIED` to `CLOSED-DONE`, or to
 `DEFERRED` at any point.
+
+## Ratify a decision
+
+The design authority ratifies a draft with one commit:
+
+1. In the ADR's header, set the status to `VISION-RATIFIED` and the date to that day.
+2. In the [backlog](backlog.md), set its entry to `decided`.
+3. Rebuild the index below, and have the change reviewed like any other.
+
+From then on it binds. Name it in the `## Governance` block of each repository that must keep it.
 
 ## Index
 

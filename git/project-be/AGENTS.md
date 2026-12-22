@@ -4,8 +4,8 @@ Hello World's API. [`README.md`](README.md) says how to run and test it, and wha
 
 ## Rules
 
-- One endpoint, `GET /api/hello`. A change to its contract needs a new ADR first.
-- The standard library, plus `psycopg`. Any other runtime dependency needs a new ADR first.
+- One endpoint, `GET /api/hello`. ADR-006 holds its contract, so a change to it starts there.
+- The standard library, plus `psycopg`. Any other runtime dependency starts in ADR-006 too.
 - The API only reads. It keeps no state between requests.
 - Its configuration comes from the environment, filled from `.env` on a developer's machine.
 - Run the tests before you hand over: `py -3.12 -m unittest discover -s tests`.
