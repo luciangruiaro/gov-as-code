@@ -1,9 +1,13 @@
+# Text is stored and checked out with LF on every system, so a diff shows what changed and nothing else.
 * text=auto eol=lf
+
 *.docx binary
 *.xlsx binary
 *.pptx binary
 *.pdf binary
 *.png binary
 *.jpg binary
-# Generated: review the source, not these (prd/sync/sync.py writes the mirror)
+*.webp binary
+
+# Generated: review the source instead (prd/sync/sync.py writes the mirror from Word)
 prd/*Master*.md linguist-generated=true
