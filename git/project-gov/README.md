@@ -64,7 +64,7 @@ the exception.
 | Skills | [`resources/skills/`](resources/skills/README.md) | None is committed: your agent installs the latest from the sources |
 | The brand | [`resources/ui-kit/`](resources/ui-kit/README.md) | Every HTML page takes its look from two files. Replace them to rebrand |
 | Working material | [`resources/`](resources/README.md): plans, brainstorms, investigations, audits | Dated and never deleted. A new version puts a banner on the old one |
-| Code graphs | `graphify-out/` and `.gitnexus/` in each repository | Agents ask the graph before they read the code |
+| Code graphs | `graphify-out/` and `.gitnexus/` in each repository | Optional. Agents ask the graph before they read the code |
 
 ## How a decision reaches the code
 
@@ -72,8 +72,8 @@ the exception.
    lists the ADRs it keeps.
 2. A merge request cites its ticket and the ADRs it touches. The `dev-architecture` skill
    checks its diff against the ratified ones.
-3. Pipelines in the product repositories run the checks that the ADRs name as acceptance
-   criteria.
+3. Each repository runs the checks that its ADRs name as acceptance criteria. No pipeline comes
+   with the workspace: once a repository has one that runs them, they hold on every change.
 4. The daily digest reports what moved, in the code and in the decisions, before the team
    meets.
 
@@ -109,3 +109,4 @@ newer Python, `py -3`.
 |---|---|
 | PRD sync and impact, the ADR index, the workspace index, the code-graph scan, the digest's collector, the chat sender | Implemented and tested |
 | Backlog mirror, feedback mirror, code sync, dashboard | Stubs, each with its full contract: a project implements them for its own systems ([`tools/README.md`](tools/README.md)) |
+| Pipelines | None: people and their agents run the checks, until a repository adds a pipeline of its own |
