@@ -230,9 +230,9 @@ Tools write what is outlined in teal. Wherever judgement is needed, the arrow na
 | Code graphs | Each repository → its `graphify-out/` and `.gitnexus/` | `tools/repos/scan.py` | Local snapshots, never committed | After each code sync and each code change |
 | Daily digest | All of the above → team chat | `tools/reporting/digest.py`, `chat.py` | Out, once a person approves | Weekdays before stand-up, and on demand |
 
-The PRD flow, the indexes, the code-graph scan and the digest work today. The backlog, feedback
-and code-sync tools are stubs with full contracts, which each project implements for its own
-systems ([`tools/README.md`](tools/README.md)).
+The PRD flow, the indexes, the code-graph scan, the digest's collector and the chat sender work
+today. The backlog, feedback and code-sync tools are stubs with full contracts, which each project
+implements for its own systems ([`tools/README.md`](tools/README.md)).
 
 ## 7. Looking for… → go to
 
@@ -268,8 +268,8 @@ These matter, and nothing here mirrors them. Nobody should assume they are cover
 ## 9. Schedules and notifications
 
 [`operations/README.md`](operations/README.md) has the jobs, their times and the chat spaces
-they post to. The digest posts nothing without an approved draft, unless its switch in `.env`
-is on.
+they post to. The agent that writes the digest posts nothing without an approved draft, unless the
+switch in `.env` is on.
 
 ## 10. Keeping this map current
 
@@ -277,5 +277,5 @@ is on.
   wrong is worse than none.
 - Keep it shallow: three levels of folders at most. Anything deeper belongs in a sentence.
 - Regenerate the tree with `py -3.12 tools/workspace/index.py`. With `--check` it changes
-  nothing and fails when the tree is stale, which suits a pipeline.
+  nothing, and fails when the tree is stale. Both need the shared drive linked in.
 - Change the **Refreshed** date at the top with every edit.

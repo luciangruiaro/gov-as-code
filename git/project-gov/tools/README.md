@@ -19,7 +19,7 @@ tools/
 │   ├── sync.py         clones them, then fast-forwards only                 (stub)
 │   └── scan.py         refreshes their code graphs: Graphify and GitNexus
 └── reporting/      what people read
-    ├── digest.py       the workspace update's evidence bundle, since the last update sent
+    ├── digest.py       the evidence for a workspace update: --since-last, since the last one sent
     ├── chat.py         posts one message to a team chat space (the only tool that sends anything)
     └── dashboard.py    one offline HTML dashboard                            (stub)
 ```
@@ -34,12 +34,12 @@ touches.
 |---|---|---|
 | `workspace/index.py` | implemented | `py -3.12 tools/workspace/index.py [--check]` |
 | `architecture/adr_index.py` | implemented | `py -3.12 tools/architecture/adr_index.py [--check]` |
-| `mirrors/backlog.py` | **stub** | `py -3.12 tools/mirrors/backlog.py [--full] [--dry-run]` |
+| `mirrors/backlog.py` | **stub** | `py -3.12 tools/mirrors/backlog.py [--full \| --since MINUTES] [--dry-run]` |
 | `mirrors/feedback.py` | **stub** | `py -3.12 tools/mirrors/feedback.py [--full] [--dry-run]` |
-| `repos/sync.py` | **stub** | `py -3.12 tools/repos/sync.py [--check] [--clone]` |
+| `repos/sync.py` | **stub** | `py -3.12 tools/repos/sync.py [--check] [--clone] [REPO ...]` |
 | `repos/scan.py` | implemented | `py -3.12 tools/repos/scan.py [--check] [--only graphify\|gitnexus] [PATH ...]` |
 | `reporting/digest.py` | implemented | `py -3.12 tools/reporting/digest.py [--since-last] [--hours N] [--until "YYYY-MM-DD HH:MM"] [--fetch]` |
-| `reporting/chat.py` | implemented | `py -3.12 tools/reporting/chat.py [--to SPACE] [--persona NAME] [--thread KEY] [--dry-run] ("message" \| --file PATH)` |
+| `reporting/chat.py` | implemented | `py -3.12 tools/reporting/chat.py [--to SPACE] [--persona NAME \| --no-persona] [--thread KEY] [--dry-run] ("message" \| --file PATH)` |
 | `reporting/dashboard.py` | **stub** | `py -3.12 tools/reporting/dashboard.py [--out FILE]` |
 
 ## Implement a stub

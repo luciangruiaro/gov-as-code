@@ -49,7 +49,7 @@ matters that we can see how it changed and go back.
 ## 4. Acceptance criteria (timeless)
 
 1. `py -3.12 -m unittest discover -s tests` passes: the agent files agree, no skill is
-   committed, the generated indexes are current.
+   committed, the links work and the ADR index is current.
 2. `py -3.12 prd/sync/sync.py --check` passes on the current master PRD.
 3. Every ADR names the requirement ids it rests on, or `—` when it rests on none.
 4. Every product repository's own agent file links to this repository and lists the ADRs it
