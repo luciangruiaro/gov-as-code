@@ -14,6 +14,11 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 
+# Node
+node_modules/
+dist/
+.vite/
+
 # Secrets and personal settings never enter Git
 .env
 *.local.md
@@ -27,7 +32,10 @@ __pycache__/
 graphify-out/
 .gitnexus/
 
-# A repository cloned into git/ stays a repository of its own
+# A repository cloned into git/ stays a repository of its own. Hello World's three are samples, kept here as folders.
 /git/*
 !/git/README.md
 !/git/project-gov/
+!/git/project-db/
+!/git/project-be/
+!/git/project-fe/

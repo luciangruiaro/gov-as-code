@@ -58,7 +58,7 @@ gov-as-code/
 ├── docs/
 ├── git/
 │   ├── project-be/                         Backend services and APIs
-│   ├── project-db/
+│   ├── project-db/                         Hello World's database (sample)
 │   ├── project-fe/                         Frontend, including the in-app feedback widget
 │   └── project-gov/                        this repository
 │       ├── .github/                        Copilot's entry file
@@ -115,6 +115,7 @@ Every repository of the project is cloned beside this one, in the workspace's `g
 | `project-data` | Data pipelines and models | The ADRs listed in its agent file |
 | `project-devops` | Infrastructure as code and pipelines | The ADRs listed in its agent file |
 | `project-test` | End-to-end and acceptance tests | Scenarios per requirement id |
+| `project-db` | SAMPLE: Hello World's database. With `project-be` and `project-fe`, the smallest product that travels the whole loop | ADR-004, ADR-005 |
 
 **To add a repository:**
 

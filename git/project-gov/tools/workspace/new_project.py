@@ -17,6 +17,7 @@ What it does:
 3. Drops the sample content, unless --keep-samples is given:
    - deletes the sample files (SAMPLES below);
    - removes SAMPLE:BEGIN/END blocks, and table rows, bullets and notes marked SAMPLE, from the files it keeps;
+   - leaves Hello World behind: the sample repositories beside project-gov, and their entry in workspace.toml;
    - resets the backlog and feedback mirrors' indexes.
 4. Replaces the placeholders: "Project Name", "Client Name", project-<repo> slugs, workspace.toml's slug and shared
    path, and the dates that start a project (ADR-001, WORKSPACE.md).
@@ -79,6 +80,7 @@ EMPTY_INDEXES = {
 }
 
 SAMPLE_BLOCK = re.compile(r"^<!-- SAMPLE:BEGIN.*?<!-- SAMPLE:END -->\n?", re.MULTILINE | re.DOTALL)
+SAMPLE_SETTINGS = re.compile(r"\n*^# SAMPLE:BEGIN.*?^# SAMPLE:END$", re.MULTILINE | re.DOTALL)  # in workspace.toml
 SAMPLE_LINE = re.compile(r"^[|>-].*\bSAMPLE\b.*\n?", re.MULTILINE)
 EMPTY_DATED = re.compile(r"^## \d{4}-\d{2}-\d{2}\n\s*(?=^## |\Z)", re.MULTILINE)
 
@@ -155,6 +157,8 @@ def drop_samples(gov: Path, shared: Path, mine: set[Path] | None) -> None:
             new = EMPTY_DATED.sub("", SAMPLE_LINE.sub("", SAMPLE_BLOCK.sub("", text)))
             if new != text:
                 path.write_text(new, encoding="utf-8", newline="\n")
+    settings = gov / "workspace.toml"
+    settings.write_text(SAMPLE_SETTINGS.sub("", settings.read_text(encoding="utf-8")), encoding="utf-8", newline="\n")
 
 
 def sample_paths(gov: Path, shared: Path) -> list[Path]:

@@ -49,6 +49,13 @@ slug = "project-test"
 role = "End-to-end and acceptance tests"
 url = ""
 
+# SAMPLE:BEGIN Hello World's database (ADR-004). A new project starts without it.
+[[repo]]
+slug = "project-db"
+role = "Hello World's database (sample)"
+url = ""
+# SAMPLE:END
+
 [backlog]
 # The backlog handler: Jira, Azure DevOps, GitHub Issues, Linear or another. The mirror looks the same for all of them.
 system = "jira"                # jira | ado | github | linear | ...: the adapter tools/mirrors/backlog.py uses

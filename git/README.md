@@ -44,3 +44,17 @@ path is the same on every machine.
 
 To add a repository, follow
 [section 4 of the map](project-gov/WORKSPACE.md#4-repositories).
+
+## The sample: Hello World
+
+Three small repositories are already here, to show the model on real code. Together they are the
+first release of a fictional product: one page that shows a greeting read from a database.
+
+| Repository | Its one job | Keeps |
+|---|---|---|
+| [`project-db`](project-db/README.md) | The schema: Postgres and plain SQL | [ADR-004](project-gov/architecture/decisions/ADR-004-sample-hello-world-three-repositories.md), [ADR-005](project-gov/architecture/decisions/ADR-005-sample-hello-world-postgres.md) |
+| [`project-be`](project-be/README.md) | The API: one endpoint on Python's standard library | ADR-004, [ADR-006](project-gov/architecture/decisions/ADR-006-sample-hello-world-python-api.md) |
+| [`project-fe`](project-fe/README.md) | The page: React on Vite, wearing the UI kit | ADR-004, [ADR-007](project-gov/architecture/decisions/ADR-007-sample-hello-world-react-web.md) |
+
+Start them in that order: each README has the commands. The skeleton keeps them as plain
+folders, so that one clone has everything. A new project starts without them.

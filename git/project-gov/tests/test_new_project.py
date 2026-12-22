@@ -8,6 +8,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import tomllib
 import unittest
 from pathlib import Path
 
@@ -69,7 +70,16 @@ class NewWorkspace(unittest.TestCase):
         self.assertFalse((self.gov / "tools" / "workspace" / "new_project.py").exists())
 
     def test_no_sample_is_left(self):
-        self.assertEqual([rel for rel, text in self.texts() if rel.endswith(".md") and "SAMPLE" in text], [])
+        self.assertEqual([rel for rel, text in self.texts()
+                          if rel.endswith((".md", "workspace.toml")) and "SAMPLE" in text], [])
+
+    def test_the_sample_app_stays_behind(self):
+        self.assertEqual(sorted(p.name for p in (self.dest / "git").iterdir()), ["acme-gov"])
+        settings = tomllib.loads((self.gov / "workspace.toml").read_text(encoding="utf-8"))
+        self.assertEqual([repo["slug"] for repo in settings["repo"]],
+                         ["acme-be", "acme-fe", "acme-data", "acme-devops", "acme-test"])
+        self.assertEqual([p.name for p in (self.gov / "architecture" / "decisions").glob("ADR-*.md")],
+                         ["ADR-001-adopt-governance-as-code.md"])
 
     def test_no_placeholder_is_left(self):
         left = [f"{rel}: {hit.group()}" for rel, text in self.texts() if (hit := PLACEHOLDERS.search(text))]
