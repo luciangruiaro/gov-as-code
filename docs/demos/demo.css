@@ -1,0 +1,81 @@
+/* The demos' shell: a header, a stage and a panel. Every value comes from the UI kit's --lg-* tokens, so a new brand
+   rebrands the demos too. Colours are named by meaning, exactly as in the drawings in docs/images. */
+:root {
+  --bg: var(--lg-bg);
+  --surface: var(--lg-surface);
+  --soft: color-mix(in srgb, var(--lg-ink) 8%, var(--lg-surface));
+  --line: color-mix(in srgb, var(--lg-ink) 20%, var(--lg-surface));
+  --ink: var(--lg-ink);            /* people, and the text */
+  --on-ink: var(--lg-bg);
+  --muted: color-mix(in srgb, var(--lg-ink) 78%, var(--lg-bg));
+  --wire: color-mix(in srgb, var(--lg-ink) 55%, var(--lg-bg));
+
+  --model: var(--lg-crimson);      /* English, and the models that read it */
+  --model-2: color-mix(in srgb, var(--lg-crimson) 82%, var(--lg-charcoal));
+  --model-soft: light-dark(color-mix(in srgb, var(--lg-crimson) 10%, var(--lg-surface)), color-mix(in srgb, var(--lg-crimson) 30%, var(--lg-surface)));
+  --model-text: light-dark(var(--lg-crimson), color-mix(in srgb, var(--lg-crimson) 52%, var(--lg-paper)));
+  --on-model: white;
+
+  --code: light-dark(var(--lg-teal), var(--lg-cyan));      /* rules, and the code that keeps them */
+  --code-soft: light-dark(color-mix(in srgb, var(--lg-teal) 15%, var(--lg-surface)), color-mix(in srgb, var(--lg-cyan) 14%, var(--lg-surface)));
+  --code-text: light-dark(color-mix(in srgb, var(--lg-teal) 42%, var(--lg-navy)), var(--lg-cyan));
+  --on-code: var(--lg-navy);
+
+  --bad: var(--lg-coral);          /* where it breaks: always with a word or an icon too */
+  --bad-soft: light-dark(color-mix(in srgb, var(--lg-coral) 16%, var(--lg-surface)), color-mix(in srgb, var(--lg-coral) 24%, var(--lg-surface)));
+  --bad-text: light-dark(color-mix(in srgb, var(--lg-coral) 52%, var(--lg-charcoal)), var(--lg-coral));
+  --on-bad: var(--lg-navy);
+
+  --mid: color-mix(in srgb, var(--lg-crimson) 50%, var(--lg-teal));
+}
+
+/* the drawings: one class per meaning */
+.f-bg { fill: var(--bg); } .f-surface { fill: var(--surface); } .f-soft, .f-tile { fill: var(--soft); } .f-line { fill: var(--line); }
+.f-ink { fill: var(--ink); } .f-on-ink { fill: var(--on-ink); } .f-muted, .f-label { fill: var(--muted); } .f-wire { fill: var(--wire); }
+.f-model { fill: var(--model); } .f-model-2 { fill: var(--model-2); } .f-model-soft { fill: var(--model-soft); } .f-model-text { fill: var(--model-text); } .f-on-model { fill: var(--on-model); }
+.f-code { fill: var(--code); } .f-code-soft { fill: var(--code-soft); } .f-code-text { fill: var(--code-text); } .f-on-code { fill: var(--on-code); }
+.f-bad { fill: var(--bad); } .f-bad-soft { fill: var(--bad-soft); } .f-bad-text { fill: var(--bad-text); } .f-on-bad { fill: var(--on-bad); }
+.s-bg { stroke: var(--bg); } .s-surface { stroke: var(--surface); } .s-line { stroke: var(--line); } .s-wire { stroke: var(--wire); }
+.s-ink { stroke: var(--ink); } .s-on-ink { stroke: var(--on-ink); }
+.s-model { stroke: var(--model); } .s-on-model { stroke: var(--on-model); } .s-code { stroke: var(--code); } .s-on-code { stroke: var(--on-code); }
+.s-bad { stroke: var(--bad); } .s-on-bad { stroke: var(--on-bad); }
+.c-model { stop-color: var(--model); } .c-mid { stop-color: var(--mid); } .c-code { stop-color: var(--code); }
+.mono { font-family: var(--lg-mono); }
+
+/* the page */
+.skip { position: absolute; left: var(--lg-s4); top: -60px; z-index: var(--lg-z-tip); padding: var(--lg-s2) var(--lg-s4); background: var(--surface); border-radius: var(--lg-r-s); }
+.skip:focus { top: var(--lg-s2); }
+.lg-nav__links a[aria-current] { color: var(--lg-accent); font-weight: 500; }
+.demo { max-width: 1280px; padding-top: var(--lg-s5); padding-bottom: var(--lg-s6); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--lg-s5); }
+.demo__head { display: grid; gap: var(--lg-s2); max-width: 82ch; }
+.demo__head p { margin: 0; }
+.demo__stage { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: var(--lg-s5); align-items: start; }
+.demo__canvas { background: var(--bg); border: 1px solid var(--lg-line); border-radius: var(--lg-r-l); overflow: hidden; }
+.demo__canvas svg { display: block; width: 100%; height: auto; }
+.demo__panel { display: grid; gap: var(--lg-s4); position: sticky; top: 60px; }
+.demo__now { display: grid; gap: var(--lg-s2); min-height: 196px; align-content: start; }
+.demo__now p { margin: 0; }
+.demo__count { font: 400 var(--lg-fs-0)/1.4 var(--lg-mono); color: var(--muted); }
+.demo__steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; }
+.demo__steps button { width: 100%; display: flex; gap: var(--lg-s3); align-items: baseline; padding: 5px var(--lg-s2); border: 0; border-radius: var(--lg-r-s); background: none; color: var(--ink); font: 400 var(--lg-fs-1)/1.4 var(--lg-font); text-align: left; cursor: pointer; }
+.demo__steps button::before { content: attr(data-n); flex: none; width: 2ch; font-family: var(--lg-mono); color: var(--muted); }
+.demo__steps button:hover { background: var(--soft); }
+.demo__steps button[aria-current] { background: color-mix(in srgb, var(--lg-accent) 12%, transparent); font-weight: 700; }
+.demo__keys { margin: 0; font-size: var(--lg-fs-1); color: var(--muted); }
+kbd { display: inline-block; min-width: 20px; padding: 0 5px; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; background: var(--surface); font: 400 var(--lg-fs-0)/18px var(--lg-mono); text-align: center; }
+@media (max-width: 920px) {
+  .demo__stage { grid-template-columns: minmax(0, 1fr); }
+  .demo__panel { position: static; }
+  .demo__now { min-height: 0; }
+  .lg-nav { flex-wrap: wrap; }
+}
+
+/* on a big screen: the stage alone, with one line under it */
+.present body { overflow: hidden; }
+.present :is(.lg-nav, .demo__head, .demo__keys, .demo__steps, .demo__more, .demo__now p:not(.demo__count)) { display: none; }
+.present .demo { max-width: none; padding: 0; gap: 0; }
+.present .demo__stage { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; align-items: stretch; gap: 0; height: 100vh; }
+.present .demo__canvas { border: 0; border-radius: 0; min-height: 0; }
+.present .demo__canvas svg { height: 100%; }
+.present .demo__panel { position: static; display: flex; justify-content: space-between; align-items: center; padding: var(--lg-s3) var(--lg-s5); border-top: 1px solid var(--lg-line); }
+.present .demo__now { min-height: 0; display: flex; align-items: baseline; gap: var(--lg-s3); padding: 0; border: 0; background: none; box-shadow: none; }
