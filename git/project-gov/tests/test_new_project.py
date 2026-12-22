@@ -97,14 +97,29 @@ class NewWorkspace(unittest.TestCase):
 
 
 class DryRun(unittest.TestCase):
+    def plan(self, dest: str) -> subprocess.CompletedProcess:
+        """A dry run from the skeleton's root, where the README runs the script."""
+        return subprocess.run([sys.executable, str(SCRIPT), "--name", "Demo", "--slug", "demo", "--dest", dest,
+                               "--dry-run"], cwd=bootstrap.SKELETON, capture_output=True, encoding="utf-8")
+
     def test_it_changes_nothing(self):
         with tempfile.TemporaryDirectory() as tmp:
             dest = Path(tmp) / "ws"
-            done = subprocess.run([sys.executable, str(SCRIPT), "--name", "Demo", "--slug", "demo", "--dest", str(dest),
-                                   "--dry-run"], capture_output=True, encoding="utf-8")
+            done = self.plan(str(dest))
             self.assertEqual(done.returncode, 0, done.stderr)
             self.assertIn("dry run: nothing changed", done.stdout)
             self.assertFalse(dest.exists())
+
+    def test_a_folder_beside_the_skeleton_is_fine(self):
+        done = self.plan("../demo-workspace-of-a-dry-run")
+        self.assertEqual(done.returncode, 0, done.stderr)
+        self.assertIn(str(bootstrap.SKELETON.parent / "demo-workspace-of-a-dry-run"), done.stdout)
+
+    def test_a_folder_inside_the_skeleton_is_refused(self):
+        for dest in ("workspace", "git/workspace", "docs/../workspace"):
+            done = self.plan(dest)
+            self.assertNotEqual(done.returncode, 0, dest)
+            self.assertIn("outside the skeleton", done.stderr)
 
 
 if __name__ == "__main__":

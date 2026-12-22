@@ -219,12 +219,12 @@ def main() -> int:
 
     if not re.fullmatch(r"[a-z][a-z0-9-]*", args.slug):
         sys.exit(f"--slug must be kebab-case (a-z, 0-9, -), not {args.slug!r}")
-    dest = Path(args.dest).absolute()
+    dest = Path(os.path.abspath(args.dest))  # not absolute(): that keeps a "..", which hides where the folder is
     if dest.exists() and any(dest.iterdir()):
         sys.exit(f"{dest} exists and is not empty")
-    if SKELETON in dest.parents or dest == SKELETON:
+    if dest.resolve().is_relative_to(SKELETON):
         sys.exit("--dest must be outside the skeleton")
-    drive = Path(args.shared).absolute() if args.shared else None
+    drive = Path(os.path.abspath(args.shared)) if args.shared else None
     if drive and not drive.is_dir():
         sys.exit(f"--shared {drive} is not a folder (create it on the drive first)")
     gov = dest / "git" / f"{args.slug}-gov"
