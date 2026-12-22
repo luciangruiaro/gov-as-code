@@ -16,9 +16,11 @@ What it does:
 2. Copies git/project-gov/ to <dest>/git/<slug>-gov/ (without .claude/, caches, .env, *.local.* files or itself).
 3. Drops the sample content, unless --keep-samples is given:
    - deletes the sample files (SAMPLES below);
-   - removes SAMPLE:BEGIN/END blocks, and table rows, bullets and notes marked SAMPLE, from the files it keeps;
-   - leaves Hello World behind: the sample repositories beside project-gov, and their entry in workspace.toml;
+   - removes SAMPLE:BEGIN/END blocks, and table rows, bullets, notes and settings marked SAMPLE, from the files it
+     keeps;
    - resets the backlog and feedback mirrors' indexes.
+   Hello World's code, in the three repositories beside project-gov, is never copied: --keep-samples keeps only the
+   documents about it.
 4. Replaces the placeholders: "Project Name", "Client Name", project-<repo> slugs, workspace.toml's slug and shared
    path, and the dates that start a project (ADR-001, WORKSPACE.md). Drops the notes that call a page the template
    (SKELETON:BEGIN/END), with or without the samples.
@@ -214,7 +216,7 @@ def main() -> int:
     p.add_argument("--client", default="the client", help="who the product is for (default: the client)")
     p.add_argument("--shared", help="an existing synced drive folder to fill and link in (default: a plain folder)")
     p.add_argument("--shared-name", default="shared", help="the drive's folder name in the workspace (default shared)")
-    p.add_argument("--keep-samples", action="store_true", help="keep the fictional sample content")
+    p.add_argument("--keep-samples", action="store_true", help="keep the fictional samples, except Hello World's code")
     p.add_argument("--no-git", action="store_true", help="do not run git init in the governance repository")
     p.add_argument("--dry-run", action="store_true", help="print the plan and change nothing")
     args = p.parse_args()
@@ -277,7 +279,8 @@ Next steps:
   3. Ask your coding agent to scaffold the skills: resources/skills/README.md says how.
   4. copy .env.example .env, then fill in what you use.
   5. Put the master PRD in Word into "{shared / 'PRD'}", then: py -3.12 prd/sync/sync.py --log "First mirror in Git"
-  6. Ratify ADR-001 at kickoff; fill in Team/ on the drive; clone the product repositories into "{dest / 'git'}".
+  6. Ratify ADR-001 at kickoff (architecture/decisions/README.md says how), and fill in Team/ on the drive.
+     Clone the product repositories into "{dest / 'git'}".
   7. py -3.12 -m unittest discover -s tests, then commit when ready.""")
     return 0
 
