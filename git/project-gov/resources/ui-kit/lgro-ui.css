@@ -1,0 +1,438 @@
+/* ==========================================================================
+   LGRO UI — Lucian Gruia's personal design system.  v1.0 · 2026-08-17
+   Tokens + components. Import this (plus fonts.css) into any app.
+   Prefix: .lg-* classes, --lg-* tokens.
+   Theming: three-state. Bare :root = light. The dark block appears twice —
+   once media-guarded for the un-stamped "system" state, once under
+   [data-theme="dark"] so an explicit toggle wins in both directions.
+   Never define a color only inside a media/theme block.
+   ========================================================================== */
+
+/* ---------- palette (raw, theme-independent) ---------- */
+:root {
+  --lg-charcoal: #2c2d2f;
+  --lg-cyan:     #0de7e7;
+  --lg-crimson:  #c73a52;
+  --lg-paper:    #eeeeee;
+
+  --lg-teal:  #1cb9c8;
+  --lg-navy:  #001240;
+  --lg-coral: #ed6a5a;
+  --lg-slate: #292f36;
+  --lg-gold:  #e4c02e;
+
+  /* ---------- semantic roles: LIGHT (the slides look) ----------
+     STRICT PALETTE: only the nine hexes above plus pure #ffffff / #000000 may
+     appear. Lighter/darker needs are expressed as opacity tints of a palette
+     color (color-mix with transparent or another palette color) — never a new
+     hex. The palette has no green, so there is no success/ok token: success
+     states speak through the accent. */
+  --lg-bg:        #eeeeee;
+  --lg-surface:   #ffffff;
+  --lg-surface-2: #eeeeee;
+  --lg-ink:       #2c2d2f;
+  --lg-muted:     color-mix(in srgb, var(--lg-charcoal) 62%, transparent);
+  --lg-line:      color-mix(in srgb, var(--lg-charcoal) 16%, transparent);
+
+  /* THE ACCENT FOLLOWS THE THEME: crimson leads light (the slides look),
+     cyan leads dark (the luciangruia.ro look). --lg-emphasis converges with
+     the accent per theme — kept as a separate token so markup keeps its
+     meaning. Raw cyan stays available for decor in both themes. */
+  --lg-accent:          #c73a52;
+  --lg-accent-contrast: #ffffff;   /* white on crimson fills */
+  --lg-accent-raw:      #0de7e7;
+  --lg-emphasis:        #c73a52;   /* never an error color */
+
+  --lg-info:   #1cb9c8;
+  --lg-warn:   #e4c02e;
+  --lg-danger: #ed6a5a;
+
+  --lg-shadow-1: 0 1px 2px rgba(0, 0, 0, .07);
+  --lg-shadow-2: 0 6px 24px rgba(0, 0, 0, .10);
+  --lg-glow: 0 0 0 3px color-mix(in srgb, var(--lg-accent) 30%, transparent);
+  --lg-hero-grad: linear-gradient(135deg, #ffffff 0%, #eeeeee 45%,
+                    color-mix(in srgb, var(--lg-crimson) 11%, #eeeeee) 100%);
+
+  /* ---------- geometry / rhythm (theme-independent) ---------- */
+  --lg-s1: 4px; --lg-s2: 8px; --lg-s3: 12px; --lg-s4: 16px;
+  --lg-s5: 24px; --lg-s6: 32px; --lg-s7: 48px;
+  --lg-r-s: 8px; --lg-r-m: 12px; --lg-r-l: 16px; --lg-r-round: 999px;
+
+  --lg-t-fast: 120ms; --lg-t-med: 220ms; --lg-t-slow: 420ms;
+  --lg-ease:   cubic-bezier(.2, .6, .2, 1);
+  --lg-spring: cubic-bezier(.34, 1.56, .64, 1);
+
+  --lg-z-nav: 40; --lg-z-toast: 80; --lg-z-tip: 90;
+
+  --lg-font: 'Roboto', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --lg-mono: 'Roboto Mono', ui-monospace, 'Cascadia Mono', monospace;
+
+  --lg-fs-0: 12px;  --lg-fs-1: 13px;  --lg-fs-2: 15px;  --lg-fs-3: 17px;
+  --lg-fs-4: 21px;  --lg-fs-5: 26px;  --lg-fs-6: 33px;  --lg-fs-7: 44px;
+
+  color-scheme: light;
+}
+
+/* ---------- semantic roles: DARK (the luciangruia.ro look) ---------- */
+/* system state (no stamp) — an explicit light choice beats a dark OS */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --lg-bg:        #2c2d2f;   /* charcoal IS the dark ground */
+    --lg-surface:   #292f36;   /* slate — bluer sibling, separated by line + shadow */
+    --lg-surface-2: color-mix(in srgb, var(--lg-paper) 7%, var(--lg-slate));
+    --lg-ink:       #eeeeee;
+    --lg-muted:     color-mix(in srgb, var(--lg-paper) 58%, transparent);
+    --lg-line:      color-mix(in srgb, var(--lg-paper) 14%, transparent);
+
+    --lg-accent:          #0de7e7;
+    --lg-accent-contrast: #001240;   /* navy on cyan fills */
+    --lg-accent-raw:      #0de7e7;
+    --lg-emphasis:        #0de7e7;   /* converges with the accent per theme */
+
+    --lg-info:   #1cb9c8;
+    --lg-warn:   #e4c02e;
+    --lg-danger: #ed6a5a;
+
+    --lg-shadow-1: 0 1px 2px rgba(0, 0, 0, .45);
+    --lg-shadow-2: 0 8px 28px rgba(0, 0, 0, .38);
+    --lg-glow: 0 0 0 3px color-mix(in srgb, var(--lg-accent) 28%, transparent);
+    --lg-hero-grad: linear-gradient(135deg, var(--lg-charcoal) 0%, var(--lg-navy) 100%);
+
+    color-scheme: dark;
+  }
+}
+/* explicit dark stamp — same set, so the toggle wins over a light OS too */
+:root[data-theme="dark"] {
+  --lg-bg:        #2c2d2f;
+  --lg-surface:   #292f36;
+  --lg-surface-2: color-mix(in srgb, var(--lg-paper) 7%, var(--lg-slate));
+  --lg-ink:       #eeeeee;
+  --lg-muted:     color-mix(in srgb, var(--lg-paper) 58%, transparent);
+  --lg-line:      color-mix(in srgb, var(--lg-paper) 14%, transparent);
+
+  --lg-accent:          #0de7e7;
+  --lg-accent-contrast: #001240;
+  --lg-accent-raw:      #0de7e7;
+  --lg-emphasis:        #0de7e7;
+
+  --lg-info:   #1cb9c8;
+  --lg-warn:   #e4c02e;
+  --lg-danger: #ed6a5a;
+
+  --lg-shadow-1: 0 1px 2px rgba(0, 0, 0, .45);
+  --lg-shadow-2: 0 8px 28px rgba(0, 0, 0, .38);
+  --lg-glow: 0 0 0 3px color-mix(in srgb, var(--lg-accent) 28%, transparent);
+  --lg-hero-grad: linear-gradient(135deg, var(--lg-charcoal) 0%, var(--lg-navy) 100%);
+
+  color-scheme: dark;
+}
+
+/* ---------- base ---------- */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--lg-bg);
+  color: var(--lg-ink);
+  font: 400 var(--lg-fs-2)/1.55 var(--lg-font);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+h1, h2, h3, h4 { margin: 0; font-weight: 700; letter-spacing: -.015em; text-wrap: balance; }
+h1 { font-size: var(--lg-fs-6); line-height: 1.15; }
+h2 { font-size: var(--lg-fs-5); line-height: 1.2; }
+h3 { font-size: var(--lg-fs-4); line-height: 1.25; }
+h4 { font-size: var(--lg-fs-3); }
+p  { margin: 0 0 var(--lg-s3); }
+a  { color: var(--lg-accent); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 2px; }
+small { font-size: var(--lg-fs-1); color: var(--lg-muted); }
+::selection { background: color-mix(in srgb, var(--lg-accent) 30%, transparent); }
+
+:is(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: none;
+  box-shadow: var(--lg-glow);
+  border-radius: var(--lg-r-s);
+}
+
+/* eyebrow label — the uppercase micro-heading */
+.lg-eyebrow {
+  display: inline-block;
+  font-size: var(--lg-fs-0);
+  font-weight: 500;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--lg-accent);
+}
+
+/* dashed divider — brand signature from luciangruia.ro */
+.lg-rule { border: 0; border-top: 1.5px dashed var(--lg-line); margin: var(--lg-s5) 0; }
+
+/* ---------- layout ---------- */
+.lg-container { max-width: 1080px; margin: 0 auto; padding: 0 var(--lg-s4); }
+.lg-grid { display: grid; gap: var(--lg-s4); grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+.lg-row { display: flex; align-items: center; gap: var(--lg-s2); flex-wrap: wrap; }
+.lg-spacer { flex: 1; }
+
+/* ---------- nav ---------- */
+.lg-nav {
+  position: sticky; top: 0; z-index: var(--lg-z-nav);
+  display: flex; align-items: center; gap: var(--lg-s3);
+  padding: var(--lg-s2) var(--lg-s4);
+  background: color-mix(in srgb, var(--lg-bg) 82%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--lg-line);
+}
+.lg-nav__brand { font-weight: 700; letter-spacing: .04em; white-space: nowrap; }
+.lg-nav__brand em { color: var(--lg-accent); font-style: normal; }
+.lg-nav__links { display: flex; gap: var(--lg-s3); overflow-x: auto; scrollbar-width: none; }
+.lg-nav__links::-webkit-scrollbar { display: none; }
+.lg-nav__links a { color: var(--lg-muted); font-size: var(--lg-fs-1); white-space: nowrap; }
+.lg-nav__links a:hover { color: var(--lg-ink); text-decoration: none; }
+
+/* ---------- buttons ---------- */
+.lg-btn {
+  appearance: none;
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--lg-s2);
+  min-height: 36px; padding: 0 var(--lg-s4);
+  border-radius: var(--lg-r-s);
+  border: 1.5px solid transparent;
+  font: 500 var(--lg-fs-1)/1 var(--lg-font);
+  cursor: pointer;
+  transition: transform var(--lg-t-fast) var(--lg-ease),
+              box-shadow var(--lg-t-med) var(--lg-ease),
+              background var(--lg-t-fast) var(--lg-ease),
+              color var(--lg-t-fast) var(--lg-ease);
+}
+.lg-btn:hover { transform: translateY(-1px); box-shadow: var(--lg-shadow-2); }
+.lg-btn:active { transform: translateY(0) scale(.985); box-shadow: none; }
+.lg-btn:disabled { opacity: .45; pointer-events: none; }
+
+.lg-btn--solid { background: var(--lg-accent); color: var(--lg-accent-contrast); }
+/* the signature: uppercase tracked outline in the theme's accent (the RECOMMENDATIONS button) */
+.lg-btn--outline {
+  background: transparent;
+  border-color: var(--lg-accent);
+  color: var(--lg-accent);
+  text-transform: uppercase;
+  letter-spacing: .09em;
+  font-size: var(--lg-fs-0);
+}
+.lg-btn--outline:hover { box-shadow: 0 0 14px color-mix(in srgb, var(--lg-accent-raw) 45%, transparent); }
+.lg-btn--ghost { background: transparent; color: var(--lg-ink); }
+.lg-btn--ghost:hover { background: var(--lg-surface-2); box-shadow: none; }
+.lg-btn--sm { min-height: 30px; padding: 0 var(--lg-s3); font-size: var(--lg-fs-0); }
+
+/* ---------- chips / badges ---------- */
+.lg-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 3px 10px;
+  border-radius: var(--lg-r-round);
+  font-size: var(--lg-fs-0); font-weight: 500;
+  background: var(--lg-surface-2); color: var(--lg-muted);
+  border: 1px solid var(--lg-line);
+}
+.lg-chip--accent { background: color-mix(in srgb, var(--lg-accent) 14%, transparent); color: var(--lg-accent); border-color: color-mix(in srgb, var(--lg-accent) 35%, transparent); }
+.lg-chip--warn   { background: color-mix(in srgb, var(--lg-gold) 16%, transparent); color: var(--lg-warn); border-color: color-mix(in srgb, var(--lg-gold) 40%, transparent); }
+.lg-chip--danger { background: color-mix(in srgb, var(--lg-coral) 14%, transparent); color: var(--lg-danger); border-color: color-mix(in srgb, var(--lg-coral) 36%, transparent); }
+
+/* ---------- cards ---------- */
+.lg-card {
+  background: var(--lg-surface);
+  border: 1px solid var(--lg-line);
+  border-radius: var(--lg-r-m);
+  box-shadow: var(--lg-shadow-1);
+  padding: var(--lg-s4);
+}
+.lg-card--lift { transition: transform var(--lg-t-med) var(--lg-spring), box-shadow var(--lg-t-med) var(--lg-ease), border-color var(--lg-t-med) var(--lg-ease); }
+.lg-card--lift:hover { transform: translateY(-3px); box-shadow: var(--lg-shadow-2); border-color: color-mix(in srgb, var(--lg-accent) 40%, var(--lg-line)); }
+.lg-card__title { font-size: var(--lg-fs-3); font-weight: 700; margin-bottom: var(--lg-s2); }
+
+/* ---------- forms ---------- */
+.lg-field { display: flex; flex-direction: column; gap: 6px; }
+.lg-label { font-size: var(--lg-fs-1); font-weight: 500; color: var(--lg-muted); }
+.lg-input, .lg-select select, textarea.lg-input {
+  width: 100%; min-height: 36px;
+  padding: 6px var(--lg-s3);
+  background: var(--lg-surface);
+  color: var(--lg-ink);
+  border: 1.5px solid var(--lg-line);
+  border-radius: var(--lg-r-s);
+  font: 400 var(--lg-fs-2)/1.4 var(--lg-font);
+  transition: border-color var(--lg-t-fast) var(--lg-ease), box-shadow var(--lg-t-fast) var(--lg-ease);
+}
+.lg-input:focus, .lg-select select:focus { outline: none; border-color: var(--lg-accent); box-shadow: var(--lg-glow); }
+.lg-input::placeholder { color: color-mix(in srgb, var(--lg-muted) 70%, transparent); }
+
+.lg-switch { position: relative; display: inline-flex; align-items: center; gap: var(--lg-s2); cursor: pointer; }
+.lg-switch input { position: absolute; opacity: 0; }
+.lg-switch__track {
+  width: 38px; height: 22px; border-radius: var(--lg-r-round);
+  background: var(--lg-surface-2); border: 1.5px solid var(--lg-line);
+  transition: background var(--lg-t-med) var(--lg-ease), border-color var(--lg-t-med) var(--lg-ease);
+  flex: none; position: relative;
+}
+.lg-switch__track::after {
+  content: ''; position: absolute; top: 2px; left: 2px;
+  width: 15px; height: 15px; border-radius: 50%;
+  background: var(--lg-muted);
+  transition: transform var(--lg-t-med) var(--lg-spring), background var(--lg-t-med) var(--lg-ease);
+}
+.lg-switch input:checked + .lg-switch__track { background: color-mix(in srgb, var(--lg-accent) 30%, transparent); border-color: var(--lg-accent); }
+.lg-switch input:checked + .lg-switch__track::after { transform: translateX(16px); background: var(--lg-accent); }
+.lg-switch input:focus-visible + .lg-switch__track { box-shadow: var(--lg-glow); }
+
+/* ---------- tabs ---------- */
+.lg-tabs { display: flex; gap: var(--lg-s1); border-bottom: 1.5px solid var(--lg-line); overflow-x: auto; }
+.lg-tab {
+  appearance: none; background: none; border: 0; cursor: pointer;
+  padding: var(--lg-s2) var(--lg-s3);
+  font: 500 var(--lg-fs-1)/1 var(--lg-font);
+  color: var(--lg-muted);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1.5px;
+  white-space: nowrap;
+  transition: color var(--lg-t-fast) var(--lg-ease), border-color var(--lg-t-fast) var(--lg-ease);
+}
+.lg-tab:hover { color: var(--lg-ink); }
+.lg-tab[aria-selected="true"] { color: var(--lg-accent); border-bottom-color: var(--lg-accent); }
+
+/* ---------- table ---------- */
+.lg-table-wrap { overflow-x: auto; border: 1px solid var(--lg-line); border-radius: var(--lg-r-m); }
+.lg-table { width: 100%; border-collapse: collapse; font-size: var(--lg-fs-1); }
+.lg-table th {
+  text-align: left; font-weight: 500; font-size: var(--lg-fs-0);
+  text-transform: uppercase; letter-spacing: .07em;
+  color: var(--lg-muted); background: var(--lg-surface-2);
+  padding: var(--lg-s2) var(--lg-s3);
+}
+.lg-table td { padding: var(--lg-s2) var(--lg-s3); border-top: 1px solid var(--lg-line); font-variant-numeric: tabular-nums; }
+.lg-table tbody tr { transition: background var(--lg-t-fast) var(--lg-ease); }
+.lg-table tbody tr:hover { background: color-mix(in srgb, var(--lg-accent) 6%, transparent); }
+
+/* ---------- alerts ---------- */
+.lg-alert {
+  display: flex; gap: var(--lg-s2); align-items: baseline;
+  padding: var(--lg-s3) var(--lg-s4);
+  border-radius: var(--lg-r-s);
+  border: 1px solid var(--lg-line);
+  border-left: 3px solid var(--lg-muted);
+  background: var(--lg-surface);
+  font-size: var(--lg-fs-1);
+}
+.lg-alert--info   { border-left-color: var(--lg-info);   background: color-mix(in srgb, var(--lg-info) 7%, var(--lg-surface)); }
+.lg-alert--warn   { border-left-color: var(--lg-warn);   background: color-mix(in srgb, var(--lg-gold) 9%, var(--lg-surface)); }
+.lg-alert--danger { border-left-color: var(--lg-danger); background: color-mix(in srgb, var(--lg-coral) 8%, var(--lg-surface)); }
+
+/* ---------- toast ---------- */
+.lg-toasts { position: fixed; bottom: var(--lg-s4); left: 50%; transform: translateX(-50%); z-index: var(--lg-z-toast); display: flex; flex-direction: column; gap: var(--lg-s2); width: min(92vw, 380px); }
+.lg-toast {
+  background: var(--lg-surface);
+  color: var(--lg-ink);
+  border: 1px solid var(--lg-line);
+  border-left: 3px solid var(--lg-accent);
+  border-radius: var(--lg-r-s);
+  box-shadow: var(--lg-shadow-2);
+  padding: var(--lg-s3) var(--lg-s4);
+  font-size: var(--lg-fs-1);
+  animation: lg-toast-in var(--lg-t-med) var(--lg-spring);
+}
+@keyframes lg-toast-in { from { opacity: 0; transform: translateY(10px) scale(.97); } }
+
+/* ---------- tooltip ---------- */
+[data-lg-tip] { position: relative; }
+[data-lg-tip]::after {
+  content: attr(data-lg-tip);
+  position: absolute; bottom: calc(100% + 7px); left: 50%; translate: -50% 0;
+  background: var(--lg-ink); color: var(--lg-bg);
+  font-size: var(--lg-fs-0); line-height: 1.3; white-space: nowrap;
+  padding: 4px 9px; border-radius: 6px;
+  opacity: 0; scale: .92; pointer-events: none;
+  transition: opacity var(--lg-t-fast) var(--lg-ease), scale var(--lg-t-fast) var(--lg-spring);
+  z-index: var(--lg-z-tip);
+}
+[data-lg-tip]:hover::after, [data-lg-tip]:focus-visible::after { opacity: 1; scale: 1; }
+
+/* ---------- code / kbd ---------- */
+.lg-code {
+  background: var(--lg-surface-2);
+  border: 1px solid var(--lg-line);
+  border-radius: var(--lg-r-s);
+  padding: var(--lg-s3) var(--lg-s4);
+  font: 400 var(--lg-fs-1)/1.6 var(--lg-mono);
+  overflow-x: auto;
+  margin: 0;
+}
+code { font: 400 .92em var(--lg-mono); background: var(--lg-surface-2); padding: 1px 5px; border-radius: 5px; }
+.lg-code code { background: none; padding: 0; }
+kbd {
+  font: 500 var(--lg-fs-0)/1 var(--lg-mono);
+  background: var(--lg-surface);
+  border: 1px solid var(--lg-line);
+  border-bottom-width: 2px;
+  border-radius: 6px;
+  padding: 3px 6px;
+}
+
+/* ---------- progress / skeleton ---------- */
+.lg-progress { height: 6px; border-radius: var(--lg-r-round); background: var(--lg-surface-2); overflow: hidden; }
+.lg-progress > span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--lg-accent), var(--lg-accent-raw)); transition: width var(--lg-t-slow) var(--lg-ease); }
+.lg-skeleton {
+  border-radius: var(--lg-r-s);
+  background: linear-gradient(100deg, var(--lg-surface-2) 40%, color-mix(in srgb, var(--lg-ink) 7%, var(--lg-surface-2)) 50%, var(--lg-surface-2) 60%);
+  background-size: 200% 100%;
+  animation: lg-shimmer 1.4s infinite linear;
+}
+@keyframes lg-shimmer { to { background-position: -200% 0; } }
+
+/* ---------- stat tile ---------- */
+.lg-stat { display: flex; flex-direction: column; gap: 2px; }
+.lg-stat__label { font-size: var(--lg-fs-0); font-weight: 500; letter-spacing: .07em; text-transform: uppercase; color: var(--lg-muted); }
+.lg-stat__value { font-size: var(--lg-fs-5); font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; line-height: 1.1; }
+
+/* ---------- hero ---------- */
+.lg-hero {
+  position: relative; overflow: hidden;
+  background: var(--lg-hero-grad);
+  border-bottom: 1px solid var(--lg-line);
+}
+.lg-hero__inner { position: relative; z-index: 1; padding: var(--lg-s7) 0 var(--lg-s6); }
+.lg-hero h1 { font-size: clamp(var(--lg-fs-6), 6vw, var(--lg-fs-7)); }
+.lg-hero .lg-hero__sub { color: var(--lg-muted); max-width: 56ch; margin-top: var(--lg-s2); }
+.lg-hero__canvas { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; }
+
+/* centered hero — the luciangruia.ro/root pattern: uppercase display + typed line */
+.lg-hero--center { text-align: center; }
+.lg-hero--center .lg-hero__inner { display: flex; flex-direction: column; align-items: center; }
+.lg-hero--center h1 { text-transform: uppercase; letter-spacing: .045em; }
+.lg-hero__type { font-size: var(--lg-fs-4); color: var(--lg-muted); margin: var(--lg-s2) 0 0; min-height: 1.5em; }
+.lg-typewriter { color: var(--lg-accent); font-weight: 500; }
+.lg-typewriter::after {
+  content: '';
+  display: inline-block;
+  width: 2px; height: 1em;
+  margin-left: 2px;
+  vertical-align: -0.15em;
+  background: var(--lg-accent);
+  animation: lg-caret 1.1s step-end infinite;
+}
+@keyframes lg-caret { 50% { opacity: 0; } }
+
+/* ---------- reveal on scroll ---------- */
+.lg-reveal { opacity: 0; transform: translateY(14px); transition: opacity var(--lg-t-slow) var(--lg-ease), transform var(--lg-t-slow) var(--lg-ease); }
+.lg-reveal.is-in { opacity: 1; transform: none; }
+
+/* ---------- touch density ---------- */
+@media (pointer: coarse) {
+  .lg-btn { min-height: 42px; }
+  .lg-btn--sm { min-height: 36px; }
+  .lg-input, .lg-select select { min-height: 42px; }
+}
+
+/* ---------- reduced motion: calm everything ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  html { scroll-behavior: auto; }
+  .lg-reveal { opacity: 1; transform: none; }
+}

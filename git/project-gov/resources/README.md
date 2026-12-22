@@ -2,7 +2,7 @@
 
 | Path | Holds | Written by | Naming |
 |---|---|---|---|
-| [`ui-kit/`](ui-kit/README.md) | The design tokens and components every screen and report uses | People | — |
+| [`ui-kit/`](ui-kit/README.md) | The brand every page wears, in two files you can swap for your own | People | — |
 | [`skills/`](skills/README.md) | Where the project's skills come from (`sources.toml`), and how an agent scaffolds them | People, through a PR | — |
 | [`work/brainstorms/`](work/brainstorms/README.md) | Framings of a rough idea, compared, with one recommended | `dev-brainstorm` | `<YYYY-MM>/<slug>/<slug>.md` |
 | [`work/plans/`](work/plans/README.md) | Roadmaps and ship-in-one-session phase plans, program maps | `dev-plan`, `dev-map` | `<YYYY-MM>/<slug>/<slug>.md` + `STATUS.md` + `phases/`; `<program>/MAP.md` |

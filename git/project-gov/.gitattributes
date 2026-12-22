@@ -9,5 +9,6 @@
 *.jpg binary
 *.webp binary
 
-# Generated: review the source instead (prd/sync/sync.py writes the mirror from Word)
+# Generated: review the source instead (prd/sync/sync.py writes the mirror from Word; the kit embeds its fonts)
 prd/*Master*.md linguist-generated=true
+resources/ui-kit/fonts.css linguist-generated=true

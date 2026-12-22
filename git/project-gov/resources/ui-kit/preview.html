@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UI kit preview</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="lgro-ui.css">
+<style>
+  /* Layout only. Every colour, size, radius, shadow and typeface below comes from the kit. */
+  main.lg-container { padding-top: var(--lg-s6); padding-bottom: var(--lg-s7); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--lg-s7); }
+  main > section { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--lg-s4); scroll-margin-top: 60px; }
+  main p { margin: 0; }
+  .swatches { display: grid; gap: var(--lg-s3); grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  .swatch { display: grid; gap: var(--lg-s2); font: 400 var(--lg-fs-0)/1.4 var(--lg-mono); }
+  .swatch i { height: 56px; border-radius: var(--lg-r-s); border: 1px solid var(--lg-line); }
+  .scale > div { display: flex; align-items: baseline; gap: var(--lg-s4); padding: var(--lg-s2) 0; border-top: 1px solid var(--lg-line); }
+  .scale code { flex: none; width: 92px; }
+  .scale span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .shapes { display: flex; flex-wrap: wrap; gap: var(--lg-s5); }
+  .shapes div { width: 150px; height: 84px; display: grid; place-items: center; background: var(--lg-surface); border: 1px solid var(--lg-line); font: 400 var(--lg-fs-0)/1 var(--lg-mono); }
+  .stack { display: grid; gap: var(--lg-s4); align-content: start; }
+</style>
+</head>
+<body>
+<nav class="lg-nav">
+  <span class="lg-nav__brand">UI <em>kit</em></span>
+  <div class="lg-nav__links"><a href="#colour">Colour</a><a href="#type">Type</a><a href="#shape">Shape</a><a href="#components">Components</a></div>
+  <span class="lg-spacer"></span>
+  <button class="lg-btn lg-btn--ghost lg-btn--sm" id="theme">Theme: system</button>
+</nav>
+
+<header class="lg-hero"><div class="lg-container"><div class="lg-hero__inner">
+  <span class="lg-eyebrow">Preview</span>
+  <h1>The brand every page wears</h1>
+  <p class="lg-hero__sub">This page has no colours, sizes or typefaces of its own. Replace <code>lgro-ui.css</code> and <code>fonts.css</code>, reload, and it shows your brand in both themes.</p>
+</div></div></header>
+
+<main class="lg-container">
+  <section id="colour">
+    <h2>Colour</h2>
+    <p>Pages use the roles. They change with the theme.</p>
+    <div class="swatches">
+      <div class="swatch"><i style="background:var(--lg-accent)"></i>--lg-accent</div>
+      <div class="swatch"><i style="background:var(--lg-ink)"></i>--lg-ink</div>
+      <div class="swatch"><i style="background:var(--lg-muted)"></i>--lg-muted</div>
+      <div class="swatch"><i style="background:var(--lg-line)"></i>--lg-line</div>
+      <div class="swatch"><i style="background:var(--lg-bg)"></i>--lg-bg</div>
+      <div class="swatch"><i style="background:var(--lg-surface)"></i>--lg-surface</div>
+      <div class="swatch"><i style="background:var(--lg-surface-2)"></i>--lg-surface-2</div>
+      <div class="swatch"><i style="background:var(--lg-info)"></i>--lg-info</div>
+      <div class="swatch"><i style="background:var(--lg-warn)"></i>--lg-warn</div>
+      <div class="swatch"><i style="background:var(--lg-danger)"></i>--lg-danger</div>
+    </div>
+    <p>The palette is fixed. Charts and diagrams use it.</p>
+    <div class="swatches">
+      <div class="swatch"><i style="background:var(--lg-crimson)"></i>--lg-crimson</div>
+      <div class="swatch"><i style="background:var(--lg-cyan)"></i>--lg-cyan</div>
+      <div class="swatch"><i style="background:var(--lg-teal)"></i>--lg-teal</div>
+      <div class="swatch"><i style="background:var(--lg-gold)"></i>--lg-gold</div>
+      <div class="swatch"><i style="background:var(--lg-coral)"></i>--lg-coral</div>
+      <div class="swatch"><i style="background:var(--lg-navy)"></i>--lg-navy</div>
+      <div class="swatch"><i style="background:var(--lg-slate)"></i>--lg-slate</div>
+      <div class="swatch"><i style="background:var(--lg-charcoal)"></i>--lg-charcoal</div>
+      <div class="swatch"><i style="background:var(--lg-paper)"></i>--lg-paper</div>
+    </div>
+  </section>
+
+  <section id="type">
+    <h2>Type</h2>
+    <div class="scale">
+      <div><code>--lg-fs-7</code><span style="font-size:var(--lg-fs-7);font-weight:700">Version the project</span></div>
+      <div><code>--lg-fs-6</code><span style="font-size:var(--lg-fs-6);font-weight:700">Version the project, not just the code</span></div>
+      <div><code>--lg-fs-5</code><span style="font-size:var(--lg-fs-5);font-weight:700">Version the project, not just the code</span></div>
+      <div><code>--lg-fs-4</code><span style="font-size:var(--lg-fs-4)">English for judgement, code for guarantees</span></div>
+      <div><code>--lg-fs-3</code><span style="font-size:var(--lg-fs-3)">English for judgement, code for guarantees</span></div>
+      <div><code>--lg-fs-2</code><span style="font-size:var(--lg-fs-2)">Body text. English for judgement, code for guarantees.</span></div>
+      <div><code>--lg-fs-1</code><span style="font-size:var(--lg-fs-1)">Labels and tables. English for judgement, code for guarantees.</span></div>
+      <div><code>--lg-mono</code><span style="font-family:var(--lg-mono)">py -3.12 prd/sync/impact.py --write</span></div>
+    </div>
+  </section>
+
+  <section id="shape">
+    <h2>Shape and depth</h2>
+    <div class="shapes">
+      <div style="border-radius:var(--lg-r-s)">--lg-r-s</div>
+      <div style="border-radius:var(--lg-r-m)">--lg-r-m</div>
+      <div style="border-radius:var(--lg-r-l)">--lg-r-l</div>
+      <div style="border-radius:var(--lg-r-m);box-shadow:var(--lg-shadow-1)">--lg-shadow-1</div>
+      <div style="border-radius:var(--lg-r-m);box-shadow:var(--lg-shadow-2)">--lg-shadow-2</div>
+    </div>
+  </section>
+
+  <section id="components">
+    <h2>Components</h2>
+    <div class="lg-row">
+      <button class="lg-btn lg-btn--solid">Ratify</button>
+      <button class="lg-btn lg-btn--outline">Propose</button>
+      <button class="lg-btn lg-btn--ghost">Cancel</button>
+      <span class="lg-chip lg-chip--accent">VISION-RATIFIED</span>
+      <span class="lg-chip">DRAFT</span>
+      <span class="lg-chip lg-chip--warn">due for review</span>
+      <span class="lg-chip lg-chip--danger">deviation</span>
+    </div>
+    <div class="lg-grid">
+      <div class="lg-card stack">
+        <div class="lg-stat"><span class="lg-stat__label">Open questions</span><span class="lg-stat__value">2</span></div>
+        <label class="lg-field"><span class="lg-label">Requirement id</span><input class="lg-input" placeholder="FR-001"></label>
+        <label class="lg-switch"><input type="checkbox" checked><span class="lg-switch__track"></span>Keep the samples</label>
+      </div>
+      <div class="lg-card stack">
+        <div class="lg-card__title">A card</div>
+        <div class="lg-alert lg-alert--info"><span>One decision cites the changed requirement.</span></div>
+        <div class="lg-alert lg-alert--warn"><span>The mirror is older than the Word document.</span></div>
+        <div class="lg-alert lg-alert--danger"><span>The code departs from a ratified decision.</span></div>
+      </div>
+    </div>
+    <div class="lg-table-wrap"><table class="lg-table">
+      <thead><tr><th>Decision</th><th>Status</th><th>Rests on</th></tr></thead>
+      <tbody>
+        <tr><td>ADR-001</td><td>DRAFT</td><td>—</td></tr>
+        <tr><td>ADR-002</td><td>DRAFT</td><td>FR-001, NFR-002, OI-001</td></tr>
+      </tbody>
+    </table></div>
+    <pre class="lg-code"><code>py -3.12 tools/architecture/adr_index.py --check</code></pre>
+  </section>
+</main>
+
+<script>
+  // System, light, dark: the reader's choice is remembered, and beats the system's.
+  const root = document.documentElement, button = document.getElementById('theme');
+  const modes = ['system', 'light', 'dark'];
+  let mode = 'system';
+  try { mode = localStorage.getItem('lg-theme') || mode; } catch { /* no storage: start from the system's */ }
+  const apply = () => {
+    if (mode === 'system') root.removeAttribute('data-theme'); else root.dataset.theme = mode;
+    button.textContent = 'Theme: ' + mode;
+  };
+  button.addEventListener('click', () => {
+    mode = modes[(modes.indexOf(mode) + 1) % modes.length];
+    try { localStorage.setItem('lg-theme', mode); } catch { /* the choice lasts for this page only */ }
+    apply();
+  });
+  apply();
+</script>
+</body>
+</html>
