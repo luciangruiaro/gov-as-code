@@ -60,4 +60,7 @@ project's on the same machine.
 | Port | Serves |
 |---|---|
 | 47100 | Local preview of this repository's HTML (`py -3.12 -m http.server 47100`) |
-| 47101–47199 | Free: assign here, one row each |
+| 47101 | SAMPLE: Hello World's web page, `project-fe` ([ADR-004](../architecture/decisions/ADR-004-sample-hello-world-three-repositories.md)) |
+| 47102 | SAMPLE: Hello World's API, `project-be` |
+| 47103 | SAMPLE: Hello World's Postgres, `project-db` |
+| The rest, up to 47199 | Free: assign here, one row each |
