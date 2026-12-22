@@ -51,14 +51,14 @@ _No files yet: see the folder's README for what goes here._
 
 | File | Size | Saved |
 |---|---|---|
-| [Bot notes.md](Team/Bot%20notes.md) | 657 B | 2026-07-01 |
-| [Competency matrix.md](Team/Competency%20matrix.md) | 670 B | 2026-07-01 |
-| [Directives.md](Team/Directives.md) | 771 B | 2026-07-01 |
+| [Bot notes.md](Team/Bot%20notes.md) | 746 B | 2026-12-22 |
+| [Competency matrix.md](Team/Competency%20matrix.md) | 779 B | 2026-12-22 |
+| [Directives.md](Team/Directives.md) | 752 B | 2026-12-22 |
 | [Ideas/Solution architect - ideas.md](Team/Ideas/Solution%20architect%20-%20ideas.md) | 523 B | 2026-07-01 |
 | [Proposals/2026-01-16 - Where in-app feedback lives.md](Team/Proposals/2026-01-16%20-%20Where%20in-app%20feedback%20lives.md) | 1 KB | 2026-07-01 |
 | [Proposals/_template - pros and cons.md](Team/Proposals/_template%20-%20pros%20and%20cons.md) | 786 B | 2026-07-01 |
-| [Responsibilities matrix.md](Team/Responsibilities%20matrix.md) | 2 KB | 2026-07-01 |
-| [Team structure.md](Team/Team%20structure.md) | 1010 B | 2026-07-01 |
+| [Responsibilities matrix.md](Team/Responsibilities%20matrix.md) | 3 KB | 2026-12-22 |
+| [Team structure.md](Team/Team%20structure.md) | 1 KB | 2026-12-22 |
 
 ## Transcripts
 
