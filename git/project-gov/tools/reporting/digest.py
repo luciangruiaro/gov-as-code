@@ -134,9 +134,10 @@ def mtime(path: Path) -> datetime | None:
 
 
 def table_rows(text: str, first: str) -> list[list[str]]:
-    """The cells of the Markdown table rows whose first cell matches the regex `first`."""
+    """The cells of the Markdown table rows whose first cell matches the regex `first`. Example rows in an HTML comment
+    don't count."""
     rows = []
-    for line in text.splitlines():
+    for line in re.sub(r"<!--.*?-->", "", text, flags=re.DOTALL).splitlines():
         if line.startswith("|"):
             cells = [c.strip() for c in line.strip().strip("|").split("|")]
             if cells and re.fullmatch(first, cells[0]):

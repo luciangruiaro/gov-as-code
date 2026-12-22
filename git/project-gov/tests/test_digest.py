@@ -132,7 +132,12 @@ class Code(unittest.TestCase):
                   "| Id | Question | Requirements | Owner (role) | Status | Answer (date) |\n|---|---|---|---|---|---|\n"
                   "| q1 | Which provider? | FR-001 | client IT lead | open | — |\n"
                   "| q2 | Which region? | NFR-001 | devops engineer | answered | EU (2026-11-01) |\n")
+            write(ws.root / "architecture" / "deviations" / "README.md",
+                  "| ID | ADR § | As-built deviation | Evidence | Severity | Disposition |\n|---|---|---|---|---|---|\n"
+                  "| — | — | No deviations recorded yet. | — | — | — |\n\n"
+                  "<!-- Example row:\n| DEV-001 | ADR-002 | An example | x.py:1 | LOW | tracked |\n-->\n")
             text = digest.governance_section(ws, last_24h())
+        self.assertIn("deviation register: 0 row(s)", text)
         self.assertIn("ADR-001: DRAFT → VISION-RATIFIED (One)", text)
         self.assertIn("ADR-002: new, DRAFT (Two)", text)
         self.assertIn("open questions: 1", text)
