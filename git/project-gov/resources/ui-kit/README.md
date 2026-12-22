@@ -14,6 +14,9 @@ rebuild.
 The kit that ships here is **LGRO UI**. It is a default, not a fixed look: a project with a
 brand of its own swaps it in on the first day.
 
+The typefaces, Roboto and Roboto Mono, belong to their project authors and come under the
+[SIL Open Font License 1.1](https://openfontlicense.org): you may use, embed and share them.
+
 ## Use it in a page
 
 ```html
