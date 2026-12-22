@@ -20,6 +20,18 @@ every change is a diff that people can review, and a changed requirement can be 
 decision that rests on it. The mirror joins the two worlds. It runs one way, so the two copies
 never compete.
 
+## Without a Word document
+
+Some projects keep their requirements in Markdown from the start. There is nothing to mirror then,
+and `impact.py` works on the file as it is:
+
+1. Keep them here, in `Requirements (Master).md`. The tools find the file by the word `Master`.
+2. In [`AGENTS.md`](../AGENTS.md#hard-rules), rewrite hard rule 1: people edit this file, and it is
+   the source. Copy the rule to `.github/copilot-instructions.md`, because a test compares the two.
+3. Before you commit a change to it, run `py -3.12 prd/sync/impact.py --write`.
+
+Leave out `sync.py`. It looks for a Word document, and stops with a message when there is none.
+
 ## Requirement ids are the contract
 
 An ADR, a question or a plan cites a requirement by its id, such as `FR-001`. Keep ids stable,
