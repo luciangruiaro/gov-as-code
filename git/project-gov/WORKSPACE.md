@@ -2,7 +2,13 @@
 
 > Where everything lives, who writes it and how it flows. The map describes the current state
 > only. People keep its text, and `py -3.12 tools/workspace/index.py` generates the tree in
-> section 2. **Refreshed:** 2026-01-15.
+> section 2. **Refreshed:** 2026-12-22.
+
+<!-- SKELETON:BEGIN (a new project never gets this note) -->
+> [!NOTE]
+> This is the template's map. A new project's copy has its own name and its own repositories in
+> it, and leaves Hello World out.
+<!-- SKELETON:END -->
 
 [1. At a glance](#1-the-workspace-at-a-glance) ·
 [2. Tree](#2-tree) ·

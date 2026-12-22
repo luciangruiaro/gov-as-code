@@ -6,6 +6,13 @@ hour, what the client edits and what people say. Once something is agreed, it mo
 other half, the governance repository in Git, which keeps its history.
 [`WORKSPACE.md`](../git/project-gov/WORKSPACE.md) maps both halves.
 
+<!-- SKELETON:BEGIN (a new project never gets this note) -->
+> [!NOTE]
+> This is the template, so `shared/` is an ordinary folder here. In a project it is a folder on the
+> team's drive, linked in beside `git/`: section 5 of the map has the commands. The files marked
+> SAMPLE are fictional, and a new project starts without them.
+<!-- SKELETON:END -->
+
 ## Drive or Git?
 
 | Keep it here when… | Keep it in the governance repository when… |
@@ -71,9 +78,3 @@ A folder can be added or dropped. Give a new one a README like these, and a row 
 5. **Names follow the folder's README.** Dates come first, as `YYYY-MM-DD`, so files sort by
    time.
 
-<!-- SAMPLE:BEGIN (skeleton only) -->
-> [!NOTE]
-> In this skeleton, `shared/` is an ordinary folder, so you can see its shape. In a project it
-> is a folder on the team's drive, linked in beside `git/`: `WORKSPACE.md` section 5 has the
-> commands. The files marked SAMPLE are fictional, and a new project drops them.
-<!-- SAMPLE:END -->

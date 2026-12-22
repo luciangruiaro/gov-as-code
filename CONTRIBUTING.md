@@ -64,8 +64,9 @@ If you changed Hello World, run its own checks too:
 3. **A tool can be trusted.** It uses only Python's standard library, gives the same output for
    the same input, and has a test.
 4. **A page matches the code.** It says what works today, and labels what is still a stub.
-5. **Nothing links out of `git/project-gov/` to this repository's own pages.** A new project
-   gets that folder and `shared/`, and nothing else.
+5. **Nothing links out of `git/project-gov/` to this repository's own pages.** A new project gets
+   that folder and `shared/`, and nothing else. The exception is a note between `SKELETON:BEGIN`
+   and `SKELETON:END`, which says that a page is the template: the bootstrap always drops it.
 
 ## Write a page
 

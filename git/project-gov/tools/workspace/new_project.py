@@ -20,7 +20,8 @@ What it does:
    - leaves Hello World behind: the sample repositories beside project-gov, and their entry in workspace.toml;
    - resets the backlog and feedback mirrors' indexes.
 4. Replaces the placeholders: "Project Name", "Client Name", project-<repo> slugs, workspace.toml's slug and shared
-   path, and the dates that start a project (ADR-001, WORKSPACE.md).
+   path, and the dates that start a project (ADR-001, WORKSPACE.md). Drops the notes that call a page the template
+   (SKELETON:BEGIN/END), with or without the samples.
 5. Rebuilds the ADR index, the drive's INDEX.md and the tree in WORKSPACE.md. Runs `git init -b main` (unless
    --no-git). It commits nothing, and installs no skill: the next steps say how.
 """
@@ -83,6 +84,7 @@ EMPTY_INDEXES = {
 SAMPLE_BLOCK = re.compile(r"^<!-- SAMPLE:BEGIN.*?<!-- SAMPLE:END -->\n?", re.MULTILINE | re.DOTALL)
 SAMPLE_SETTINGS = re.compile(r"\n*^# SAMPLE:BEGIN.*?^# SAMPLE:END$", re.MULTILINE | re.DOTALL)  # in workspace.toml
 SAMPLE_LINE = re.compile(r"^[|>-].*\bSAMPLE\b.*\n?", re.MULTILINE)
+SKELETON_NOTE = re.compile(r"^<!-- SKELETON:BEGIN.*?<!-- SKELETON:END -->\n*", re.MULTILINE | re.DOTALL)
 EMPTY_DATED = re.compile(r"^## \d{4}-\d{2}-\d{2}\n\s*(?=^## |\Z)", re.MULTILINE)
 
 
@@ -175,13 +177,14 @@ def untouched(path: Path, root: Path, samples: list[Path]) -> bool:
 def replace_placeholders(root: Path, args: argparse.Namespace, today: str, samples: list[Path],
                          mine: set[Path] | None = None) -> None:
     rules = [
+        (SKELETON_NOTE, ""),
         ("Project Name", args.name),
         ("Client Name", args.client),
         (re.compile(r"\bproject-(gov|be|fe|db|data|devops|test)\b"), rf"{args.slug}-\1"),
         ('slug = "project"', f'slug = "{args.slug}"'),
         ('path = "../../shared"', f'path = "../../{args.shared_name}"'),
         ("**Date:** 2026-01-05 · **Decided by:** solution architect", f"**Date:** {today} · **Decided by:** solution architect"),
-        ("**Refreshed:** 2026-01-15", f"**Refreshed:** {today}"),
+        (re.compile(r"\*\*Refreshed:\*\* \d{4}-\d{2}-\d{2}"), f"**Refreshed:** {today}"),
     ]
     for path in sorted(root.rglob("*")):
         if not path.is_file() or not is_text(path) or untouched(path, root, samples) or not ours(path, mine):

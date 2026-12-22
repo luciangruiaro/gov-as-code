@@ -3,6 +3,7 @@
 Skeleton only: the bootstrap leaves itself and this file out of every new project."""
 from __future__ import annotations
 
+import argparse
 import re
 import shutil
 import subprocess
@@ -40,6 +41,16 @@ class Template(unittest.TestCase):
             shutil.copytree(src, dst, ignore=bootstrap.skip)
             copied = sorted(p.relative_to(dst).as_posix() for p in dst.rglob("*") if p.is_file())
         self.assertEqual(copied, [".env.example", "AGENTS.md", "tools/workspace/index.py"])
+
+
+class Placeholders(unittest.TestCase):
+    def test_the_map_is_dated_on_the_day_the_project_starts(self):
+        args = argparse.Namespace(name="Demo", client="Demo Ltd", slug="demo", shared_name="shared")
+        with tempfile.TemporaryDirectory() as tmp:
+            page = Path(tmp) / "WORKSPACE.md"
+            page.write_text("**Refreshed:** 2026-01-02.\n", encoding="utf-8")
+            bootstrap.replace_placeholders(Path(tmp), args, "2026-02-03", [])
+            self.assertEqual(page.read_text(encoding="utf-8"), "**Refreshed:** 2026-02-03.\n")
 
 
 class NewWorkspace(unittest.TestCase):
@@ -85,6 +96,9 @@ class NewWorkspace(unittest.TestCase):
         left = [f"{rel}: {hit.group()}" for rel, text in self.texts() if (hit := PLACEHOLDERS.search(text))]
         self.assertEqual(left, [])
 
+    def test_nothing_calls_itself_the_template(self):
+        self.assertEqual([rel for rel, text in self.texts() if "SKELETON:" in text], [])
+
     def test_the_generated_files_are_current(self):
         for tool in ("tools/workspace/index.py", "tools/architecture/adr_index.py"):
             check = subprocess.run([sys.executable, tool, "--check"], cwd=self.gov, capture_output=True, encoding="utf-8")
@@ -99,6 +113,18 @@ class NewWorkspace(unittest.TestCase):
         again = self.start("--no-git")
         self.assertNotEqual(again.returncode, 0)
         self.assertIn("not empty", again.stderr)
+
+
+class KeptSamples(unittest.TestCase):
+    def test_the_samples_stay_and_the_notes_about_the_template_go(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            dest = Path(tmp) / "workspace"
+            done = subprocess.run([sys.executable, str(SCRIPT), "--name", "Demo", "--slug", "demo", "--dest", str(dest),
+                                   "--keep-samples", "--no-git"], capture_output=True, encoding="utf-8")
+            self.assertEqual(done.returncode, 0, done.stderr)
+            gov, pages = dest / "git" / "demo-gov", sorted(dest.rglob("*.md"))
+            self.assertEqual([p.name for p in bootstrap.sample_paths(gov, dest / "shared") if not p.exists()], [])
+            self.assertEqual([p.name for p in pages if "SKELETON:" in p.read_text(encoding="utf-8")], [])
 
 
 class DryRun(unittest.TestCase):

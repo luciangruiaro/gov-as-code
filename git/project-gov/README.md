@@ -13,6 +13,13 @@
 
 </div>
 
+<!-- SKELETON:BEGIN (a new project never gets this note) -->
+> [!NOTE]
+> This is the template. In a project, this repository is called `<slug>-gov`, and it says the
+> project's own name wherever this copy says "Project Name".
+> [The quick start](../../README.md#quick-start) makes one.
+<!-- SKELETON:END -->
+
 We version the code that defines our software. The requirements, the decisions and the
 workflows that shape it usually live outside version control, where nobody can say when they
 changed or what the change touched. This repository versions them too. People and coding agents
