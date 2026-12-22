@@ -103,7 +103,7 @@ the Word document again, and fails when the mirror no longer matches it.
 The answer to scattered context is one shared place, for people and agents alike. It has two
 layers, because the work has two speeds.
 
-![Two layers. On top, the live layer: a shared folder with ideas, feedback, transcripts, PRDs and decisions, synced to everyone. A mirror copies it into the versioned layer, Git, where a governance timeline logs every difference. A version map ties a decision version to a code version, for example decision 7 v3 to code v2.0](docs/images/two-layers.svg)
+![Two layers. On top, the live layer: a shared folder with ideas, feedback, transcripts, proposals and PRDs, synced to everyone. A mirror copies the PRD into the versioned layer, Git, where a governance timeline logs every difference. A version map ties a decision and its commit to the code that follows it: decision 7 at commit 3f2a1c9 to code v2.0](docs/images/two-layers.svg)
 
 - **The live layer** is a folder on a synced drive that reaches everyone in near real time. It
   holds what changes by the hour: the client's documents, calls, ideas and feedback.

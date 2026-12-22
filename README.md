@@ -112,7 +112,7 @@ flowchart LR
 
 A workspace is one folder on your machine, in two layers, because the work has two speeds:
 
-![Two layers. On top, the live layer: a shared folder with ideas, feedback, transcripts, PRDs and decisions, synced to everyone. A mirror copies it into the versioned layer, Git, where a governance timeline logs every difference. A version map ties a decision version to a code version, for example decision 7 v3 to code v2.0](docs/images/two-layers.svg)
+![Two layers. On top, the live layer: a shared folder with ideas, feedback, transcripts, proposals and PRDs, synced to everyone. A mirror copies the PRD into the versioned layer, Git, where a governance timeline logs every difference. A version map ties a decision and its commit to the code that follows it: decision 7 at commit 3f2a1c9 to code v2.0](docs/images/two-layers.svg)
 
 | Folder | What it holds | In your project |
 |---|---|---|
