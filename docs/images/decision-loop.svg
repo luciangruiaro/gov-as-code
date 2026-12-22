@@ -71,7 +71,7 @@
   </style>
   <defs>
     <filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="40"/></filter>
-    <filter id="shadow" x="-50%" y="-50%" width="200%" height="220%"><feDropShadow dx="0" dy="6" stdDeviation="9" flood-color="#000" flood-opacity=".09"/></filter>
+    <filter id="shadow" x="-50%" y="-50%" width="200%" height="220%"><feDropShadow dx="0" dy="6" stdDeviation="9" flood-color="#000000" flood-opacity=".09"/></filter>
     <g id="i-idea" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
       <path d="M-5.5 7 C-5.5 3 -11 0.5 -11 -5 A11 11 0 0 1 11 -5 C11 0.5 5.5 3 5.5 7 Z"/>
       <path d="M-5 11.5 H5 M-3 15.5 H3"/>

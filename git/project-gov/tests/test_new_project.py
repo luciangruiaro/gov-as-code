@@ -34,7 +34,7 @@ class Template(unittest.TestCase):
             src, dst = Path(tmp) / "src", Path(tmp) / "dst"
             for rel in ("AGENTS.md", "CLAUDE.local.md", ".env", ".env.example", ".vscode/settings.json",
                         ".claude/skills/dev-plan/SKILL.md", "resources/local/note.md", "tools/workspace/index.py",
-                        "tools/workspace/new_project.py", "tests/test_new_project.py"):
+                        "tools/workspace/new_project.py", "tests/test_new_project.py", "tests/test_docs.py"):
                 (src / rel).parent.mkdir(parents=True, exist_ok=True)
                 (src / rel).write_text("x", encoding="utf-8")
             shutil.copytree(src, dst, ignore=bootstrap.skip)

@@ -39,7 +39,7 @@ from pathlib import Path
 TEMPLATE_GOV = Path(__file__).resolve().parents[2]  # git/project-gov
 SKELETON = TEMPLATE_GOV.parents[1]                  # the repository's root, which holds git/ and shared/
 TEMPLATE_SHARED = SKELETON / "shared"
-SKELETON_ONLY = {"new_project.py", "test_new_project.py"}  # this script and its test
+SKELETON_ONLY = {"new_project.py", "test_new_project.py", "test_docs.py"}  # this script, its test, and the test of docs/
 DROPPED = {".claude", ".agents", "__pycache__", ".pytest_cache", ".env", ".idea", ".vscode", "local", "graphify-out",
            ".gitnexus"}
 DROPPED_FILES = ("*.local.md", "*.local.toml", "*.pyc", ".DS_Store", "Thumbs.db", "desktop.ini", "~$*")  # as .gitignore
@@ -88,7 +88,7 @@ EMPTY_DATED = re.compile(r"^## \d{4}-\d{2}-\d{2}\n\s*(?=^## |\Z)", re.MULTILINE)
 
 def skip(dirpath: str, names: list[str]) -> set[str]:
     """shutil.copytree's ignore: local and generated folders anywhere, personal files (CLAUDE.local.md and the
-    like), and this script with its test."""
+    like), and what only the skeleton needs."""
     return {n for n in names if n in DROPPED | SKELETON_ONLY or any(fnmatch.fnmatch(n, p) for p in DROPPED_FILES)}
 
 
