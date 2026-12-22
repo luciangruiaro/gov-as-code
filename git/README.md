@@ -28,6 +28,17 @@ Each folder is a Git repository of its own, with its own history, remote and pip
 ones a project has is set in [`project-gov/workspace.toml`](project-gov/workspace.toml): the
 names above are the template's, and a project keeps the ones it needs.
 
+## Why governance has its own repository
+
+**Several repositories keep the same decision.** A rule about sign-in binds the API and the page.
+Written once, in one place, it can't disagree with itself.
+
+**Decisions have their own readers.** A product owner can follow this history without reading code,
+and the people who answer for a decision are the ones who review it.
+
+**The code says which rules it was built to.** The `## Governance` block of each product repository
+names the commit of `project-gov` that it follows.
+
 ## Why side by side
 
 **The code is the witness.** A ticket says what someone meant to do, and a document says what
