@@ -25,8 +25,10 @@ You need Python 3.12 or newer, and [`project-db`](../project-db/README.md) runni
    py -3.12 -m hello
    ```
 
-It answers on `http://127.0.0.1:47102/api/hello`. On macOS and Linux, use `python3` for
-`py -3.12`. Next, start the page: [`project-fe`](../project-fe/README.md).
+It answers on `http://127.0.0.1:47102/api/hello`. Next, start the page:
+[`project-fe`](../project-fe/README.md).
+
+On macOS and Linux, type `python3` for `py -3.12`, and on Windows with only a newer Python, `py -3`.
 
 ## The contract
 

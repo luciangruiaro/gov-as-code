@@ -75,7 +75,7 @@ py -3.12 tools/reporting/chat.py [--to SPACE] [--dry-run] "…"   # post to the 
 ```
 
 [`tools/README.md`](tools/README.md) lists the others and their options. On macOS and Linux, run
-`python3` wherever these files say `py -3.12`.
+`python3` wherever these files say `py -3.12`, and on Windows with only a newer Python, `py -3`.
 
 ## Where things land
 

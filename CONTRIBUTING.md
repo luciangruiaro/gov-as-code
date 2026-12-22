@@ -5,7 +5,8 @@ projects that follow. Before you make one, ask: **would every project want this?
 one project needs belongs in that project's own governance repository.
 
 You need Git, Python 3.12 or newer, and pandoc 3 or newer. Changing the sample product also
-takes Node 20 or newer and a container runtime, such as Docker.
+takes Node 20 or newer and a container runtime, such as Docker. On macOS and Linux, type `python3`
+where this page says `py -3.12`, and on Windows with only a newer Python, `py -3`.
 
 [Where things live](#where-things-live) ·
 [Check a change](#check-a-change) ·

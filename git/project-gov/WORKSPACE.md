@@ -150,10 +150,10 @@ Every repository of the project is cloned beside this one, in the workspace's `g
 Link the drive in beside `git/`, once per machine, so that every tool finds it through
 `workspace.toml` (`[shared] path`, `../../shared` by default).
 
-On Windows, a junction needs no admin rights:
+On Windows, a junction needs no admin rights. In PowerShell:
 
 ```text
-mklink /J "<workspace>\shared" "G:\Shared drives\<drive>\<folder>"
+New-Item -ItemType Junction -Path "<workspace>\shared" -Target "G:\Shared drives\<drive>\<folder>"
 ```
 
 On macOS or Linux:
@@ -161,6 +161,9 @@ On macOS or Linux:
 ```text
 ln -s "<path to the synced folder>" "<workspace>/shared"
 ```
+
+If `<workspace>/shared` is already a plain folder, move its files to the drive and delete the folder
+first. A link can't take a folder's place: on macOS and Linux it would end up inside it.
 
 | Folder | Holds | Written by | Read by |
 |---|---|---|---|

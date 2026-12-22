@@ -25,8 +25,8 @@ mirror ends with a change log: one row per sync, with the date the Word file was
 version and what changed. Change the Word document, then sync. Never edit the mirror by hand.
 
 **Before you begin:** you need pandoc 3 or newer, and the shared drive linked in beside `git/`.
-Run everything from this repository's root. On macOS and Linux, use `python3` where this says
-`py -3.12`.
+Run everything from this repository's root. On macOS and Linux, type `python3` where this says
+`py -3.12`, and on Windows with only a newer Python, `py -3`.
 
 ## 1. Convert
 

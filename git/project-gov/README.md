@@ -81,10 +81,11 @@ A person makes every merge and ratifies every decision.
 
 ## Set up, once per machine
 
-You need git, Python 3.12 or newer, and pandoc 3 or newer for the PRD sync.
+You need Git, Python 3.12 or newer, and pandoc 3 or newer for the PRD sync.
 
-1. Link the shared drive in beside `git/`: [section 5 of the map](WORKSPACE.md#5-the-shared-drive)
-   has the command for your system.
+1. Clone this repository into a `git/` folder inside a folder for the workspace. Then link the
+   shared drive in beside `git/`: [section 5 of the map](WORKSPACE.md#5-the-shared-drive) has the
+   command for your system.
 2. Copy `.env.example` to `.env`, and fill in what you use. It stays on your machine.
 3. Run the checks:
 
@@ -93,12 +94,14 @@ You need git, Python 3.12 or newer, and pandoc 3 or newer for the PRD sync.
    py -3.12 prd/sync/sync.py --check
    ```
 
-   The first ends with `OK`. The second says whether the PRD's mirror is current.
+   The first ends with `OK`. Once the master PRD is in `PRD/` on the drive, the second says whether
+   its mirror is current.
 
 4. Ask your coding agent to scaffold the skills:
-   [`resources/skills/README.md`](resources/skills/README.md) says how.
+   [`resources/skills/README.md`](resources/skills/README.md) says how. The tools work without them.
 
-On macOS and Linux, run `python3` wherever these pages say `py -3.12`.
+These pages say `py -3.12`. On macOS and Linux, type `python3` instead, and on Windows with only a
+newer Python, `py -3`.
 
 ## What works today
 
