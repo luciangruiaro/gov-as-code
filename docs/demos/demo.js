@@ -21,21 +21,19 @@ const Demo = (() => {
   }
 
   const presenting = () => root.classList.contains('present');
-  const present = (on = !presenting()) => root.classList.toggle('present', on);
+  const present = (on = !presenting()) => { root.classList.toggle('present', on); };
 
-  /* Every page has the same key handling. While presenting, the keys a clicker sends work too, because nothing scrolls. */
+  /* Every page has the same key handling. An action that returns false passes the key on, in the end to the browser.
+     While presenting, the keys a clicker sends work too, because nothing scrolls. */
+  const common = { p: () => present(), Escape: () => (presenting() ? present(false) : false) };
+  const clicker = { PageDown: 'ArrowRight', PageUp: 'ArrowLeft', ' ': 'ArrowRight' };
   function keys(map) {
     document.addEventListener('keydown', (e) => {
       if (e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) return;
       if (/^( |Enter)$/.test(e.key) && e.target.closest('a, button, [role="button"]')) return;   // the control's own keys
       const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
-      const clicker = { PageDown: 'ArrowRight', PageUp: 'ArrowLeft', ' ': 'ArrowRight' };
-      const action = key === 'p' ? () => present()
-        : key === 'Escape' && presenting() ? () => present(false)
-        : map[key] || (presenting() && map[clicker[key]]);
-      if (!action) return;
-      e.preventDefault();
-      action(key);
+      const actions = [map[key], presenting() && map[clicker[key]], common[key]];
+      if (actions.some((action) => action && action() !== false)) e.preventDefault();
     });
   }
 

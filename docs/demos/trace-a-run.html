@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trace a run · Governance as code</title>
+<meta name="description" content="Replay four recorded runs of an AI feature, walk each failure back to its cause, and turn it into a test.">
+<link rel="stylesheet" href="../../git/project-gov/resources/ui-kit/fonts.css">
+<link rel="stylesheet" href="../../git/project-gov/resources/ui-kit/lgro-ui.css">
+<link rel="stylesheet" href="demo.css">
+<style>
+  .demo__canvas { overflow-x: auto; }                      /* on a phone, the trace scrolls sideways */
+  #trace { min-width: 720px; }
+  .off { display: none; }
+  .lbl { font-weight: 700; letter-spacing: 1.2px; }
+  .wrong { text-decoration: underline; }
+  .indented { white-space: pre; }
+
+  .row { opacity: 0; transition: opacity var(--lg-t-med); }
+  .row.on { opacity: 1; cursor: pointer; }
+  .row.on.dim { opacity: .4; }
+  .row .back { fill: transparent; }
+  .row.running .back, .row.on:hover .back { fill: var(--soft); }
+  .row:is(.fail, .hop) .back { fill: var(--bad-soft); }
+  .row.cause .back { stroke: var(--bad); stroke-width: 4; }
+  .row.lit .back { stroke-width: 3.5; }
+  .row.lit.rule .back { fill: var(--code-soft); stroke: var(--code); }
+  .row.lit.rule .chip { fill: var(--code); } .row.lit.rule .chip-text { fill: var(--on-code); }
+  .row.lit.model .back { fill: var(--model-soft); stroke: var(--model); }
+  .row.lit.model .chip { fill: var(--model); } .row.lit.model .chip-text { fill: var(--on-model); }
+  .row .frame { display: none; }
+  .row:is(.selected, :focus-visible) .frame { display: inline; }
+  .row:focus-visible { outline: none; }
+  #ready { cursor: pointer; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .caret { animation: blink 1.2s steps(2, jump-none) infinite; }
+    .pop, .slam { transform-box: fill-box; transform-origin: center; }
+    .pop { animation: grow .4s var(--lg-spring); }
+    .slam { animation: slam .45s var(--lg-spring); }
+    .slide { animation: slide .5s var(--lg-ease) backwards; } .slide + .slide { animation-delay: .14s; }
+  }
+  @keyframes blink { to { opacity: 0; } }
+  @keyframes grow { from { transform: scale(.3); opacity: 0; } }
+  @keyframes slam { from { transform: scale(2.4); opacity: 0; } }
+  @keyframes slide { from { transform: translateX(500px); opacity: 0; } }
+
+  .facts { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--lg-s2) var(--lg-s4); margin: 0; padding: var(--lg-s2) 0; border-block: 1px solid var(--lg-line); }
+  .facts dt { font-size: var(--lg-fs-0); color: var(--muted); } .facts dd { margin: 0; font: 500 var(--lg-fs-1)/1.4 var(--lg-mono); }
+  .demo__more { display: grid; gap: var(--lg-s2); } .demo__more:empty { display: none; }
+  :is(.demo__more, .detail) p { margin: 0; } .by { font-size: var(--lg-fs-1); }
+  .hops { margin: 0; padding-left: var(--lg-s5); display: grid; gap: var(--lg-s2); }
+  .hops button { vertical-align: top; padding: 0; border: 0; background: none; color: var(--ink); font: 400 var(--lg-fs-1)/1.5 var(--lg-font); text-align: left; cursor: pointer; }
+  .detail { display: grid; gap: var(--lg-s2); } .detail[hidden] { display: none; } .detail:not([hidden]) + .demo__steps { display: none; }
+  .detail h2 { font-size: var(--lg-fs-3); font-weight: 500; }
+  :is(.demo__more, .detail) h3 { color: var(--muted); }
+  :is(.demo__more, .detail) pre { margin: 0; padding: var(--lg-s2) var(--lg-s3); font-size: var(--lg-fs-0); white-space: pre-wrap; overflow-wrap: anywhere; border-left: 4px solid var(--wire); }
+  pre.bad { border-left-color: var(--bad); } pre.rule { border-left-color: var(--code); } pre:is(.model, .loop) { border-left-color: var(--model); } pre.person { border-left-color: var(--ink); }
+  .why { font-weight: 500; }
+  .present .detail { position: fixed; top: var(--lg-s4); right: var(--lg-s4); width: 420px; max-height: calc(100vh - 110px); overflow: auto; }
+</style>
+</head>
+<body>
+<a class="skip" href="#next">Skip to the steps</a>
+<nav class="lg-nav" aria-label="Demos">
+  <a class="lg-nav__brand" href="index.html">Governance <em>as code</em></a>
+  <div class="lg-nav__links">
+    <a href="governance-map.html">Governance map</a>
+    <a href="skills-flow.html">Skills flow</a>
+    <a href="evaluation-loop.html">Evaluation loop</a>
+    <a href="trace-a-run.html" aria-current="page">Trace a run</a>
+  </div>
+  <span class="lg-spacer"></span>
+  <button class="lg-btn lg-btn--ghost lg-btn--sm" id="present" type="button">Present</button>
+  <button class="lg-btn lg-btn--ghost lg-btn--sm" id="theme" type="button">Theme: system</button>
+</nav>
+
+<main class="lg-container demo">
+  <header class="demo__head">
+    <span class="lg-eyebrow">Demo</span>
+    <h1>Trace a run</h1>
+    <p>When an AI feature gives a wrong answer, its trace says which step went wrong. Replay four runs of one feature, walk each failure back to its cause, and turn it into a test.</p>
+  </header>
+
+  <div class="demo__stage">
+    <div class="demo__canvas">
+      <svg id="trace" viewBox="0 0 1560 1140" role="group" aria-labelledby="trace-title trace-desc">
+        <title id="trace-title">The trace of one agent run</title>
+        <desc id="trace-desc">The customer's question at the top, one row for each step with its type, its time and its result, and the answer at the bottom. A recorded example with illustrative data.</desc>
+        <defs>
+          <marker id="arrow-code" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="17" markerHeight="17" markerUnits="userSpaceOnUse" orient="auto"><path d="M2 1 L10 6 L2 11" fill="none" stroke-width="2.2" class="s-code"/></marker>
+          <marker id="arrow-wire" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M2 1 L10 6 L2 11" fill="none" stroke-width="2.2" class="s-wire"/></marker>
+        </defs>
+        <rect width="1560" height="1140" class="f-bg"/>
+        <g id="head"></g>
+        <g id="axis"></g>
+        <g id="rows"></g>
+        <g id="playhead"></g>
+        <g id="answer"></g>
+        <g id="lesson"></g>
+        <g id="walk"></g>
+        <g id="test"></g>
+        <g id="ready">
+          <circle cx="810" cy="470" r="80" class="f-ink"/><path d="M788 430 L846 470 L788 510 Z" class="f-on-ink"/>
+          <text x="810" y="610" font-size="42" font-weight="500" text-anchor="middle" class="f-ink">Replay the run</text>
+        </g>
+        <text x="38" y="1112" font-size="23" class="f-muted">recorded example, illustrative data</text>
+      </svg>
+    </div>
+    <div class="demo__panel">
+      <section class="lg-card demo__now" aria-live="polite">
+        <p class="demo__count" id="count"></p>
+        <h2 id="title"></h2>
+        <p id="text"></p>
+        <div class="demo__more" id="more"></div>
+      </section>
+      <div class="lg-row">
+        <button class="lg-btn lg-btn--ghost" id="back" type="button">← Back</button>
+        <button class="lg-btn lg-btn--solid" id="next" type="button">Next →</button>
+        <button class="lg-btn lg-btn--ghost" id="play" type="button">Replay</button>
+      </div>
+      <section class="lg-card detail" id="detail" aria-label="The selected step" hidden></section>
+      <ol class="demo__steps" id="steps"></ol>
+    </div>
+  </div>
+  <p class="demo__keys"><kbd>→</kbd> next, or the end of the replay · <kbd>←</kbd> back · <kbd>Space</kbd> pause · a click on a row: read it, then <kbd>↑</kbd> <kbd>↓</kbd> · <kbd>0</kbd>–<kbd>9</kbd> jump · <kbd>P</kbd> present. The runs are in <a href="trace-runs.js">trace-runs.js</a>.</p>
+</main>
+<script src="demo.js"></script>
+<script src="trace-runs.js"></script>
+<script src="trace-a-run.js"></script>
+</body>
+</html>
