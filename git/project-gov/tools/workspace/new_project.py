@@ -1,16 +1,19 @@
 """Start a new project's workspace from this skeleton.
 
-Usage:
-  py -3.12 new-project.py --name "Acme Portal" --slug acme --dest "C:/Clients/Acme/workspace"
-                          [--client "Acme Ltd"] [--shared "G:/Shared drives/Acme/Engineering Workspace"]
-                          [--shared-name shared] [--keep-samples] [--no-git] [--dry-run]
+Usage, from the skeleton's root:
+  py -3.12 git/project-gov/tools/workspace/new_project.py --name "Acme Portal" --slug acme
+      --dest "C:/Clients/Acme/workspace" [--client "Acme Ltd"]
+      [--shared "G:/Shared drives/Acme/Engineering Workspace"] [--shared-name shared]
+      [--keep-samples] [--no-git] [--dry-run]
+
+Skeleton only: it lives inside the template it copies, and leaves itself and its test out of the new project.
 
 What it does:
 1. Copies shared/ (the template of the synced drive):
    - With --shared, into that existing drive folder, adding only the files that are missing, then links it into the
      workspace as <dest>/<shared-name> (a junction on Windows, a symlink elsewhere).
    - Without --shared, as a plain folder <dest>/<shared-name>.
-2. Copies git/project-gov/ to <dest>/git/<slug>-gov/ (without .claude/, caches, .env or *.local.* files).
+2. Copies git/project-gov/ to <dest>/git/<slug>-gov/ (without .claude/, caches, .env, *.local.* files or itself).
 3. Drops the sample content, unless --keep-samples is given:
    - deletes the sample files (SAMPLES below);
    - removes SAMPLE:BEGIN/END blocks, and table rows, bullets and notes marked SAMPLE, from the files it keeps;
@@ -32,9 +35,10 @@ import subprocess
 import sys
 from pathlib import Path
 
-SKELETON = Path(__file__).resolve().parent
+TEMPLATE_GOV = Path(__file__).resolve().parents[2]  # git/project-gov
+SKELETON = TEMPLATE_GOV.parents[1]                  # the repository's root, which holds git/ and shared/
 TEMPLATE_SHARED = SKELETON / "shared"
-TEMPLATE_GOV = SKELETON / "git" / "project-gov"
+SKELETON_ONLY = {"new_project.py", "test_new_project.py"}  # this script and its test
 DROPPED = {".claude", ".agents", "__pycache__", ".pytest_cache", ".env", ".idea", ".vscode", "local", "graphify-out",
            ".gitnexus"}
 DROPPED_FILES = ("*.local.md", "*.local.toml", "*.pyc", ".DS_Store", "Thumbs.db", "desktop.ini", "~$*")  # as .gitignore
@@ -76,10 +80,10 @@ EMPTY_DATED = re.compile(r"^## \d{4}-\d{2}-\d{2}\n\s*(?=^## |\Z)", re.MULTILINE)
 
 def skip(dirpath: str, names: list[str]) -> set[str]:
     """shutil.copytree's ignore: local and generated folders anywhere, personal files (sources.local.toml and the
-    like), Copilot's skills folder, and any submodule checked out under resources/skills/ (a new project chooses its
+    like), this script and its test, Copilot's skills folder, and any submodule checked out under resources/skills/ (a new project chooses its
     own skills with resources/skills/skills.py)."""
     here = Path(dirpath)
-    dropped = {n for n in names if n in DROPPED or any(fnmatch.fnmatch(n, p) for p in DROPPED_FILES)}
+    dropped = {n for n in names if n in DROPPED | SKELETON_ONLY or any(fnmatch.fnmatch(n, p) for p in DROPPED_FILES)}
     if here.name == ".github":
         dropped |= {n for n in names if n == "skills"}
     if here.parts[-2:] == ("resources", "skills"):
@@ -170,7 +174,7 @@ def replace_placeholders(root: Path, args: argparse.Namespace, today: str, sampl
     rules = [
         ("Project Name", args.name),
         ("Client Name", args.client),
-        (re.compile(r"\bproject-(gov|be|fe|data|devops|test)\b"), rf"{args.slug}-\1"),
+        (re.compile(r"\bproject-(gov|be|fe|db|data|devops|test)\b"), rf"{args.slug}-\1"),
         ('slug = "project"', f'slug = "{args.slug}"'),
         ('path = "../../shared"', f'path = "../../{args.shared_name}"'),
         ("**Date:** 2026-01-05 · **Decided by:** solution architect", f"**Date:** {today} · **Decided by:** solution architect"),

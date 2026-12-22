@@ -1,0 +1,101 @@
+"""The bootstrap (tools/workspace/new_project.py): what it copies, what it leaves behind, and the workspace it makes.
+
+Skeleton only: the bootstrap leaves itself and this file out of every new project."""
+from __future__ import annotations
+
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+from support import ROOT, load_script
+
+SCRIPT = ROOT / "tools" / "workspace" / "new_project.py"
+PLACEHOLDERS = re.compile(r"Project Name|Client Name|\bproject-(?:gov|be|fe|db|data|devops|test)\b")
+
+bootstrap = load_script("tools/workspace/new_project.py", "new_project")
+
+
+class Template(unittest.TestCase):
+    def test_finds_both_halves(self):
+        self.assertEqual(bootstrap.TEMPLATE_GOV, ROOT)
+        self.assertTrue((bootstrap.TEMPLATE_SHARED / "PRD").is_dir())
+
+    def test_every_sample_exists(self):
+        samples = bootstrap.sample_paths(bootstrap.TEMPLATE_GOV, bootstrap.TEMPLATE_SHARED)
+        self.assertEqual([str(p) for p in samples if not p.exists()], [])
+
+    def test_personal_and_skeleton_files_stay_behind(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            src, dst = Path(tmp) / "src", Path(tmp) / "dst"
+            for rel in ("AGENTS.md", "CLAUDE.local.md", ".env", ".env.example", ".vscode/settings.json",
+                        ".claude/skills/dev-plan/SKILL.md", "resources/local/note.md", "tools/workspace/index.py",
+                        "tools/workspace/new_project.py", "tests/test_new_project.py"):
+                (src / rel).parent.mkdir(parents=True, exist_ok=True)
+                (src / rel).write_text("x", encoding="utf-8")
+            shutil.copytree(src, dst, ignore=bootstrap.skip)
+            copied = sorted(p.relative_to(dst).as_posix() for p in dst.rglob("*") if p.is_file())
+        self.assertEqual(copied, [".env.example", "AGENTS.md", "tools/workspace/index.py"])
+
+
+class NewWorkspace(unittest.TestCase):
+    """One real run into a temporary folder: what a new project starts with."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(cls.tmp.cleanup)
+        cls.dest = Path(cls.tmp.name) / "workspace"
+        cls.gov = cls.dest / "git" / "acme-gov"
+        cls.done = cls.start("--no-git")
+
+    @classmethod
+    def start(cls, *flags: str) -> subprocess.CompletedProcess:
+        return subprocess.run([sys.executable, str(SCRIPT), "--name", "Acme Portal", "--slug", "acme", "--client",
+                               "Acme Ltd", "--dest", str(cls.dest), *flags], capture_output=True, encoding="utf-8")
+
+    def texts(self):
+        for path in sorted(self.dest.rglob("*")):
+            if path.is_file() and bootstrap.is_text(path):
+                yield path.relative_to(self.dest).as_posix(), path.read_text(encoding="utf-8")
+
+    def test_it_makes_both_halves(self):
+        self.assertEqual(self.done.returncode, 0, self.done.stderr)
+        self.assertTrue((self.gov / "AGENTS.md").is_file())
+        self.assertTrue((self.dest / "shared" / "PRD").is_dir())
+        self.assertFalse((self.gov / "tools" / "workspace" / "new_project.py").exists())
+
+    def test_no_sample_is_left(self):
+        self.assertEqual([rel for rel, text in self.texts() if rel.endswith(".md") and "SAMPLE" in text], [])
+
+    def test_no_placeholder_is_left(self):
+        left = [f"{rel}: {hit.group()}" for rel, text in self.texts() if (hit := PLACEHOLDERS.search(text))]
+        self.assertEqual(left, [])
+
+    def test_the_generated_files_are_current(self):
+        for tool in ("tools/workspace/index.py", "tools/architecture/adr_index.py"):
+            check = subprocess.run([sys.executable, tool, "--check"], cwd=self.gov, capture_output=True, encoding="utf-8")
+            self.assertEqual(check.returncode, 0, check.stdout + check.stderr)
+
+    def test_a_folder_in_use_is_refused(self):
+        again = self.start("--no-git")
+        self.assertNotEqual(again.returncode, 0)
+        self.assertIn("not empty", again.stderr)
+
+
+class DryRun(unittest.TestCase):
+    def test_it_changes_nothing(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            dest = Path(tmp) / "ws"
+            done = subprocess.run([sys.executable, str(SCRIPT), "--name", "Demo", "--slug", "demo", "--dest", str(dest),
+                                   "--dry-run"], capture_output=True, encoding="utf-8")
+            self.assertEqual(done.returncode, 0, done.stderr)
+            self.assertIn("dry run: nothing changed", done.stdout)
+            self.assertFalse(dest.exists())
+
+
+if __name__ == "__main__":
+    unittest.main()
