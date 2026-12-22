@@ -1,0 +1,97 @@
+<svg id="play" xmlns="http://www.w3.org/2000/svg" viewBox="0 16 1040 744" role="img" aria-labelledby="t d" font-family="Roboto,'Segoe UI',Arial,sans-serif" width="1040" height="744">
+  <title id="t">md or code? One slider for the whole system</title>
+  <desc id="d">A slider runs from md, English, on the left to code, rules, on the right. Its knob is the person who decides. Near md: plan the steps, tone, summarise. In between: route a request, grade an answer. Near code: schemas, merge gate, permissions, spending limits. An arrow labelled promote leads from md to code for anything that was ignored twice.</desc>
+  <style>
+    /* The LGRO palette, by meaning: English and models, code and rules, people, and where it breaks. */
+    svg {
+      --bg: #eeeeee; --surface: #ffffff; --soft: color-mix(in srgb, #2c2d2f 7%, #ffffff); --line: color-mix(in srgb, #2c2d2f 18%, #ffffff);
+      --ink: #2c2d2f; --on-ink: #ffffff; --muted: color-mix(in srgb, #2c2d2f 78%, #ffffff); --label: var(--muted); --wire: color-mix(in srgb, #2c2d2f 55%, #ffffff);
+      --model: #c73a52; --model-2: color-mix(in srgb, #c73a52 82%, #2c2d2f); --model-3: color-mix(in srgb, #c73a52 64%, #2c2d2f); --model-soft: color-mix(in srgb, #c73a52 10%, #ffffff); --model-text: #c73a52; --on-model: #ffffff;
+      --code: #1cb9c8; --code-soft: color-mix(in srgb, #1cb9c8 15%, #ffffff); --code-text: color-mix(in srgb, #1cb9c8 42%, #001240); --on-code: #001240;
+      --bad: #ed6a5a; --bad-soft: color-mix(in srgb, #ed6a5a 16%, #ffffff); --bad-text: color-mix(in srgb, #ed6a5a 52%, #2c2d2f); --on-bad: #001240;
+      --mid: color-mix(in srgb, #c73a52 50%, #1cb9c8); --tile: var(--soft); --navy: #001240; --on-navy: #ffffff; --glow: #0de7e7;
+    }
+    @media (prefers-color-scheme: dark) {
+      svg {
+        --bg: #2c2d2f; --surface: #292f36; --soft: color-mix(in srgb, #eeeeee 10%, #292f36); --line: color-mix(in srgb, #eeeeee 22%, #292f36);
+        --ink: #eeeeee; --on-ink: #2c2d2f; --muted: color-mix(in srgb, #eeeeee 74%, #2c2d2f); --wire: color-mix(in srgb, #eeeeee 58%, #2c2d2f);
+        --model-soft: color-mix(in srgb, #c73a52 30%, #292f36); --model-text: color-mix(in srgb, #c73a52 52%, #eeeeee);
+        --code: #0de7e7; --code-soft: color-mix(in srgb, #0de7e7 14%, #292f36); --code-text: #0de7e7;
+        --bad-soft: color-mix(in srgb, #ed6a5a 24%, #292f36); --bad-text: #ed6a5a;
+      }
+    }
+    .c-code { stop-color: var(--code); }
+    .c-mid { stop-color: var(--mid); }
+    .c-model { stop-color: var(--model); }
+    .f-bad { fill: var(--bad); }
+    .f-bad-soft { fill: var(--bad-soft); }
+    .f-bg { fill: var(--bg); }
+    .f-code-soft { fill: var(--code-soft); }
+    .f-code-text { fill: var(--code-text); }
+    .f-ink { fill: var(--ink); }
+    .f-model-soft { fill: var(--model-soft); }
+    .f-on-code { fill: var(--on-code); }
+    .f-on-ink { fill: var(--on-ink); }
+    .f-on-model { fill: var(--on-model); }
+    .f-surface { fill: var(--surface); }
+    .s-bad { stroke: var(--bad); }
+    .s-code { stroke: var(--code); }
+    .s-ink { stroke: var(--ink); }
+    .s-model { stroke: var(--model); }
+    .s-on-ink { stroke: var(--on-ink); }
+    .code { font-family:'Roboto Mono',Consolas,monospace; }
+    .bead { opacity:0; stroke-dasharray:.01 200; }
+    /* The drawing rests. Open it as file.svg#play and it moves. */
+    @media (prefers-reduced-motion: no-preference) {
+      svg:target .bead { animation:bead 4.8s cubic-bezier(.45,0,.55,1) infinite; }
+      svg:target .knob { animation:knob 4.8s cubic-bezier(.45,0,.55,1) infinite; }
+    }
+    @keyframes bead { 0% { stroke-dashoffset:0; opacity:0; } 6% { opacity:1; } 58% { stroke-dashoffset:-97; opacity:1; } 64%,100% { stroke-dashoffset:-97; opacity:0; } }
+    @keyframes knob { 0%,10% { transform:translateX(0); } 60%,70% { transform:translateX(60px); } 100% { transform:translateX(0); } }
+    /* Roboto and Roboto Mono (Apache License 2.0), cut down to the characters used here */
+    @font-face { font-family: 'Roboto Mono'; font-weight: 400; src: url(data:font/woff2;base64,d09GMgABAAAAAAQsAA0AAAAABkAAAAPaAAMAQgAAAAAAAAAAAAAAAAAAAAAAAAAAHDYGYD9TVEFUSABMEQgKhgyFLwE2AiQDEAsQAAQgBWYHIBvwBAA+B9AxNjkHrDRCaS2urNbQMqXNyCTdxuGHt/1F5fFyLymGiPNzI4C/d/dHY1I+FlC0NkYcpYHliQQSppPiKJD8HYzLm+D2Ega6Qm6g01zK2up4eG8985NCC1LSJUOxXek37LQjFl2CNK3t0zlfZUYzbEyvQOiqqgBpLOQ0xjMJCUR++kGpyU3d/N+teT4WUGJtkECj+MGysTQNtPOSZWZTT0b1GoiiYkoSClGIxcA8Jx9sAvsYf4eCBKWk0h2aW0Wx8Vz+s6vp5OR64y+IIOAAJAwtaP4GiBAZ1wgh8f7qE/z/TtWMpUk3hytexF+829QxNdg9rEB5JWrBDkswJltBrLbZyMEgsiF6mrfPnn2NCChC6GJVFamArLryQpC3PKsA5EurLAYpAAEA0vQX7EACMmdJENVXX/LGiWGlCqAwotzupFxQqC+f/v9DS8Kkulw6kNzWG5Ltt2cJ1ETrzB3GcystAPzSUrFwA4Ks83rW4qloBuIrgGkWscgCN4kzBOqJhe8HHClygJ0Ptw2mgJ2u+Gz4mtWyf4hDi0AlOU+v4nwyBNEebalvMI7ieGzf7h3lmnIGlrSz+oOxQPDGk2Odlr7ebapZxr+YrBHxQ8iRSl+KdS68eVGTJPv61sVHFMmpQWldL7KTlCCESHfUhVQGoguTQQ8F78CvP1nmCwDVD9efzwVlr/LlwvTczY4nwzYHSKGTYhb8xrQc3RVWPh/Tj8R7eGzeV91xnBDbW/vPmW37Xa7dKTmS6m2PytmNzVhxmNB2rp8T2oYtgL9Xg0uNCQ+P18A3WOs5OB+KQ8PeWJFPFpCv2l9IvswGSbA3ttBMJb/1PWoXtbZQlBwGv8+vJN+rgeVPDw0yh0opul3ZOaQOAmVvvp8xM5Dh4Xikx8lQR3RjkmKqxFiniqL/iXad0iwuosSgI7pg3XR/rFPyUi2CPtYbChuw6yvRyVYis+kncBdRw3NW+3PzeqvJYXOVr/OMwrNSi8k+7aALv50JMiAgphzhUFUKouU11Rnx0DphmfCau0mP1Abe1/vzrycyBc3t/6fl1z//enwVVe71W1ZcK0u3nqx8nB7aZWmThNBO7VHX861i3uUaFP7u0LR8ZygCDM0ksvfZBlUfxsMConjVWMf0ZstlNLG4nKZRbK/UKHsmNJNyqkhcQb0gFnAUrpNg/NPb7KpIf0ACgNsbBvyi+YMZxqQUgAJLgAgcUpneKzzxEUAGRdlpOGEdy3Xkne0cYpc9ZiaFkVmkTA1XEOdBAGWuumkH/kAWilhDoXLoJVa+QqNS22m7RK+RMSaDxAgDCMkJ) format('woff2'); }
+    @font-face { font-family: 'Roboto'; font-weight: 500; src: url(data:font/woff2;base64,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) format('woff2'); }
+  </style>
+  <defs>
+    <linearGradient id="bar" gradientUnits="userSpaceOnUse" x1="40" y1="0" x2="1000" y2="0"><stop offset="0" class="c-model"/><stop offset=".25" class="c-model"/><stop offset=".5" class="c-mid"/><stop offset=".75" class="c-code"/><stop offset="1" class="c-code"/></linearGradient>
+    <linearGradient id="mix" gradientUnits="userSpaceOnUse" x1="377" y1="0" x2="663" y2="0"><stop offset="0" class="c-model"/><stop offset="1" class="c-code"/></linearGradient>
+    <linearGradient id="arc" gradientUnits="userSpaceOnUse" x1="174" y1="0" x2="866" y2="0"><stop offset="0" class="c-model"/><stop offset=".5" class="c-mid"/><stop offset="1" class="c-code"/></linearGradient>
+    <marker id="arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="36" markerHeight="36" markerUnits="userSpaceOnUse" orient="auto"><path d="M2 1 L10 6 L2 11" fill="none" stroke-width="2.1" class="s-code"/></marker>
+  </defs>
+  <rect width="1040" height="744" class="f-bg" rx="24" x="0" y="16"/>
+  <rect x="40" y="56" width="254" height="62" rx="31" stroke-width="2.5" class="f-model-soft s-model"/>
+  <text x="167" y="97" font-size="30" font-weight="500" text-anchor="middle" class="f-ink">plan the steps</text>
+  <rect x="40" y="134" width="124" height="62" rx="31" stroke-width="2.5" class="f-model-soft s-model"/>
+  <text x="102" y="175" font-size="30" font-weight="500" text-anchor="middle" class="f-ink">tone</text>
+  <rect x="180" y="134" width="212" height="62" rx="31" stroke-width="2.5" class="f-model-soft s-model"/>
+  <text x="286" y="175" font-size="30" font-weight="500" text-anchor="middle" class="f-ink">summarise</text>
+  <rect x="586" y="56" width="184" height="62" rx="31" stroke-width="2.5" class="f-code-soft s-code"/>
+  <text x="678" y="97" font-size="30" font-weight="500" text-anchor="middle" class="f-code-text">schemas</text>
+  <rect x="786" y="56" width="214" height="62" rx="31" stroke-width="2.5" class="f-code-soft s-code"/>
+  <text x="893" y="97" font-size="30" font-weight="500" text-anchor="middle" class="f-code-text">merge gate</text>
+  <rect x="490" y="134" width="228" height="62" rx="31" stroke-width="2.5" class="f-code-soft s-code"/>
+  <text x="604" y="175" font-size="30" font-weight="500" text-anchor="middle" class="f-code-text">permissions</text>
+  <rect x="734" y="134" width="266" height="62" rx="31" stroke-width="2.5" class="f-code-soft s-code"/>
+  <text x="867" y="175" font-size="30" font-weight="500" text-anchor="middle" class="f-code-text">spending limits</text>
+  <rect x="377" y="440" width="286" height="62" rx="31" stroke="url(#mix)" stroke-width="2.5" class="f-surface"/>
+  <text x="520" y="481" font-size="30" font-weight="500" text-anchor="middle" class="f-ink">route a request</text>
+  <rect x="377" y="518" width="286" height="62" rx="31" stroke="url(#mix)" stroke-width="2.5" class="f-surface"/>
+  <text x="520" y="559" font-size="30" font-weight="500" text-anchor="middle" class="f-ink">grade an answer</text>
+  <path d="M174 402 V502 C174 742 866 742 866 502 V420" fill="none" stroke="url(#arc)" stroke-width="7" marker-end="url(#arrow)"/>
+  <path class="bead s-ink" pathLength="100" d="M174 402 V502 C174 742 866 742 866 502 V420" fill="none" stroke-width="20" stroke-linecap="round"/>
+  <rect x="396" y="644" width="248" height="76" class="f-bg"/>
+  <text x="520" y="698" font-size="52" font-weight="500" text-anchor="middle" class="f-ink">promote</text>
+  <rect x="40" y="440" width="268" height="62" rx="31" stroke-width="3" class="f-bad-soft s-bad"/>
+  <circle cx="72" cy="471" r="8" class="f-bad"/><circle cx="95" cy="471" r="8" class="f-bad"/>
+  <text x="114" y="481" font-size="28" font-weight="500" class="f-ink">ignored twice</text>
+  <rect x="40" y="232" width="960" height="170" rx="85" fill="url(#bar)"/>
+  <g class="code" font-size="116" font-weight="700">
+    <text x="92" y="351" class="f-on-model">md</text>
+    <text x="950" y="351" text-anchor="end" class="f-on-code">code</text>
+  </g>
+  <g class="knob">
+    <circle cx="520" cy="317" r="69" class="f-ink"/>
+    <g transform="translate(520 317) scale(1.65)" class="f-on-ink"><circle cy="-10" r="8.5"/><path d="M-15 16 C-15 1 15 1 15 16 Z"/></g>
+    <path d="M479 303 L466 317 L479 331 M561 303 L574 317 L561 331" fill="none" stroke-width="5" class="s-on-ink"/>
+  </g>
+</svg>
