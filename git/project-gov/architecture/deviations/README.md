@@ -1,17 +1,26 @@
 # Deviation register
 
-Where the as-built system departs from a **ratified** ADR. This register keeps the ADRs honest without weakening them: the ADR keeps the vision, and this page keeps the debt, with an exit condition for each row.
+Where the system as built departs from a **ratified** ADR. The register keeps the ADRs honest
+without weakening them: the ADR keeps the vision, and this page keeps the debt, with a
+condition that ends each exception.
 
-This folder sits beside `decisions/`: the decisions say what the system must be, the deviations say where it is not yet. The register below is the index. A deviation that needs more than a row (evidence, options, a remediation plan) gets its own file here, `DEV-0NN-kebab-slug.md`, linked from its row.
+## Rules
 
-**Rules**
-- A row is added the same day the deviation is found or knowingly introduced. A mid-sprint workaround is allowed if it is logged here.
-- The `dev-architecture` skill **proposes** rows; the design authority (solution architect) appends them.
-- A row is removed only with a link to the merge that closed it, in the commit message.
-- Evidence is mainline code (`repo:path:line`), not a ticket: tickets and docs are claims; code is the witness.
+- Add a row on the day the deviation is found, or knowingly introduced. A workaround is allowed
+  in the middle of a sprint, as long as it is logged here.
+- The `dev-architecture` skill proposes rows. The design authority, the solution architect,
+  adds them.
+- Remove a row only when a merge has closed it, and link that merge in the commit message.
+- Evidence is mainline code (`repo:path:line`), never a ticket. Tickets and documents are
+  claims, and the code is the witness.
+- A deviation that needs more than a row, such as options or a remediation plan, gets a file of
+  its own here: `DEV-0NN-kebab-slug.md`, linked from its row.
 
-**Severity:** `CRITICAL` (data protection, safety) · `HIGH` · `MEDIUM` · `LOW`.
-**Disposition:** `remediate-now` · `refactor-planned` (cite the plan) · `accepted-until <condition>` · `tracked`.
+## Register
+
+**Severity** is `CRITICAL` (data protection, safety), `HIGH`, `MEDIUM` or `LOW`. **Disposition**
+is `remediate-now`, `refactor-planned` (cite the plan), `accepted-until <condition>` or
+`tracked`.
 
 | ID | ADR § | As-built deviation | Evidence (mainline code) | Severity | Disposition |
 |---|---|---|---|---|---|

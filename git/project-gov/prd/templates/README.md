@@ -1,8 +1,20 @@
 # PRD templates
 
-| File | Use it for |
-|---|---|
-| [`master-prd-template.md`](master-prd-template.md) | Starting a master PRD. Paste it into Word (or build a `.docx` with `pandoc master-prd-template.md -o "PRD template.docx"`) and keep the Word file on the shared drive in `PRD/`. |
-| [`sample-master-prd.md`](sample-master-prd.md) | SAMPLE: the source of the sample Word PRD on the shared drive. It exists to demonstrate the sync and the decision review ([`../sync/SYNC.md`](../sync/SYNC.md), "Try it on the sample"). A new project drops it. |
+The PRD is the client's document. It lives in Word, where they read, comment on and agree it, and
+Git holds only a mirror. Start it from the template here.
 
-The PRD is the client's document: it lives in Word, where the client reads, comments and agrees it. Git holds a mirror only, so every version is kept and every change is a diff. Requirements keep **stable ids on one table row each**: that is what lets `prd/sync/impact.py` turn a PRD change into a list of the decisions it touches.
+| File | Use it to |
+|---|---|
+| [`master-prd-template.md`](master-prd-template.md) | Start a master PRD. Its Word version is `PRD/Templates/PRD template.docx` on the shared drive |
+| [`sample-master-prd.md`](sample-master-prd.md) | SAMPLE: see the format, and try the sync ([`../sync/SYNC.md`](../sync/SYNC.md)). A new project drops it |
+
+After you change the template, rebuild its Word version from this folder:
+
+```text
+pandoc master-prd-template.md -o "PRD template.docx"
+```
+
+Then move the file to `PRD/Templates/` on the shared drive.
+
+Give every requirement a **stable id on a table row of its own**. That is what lets
+`prd/sync/impact.py` turn a change in the PRD into the list of decisions it touches.
