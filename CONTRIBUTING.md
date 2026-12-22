@@ -98,8 +98,9 @@ agent can edit. All of them share a few conventions, written at the top of each 
 A new drawing also needs a page that shows it, and a place in the gallery in
 `docs/demos/index.html`.
 
-Three drawings are stills of demos: `governance-map.svg`, `evaluation-loop.svg` and
-`trace.svg`. When you change one of those demos, change its still to match.
+Four drawings show a demo at rest: `governance-map.svg`, `skills-flow.svg`,
+`evaluation-loop.svg` and `trace.svg`. When you change one of those demos, change its drawing to
+match.
 
 ## Change a demo
 
