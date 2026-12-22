@@ -46,9 +46,10 @@ DROPPED = {".claude", ".agents", "__pycache__", ".pytest_cache", ".env", ".idea"
 DROPPED_FILES = ("*.local.md", "*.local.toml", "*.pyc", ".DS_Store", "Thumbs.db", "desktop.ini", "~$*")  # as .gitignore
 TEXT = {".md", ".toml", ".py", ".txt", ".json", ".yml", ".yaml", ".example", ".cfg", ".ini", ""}
 
-# Sample files and folders, relative to the gov repo ("gov:") or the shared drive ("shared:").
+# Sample files and folders, relative to the gov repo ("gov:") or the shared drive ("shared:"). An entry may be a pattern:
+# the sample PRD gets new versions.
 SAMPLES = [
-    "gov:prd/Product Requirements Document (Master) - Project Name v0.2.md",
+    "gov:prd/Product Requirements Document (Master) - Project Name v*.md",
     "gov:prd/templates/sample-master-prd.md",
     "gov:architecture/decisions/ADR-002-sample-single-sign-on.md",
     "gov:architecture/decisions/ADR-004-sample-hello-world-three-repositories.md",
@@ -60,8 +61,7 @@ SAMPLES = [
     "gov:resources/work/brainstorms/2026-11",
     "gov:resources/work/plans/2026-01",
     "gov:resources/work/debug/upload-limit-ignored",
-    "shared:PRD/Product Requirements Document (Master) - Project Name v0.1.docx",
-    "shared:PRD/Product Requirements Document (Master) - Project Name v0.2.docx",
+    "shared:PRD/Product Requirements Document (Master) - Project Name v*.docx",
     "shared:Feedback/2026-01-15-a1b2c3d4.md",
     "shared:Feedback/images/2026-01-15-a1b2c3d4-1.png",
     "shared:Backlog/current/PRJ-1.md",
@@ -140,14 +140,12 @@ def link(link_path: Path, target: Path) -> None:
 
 def drop_samples(gov: Path, shared: Path, mine: set[Path] | None) -> None:
     """Remove the sample content. On an existing drive, only from the files the bootstrap added there."""
-    for entry in SAMPLES:
-        side, _, rel = entry.partition(":")
-        path = (gov if side == "gov" else shared) / rel
-        if side == "shared" and not ours(path, mine):
+    for path in sample_paths(gov, shared):
+        if path.is_relative_to(shared) and not ours(path, mine):
             continue
         if path.is_dir():
             shutil.rmtree(path)
-        elif path.exists():
+        else:
             path.unlink()
     for rel, text in EMPTY_INDEXES.items():
         if ours(shared / rel, mine):
@@ -165,7 +163,9 @@ def drop_samples(gov: Path, shared: Path, mine: set[Path] | None) -> None:
 
 
 def sample_paths(gov: Path, shared: Path) -> list[Path]:
-    return [(gov if side == "gov" else shared) / rel for side, _, rel in (e.partition(":") for e in SAMPLES)]
+    """The samples that are there."""
+    return [path for side, _, rel in (e.partition(":") for e in SAMPLES)
+            for path in sorted((gov if side == "gov" else shared).glob(rel))]
 
 
 def untouched(path: Path, root: Path, samples: list[Path]) -> bool:

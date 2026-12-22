@@ -27,8 +27,19 @@ class Template(unittest.TestCase):
         self.assertTrue((bootstrap.TEMPLATE_SHARED / "PRD").is_dir())
 
     def test_every_sample_exists(self):
-        samples = bootstrap.sample_paths(bootstrap.TEMPLATE_GOV, bootstrap.TEMPLATE_SHARED)
-        self.assertEqual([str(p) for p in samples if not p.exists()], [])
+        sides = {"gov": bootstrap.TEMPLATE_GOV, "shared": bootstrap.TEMPLATE_SHARED}
+        found = {entry: any(sides[entry.split(":")[0]].glob(entry.split(":")[1])) for entry in bootstrap.SAMPLES}
+        self.assertEqual([entry for entry, there in found.items() if not there], [])
+
+    def test_the_sample_prd_may_move_to_a_new_version(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            gov, shared = Path(tmp) / "gov", Path(tmp) / "shared"
+            name = "Product Requirements Document (Master) - Project Name v0.3"
+            prd = [gov / "prd" / f"{name}.md", shared / "PRD" / f"{name}.docx"]
+            for path in prd:
+                path.parent.mkdir(parents=True)
+                path.write_text("x", encoding="utf-8")
+            self.assertEqual(bootstrap.sample_paths(gov, shared), prd)
 
     def test_personal_and_skeleton_files_stay_behind(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -123,8 +134,26 @@ class KeptSamples(unittest.TestCase):
                                    "--keep-samples", "--no-git"], capture_output=True, encoding="utf-8")
             self.assertEqual(done.returncode, 0, done.stderr)
             gov, pages = dest / "git" / "demo-gov", sorted(dest.rglob("*.md"))
-            self.assertEqual([p.name for p in bootstrap.sample_paths(gov, dest / "shared") if not p.exists()], [])
+            kept = [p.name for p in bootstrap.sample_paths(gov, dest / "shared")]
+            self.assertEqual(kept, [p.name for p in bootstrap.sample_paths(bootstrap.TEMPLATE_GOV, bootstrap.TEMPLATE_SHARED)])
             self.assertEqual([p.name for p in pages if "SKELETON:" in p.read_text(encoding="utf-8")], [])
+
+
+class ExistingDrive(unittest.TestCase):
+    def test_the_team_keeps_its_files_and_gets_no_sample(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            drive, dest = Path(tmp) / "drive", Path(tmp) / "workspace"
+            theirs = "Our own page about Project Name.\n- SAMPLE: our own line\n"
+            page = drive / "Team" / "README.md"
+            page.parent.mkdir(parents=True)
+            page.write_text(theirs, encoding="utf-8")
+            done = subprocess.run([sys.executable, str(SCRIPT), "--name", "Demo", "--slug", "demo", "--dest", str(dest),
+                                   "--shared", str(drive), "--no-git"], capture_output=True, encoding="utf-8")
+            self.assertEqual(done.returncode, 0, done.stderr)
+            self.assertEqual(page.read_text(encoding="utf-8"), theirs)
+            self.assertTrue((dest / "shared" / "PRD" / "README.md").is_file(), "the drive is linked in and filled")
+            self.assertTrue((drive / "PRD" / "README.md").is_file())
+            self.assertEqual(bootstrap.sample_paths(dest / "git" / "demo-gov", dest / "shared"), [])
 
 
 class DryRun(unittest.TestCase):
