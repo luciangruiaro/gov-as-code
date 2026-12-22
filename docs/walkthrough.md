@@ -266,7 +266,7 @@ can delete the clone.
 
 - **The next round** is already sketched. This
   [brainstorm](../git/project-gov/resources/work/brainstorms/2026-11/photo-sharing-app/photo-sharing-app.md)
-  starts from one sentence, "I want basically my hello world to become an Instagram". It ends
+  starts from a short request, "I want basically my hello world to become an Instagram". It ends
   with six releases, the decisions to write first, and seven questions for a person.
 - **The governance map** follows another change, from a user's comment to the release. The
   [demos page](demos/README.md) says how to open it.
