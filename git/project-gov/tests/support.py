@@ -1,13 +1,25 @@
-"""Shared test setup: the repository's root, tools/ on the import path, and loading the PRD scripts as modules."""
+"""Shared test setup: the repository's root and its files, tools/ on the import path, and loading scripts as modules."""
 from __future__ import annotations
 
 import importlib.util
+import os
 import sys
+from collections.abc import Iterator
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+# The governance-as-code skeleton holds this repository in git/project-gov/. A project's own copy has no bootstrap.
+SKELETON = ROOT.parents[1] if (ROOT / "tools" / "workspace" / "new_project.py").is_file() else None
+LOCAL = {".git", ".claude", ".agents", ".gitnexus", "graphify-out", "node_modules", "dist", "local", "__pycache__"}
 if str(ROOT / "tools") not in sys.path:
     sys.path.insert(0, str(ROOT / "tools"))
+
+
+def files(folder: Path, *suffixes: str) -> Iterator[Path]:
+    """The files under a folder with these suffixes, in order, without the local and generated folders."""
+    for path, folders, names in os.walk(folder):
+        folders[:] = sorted(set(folders) - LOCAL)
+        yield from (Path(path, name) for name in sorted(names) if name.endswith(suffixes))
 
 
 def load_script(relative: str, name: str):

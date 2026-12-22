@@ -10,27 +10,20 @@ import re
 import unittest
 from pathlib import Path
 
-from support import ROOT
+from support import ROOT, SKELETON, files
 
 KIT = ROOT / "resources" / "ui-kit"
 STYLESHEET, FONTS = KIT / "lgro-ui.css", KIT / "fonts.css"
-SUFFIXES = {".html", ".css", ".js", ".jsx"}
-LOCAL = {".claude", ".agents", ".gitnexus", "graphify-out", "node_modules", "dist", "local"}
 USE = re.compile(r"var\(\s*(--lg-[\w-]+)")
 DEFINITION = re.compile(r"(--lg-[\w-]+)\s*:")
 HEX = re.compile(r"#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})\b(?=[^{}<>]*[;}\"'])")
 
 
-def folders() -> list[Path]:
-    """This repository, and in the skeleton also the docs and the sample app that wear the same kit."""
-    in_skeleton = (ROOT / "tools" / "workspace" / "new_project.py").is_file()
-    return [ROOT] + ([ROOT.parents[1] / "docs", ROOT.parent / "project-fe"] if in_skeleton else [])
-
-
 def pages() -> list[Path]:
-    return [p for folder in folders() for p in sorted(folder.rglob("*"))
-            if p.suffix in SUFFIXES and p.name not in (STYLESHEET.name, FONTS.name)
-            and not LOCAL & set(p.relative_to(folder).parts)]
+    """This repository's pages, and in the skeleton also the docs and the sample app that wear the same kit."""
+    folders = [ROOT] + ([SKELETON / "docs", SKELETON / "git" / "project-fe"] if SKELETON else [])
+    return [p for folder in folders for p in files(folder, ".html", ".css", ".js", ".jsx")
+            if p.name not in (STYLESHEET.name, FONTS.name)]
 
 
 def dark_blocks(css: str) -> list[dict[str, str]]:
