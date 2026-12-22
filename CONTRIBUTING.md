@@ -26,7 +26,7 @@ takes Node 20 or newer and a container runtime, such as Docker.
 | The bootstrap | `git/project-gov/tools/workspace/new_project.py` | Its test, and the quick start in the [README](README.md) |
 | A sample | The sample itself, marked `SAMPLE` | The list `SAMPLES` in the bootstrap, so that a new project starts without it |
 | Hello World | [`git/project-db/`](git/project-db/README.md), [`git/project-be/`](git/project-be/README.md), [`git/project-fe/`](git/project-fe/README.md) | The four decisions it keeps, ADR-004 to ADR-007 |
-| The brand | [`git/project-gov/resources/ui-kit/`](git/project-gov/resources/ui-kit/README.md) | Nothing: every page takes its look from the kit |
+| The brand | [`git/project-gov/resources/ui-kit/`](git/project-gov/resources/ui-kit/README.md) | `project-fe`'s copy of the two files, the drawings and the Mermaid diagrams. The checks name each one that still wears the old colours |
 | The ideas | [`PHILOSOPHY.md`](PHILOSOPHY.md), [`docs/developer-loop.md`](docs/developer-loop.md) | The table in the README |
 
 ## Check a change

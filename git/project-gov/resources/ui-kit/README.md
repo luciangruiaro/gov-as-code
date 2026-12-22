@@ -1,9 +1,9 @@
 # The UI kit: the brand every page wears
 
-Two files hold the brand. Every page this project makes, whether a report, a dashboard, an
+Two files hold the brand. Every HTML page this project makes, whether a report, a dashboard, an
 explainer or the app itself, loads them and takes its colours, type, spacing, shadows and
-motion from them. Replace the two files, and every page wears the new brand, with nothing to
-rebuild.
+motion from them. Replace the two files, and every one of those pages wears the new brand, with
+nothing to rebuild.
 
 | File | Holds |
 |---|---|
@@ -38,11 +38,17 @@ The theme follows the reader's system. To let them choose, set `data-theme="ligh
 2. Save it over `lgro-ui.css`, and your typefaces over `fonts.css`, embedded rather than
    linked. Keep both file names, because the pages link them by name.
 3. Open `preview.html` and look at both themes.
-4. Run the kit's checks. They name any token that a page uses and your stylesheet lacks:
+4. Run the kit's checks:
 
    ```text
    py -3.12 -m unittest discover -s tests -p test_ui_kit.py
    ```
+
+   They name any token that a page uses and your stylesheet lacks. They also name each Mermaid
+   diagram that still wears the old colours: Markdown can't load a stylesheet, so a diagram names
+   its colours in its `classDef` lines. Change them there.
+5. Copy the two files into any repository that keeps its own copy, as a web app does. The shared
+   drive's `README.md` and `Team/README.md` have a diagram each, too.
 
 When a client mandates the brand, record the switch as a decision (an ADR).
 

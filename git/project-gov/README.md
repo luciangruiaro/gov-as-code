@@ -62,7 +62,7 @@ the exception.
 | Questions | [`architecture/questions.md`](architecture/questions.md) | What isn't confirmed carries a `q…` or an `a…` id |
 | The map | [`WORKSPACE.md`](WORKSPACE.md), and `shared/INDEX.md` on the drive | Current state only |
 | Skills | [`resources/skills/`](resources/skills/README.md) | None is committed: your agent installs the latest from the sources |
-| The brand | [`resources/ui-kit/`](resources/ui-kit/README.md) | Every page takes its look from two files. Replace them to rebrand |
+| The brand | [`resources/ui-kit/`](resources/ui-kit/README.md) | Every HTML page takes its look from two files. Replace them to rebrand |
 | Working material | [`resources/`](resources/README.md): plans, brainstorms, investigations, audits | Dated and never deleted. A new version puts a banner on the old one |
 | Code graphs | `graphify-out/` and `.gitnexus/` in each repository | Agents ask the graph before they read the code |
 

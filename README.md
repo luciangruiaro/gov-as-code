@@ -182,7 +182,7 @@ They need no server and no network.
 |---|---|
 | Names, repositories, the backlog handler (Jira, Azure DevOps, GitHub Issues, Linear or another), requirement ids, the digest | [`workspace.toml`](git/project-gov/workspace.toml): every tool reads it |
 | Tokens and webhooks | `.env`, copied from [`.env.example`](git/project-gov/.env.example). It stays on your machine |
-| Your brand | [`resources/ui-kit/`](git/project-gov/resources/ui-kit/README.md): replace two files, and every page follows |
+| Your brand | [`resources/ui-kit/`](git/project-gov/resources/ui-kit/README.md): replace two files, and every HTML page follows |
 | Where your skills come from | [`resources/skills/sources.toml`](git/project-gov/resources/skills/sources.toml): your agent installs the latest from each source |
 | What agents may and may not do | [`AGENTS.md`](git/project-gov/AGENTS.md): one file for all of them |
 
