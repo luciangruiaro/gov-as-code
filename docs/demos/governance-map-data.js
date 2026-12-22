@@ -104,14 +104,14 @@ const PARTS = {
 
   /* ---------- the workspace ---------- */
   workspace: { type: 'frame', at: [250, 236, 700, 594], title: 'The workspace',
-    is: 'One folder on each person’s machine, with two halves: the shared drive and the repositories.',
+    is: 'One folder on each person’s machine, with two layers: the shared drive and the repositories.',
     gives: 'People and agents work with the whole project in view.',
     with: ['live', 'gov', 'repos', 'agents'], page: 'git/project-gov/WORKSPACE.md' },
   live: { type: 'card', at: [270, 262, 660, 138], title: 'Shared drive', path: 'shared/',
-    is: 'The live half: a synced folder that reaches everyone in near real time. It holds what changes by the hour, and what the client edits.',
+    is: 'The live layer: a synced folder that reaches everyone in near real time. It holds what changes by the hour, and what the client edits.',
     gives: 'Speed. Nothing here binds anyone until it is synced or decided into Git.', page: 'shared/README.md' },
   gov: { type: 'card', at: [270, 444, 660, 138], title: 'Governance repository', path: 'project-gov',
-    is: 'The agreed half: what was decided, why, and the rules that follow from it, in Git.',
+    is: 'The versioned layer: what was decided, why, and the rules that follow from it, in Git.',
     gives: 'History. Anyone can ask when a rule changed, which role decided it and what it touched.', page: 'git/project-gov/README.md' },
   repos: { type: 'card', at: [270, 626, 660, 190], title: 'Product repositories', path: 'git/',
     is: 'The project’s other repositories, cloned beside <code>project-gov</code>. The names are the template’s: a project keeps the ones it needs.',

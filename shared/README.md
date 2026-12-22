@@ -1,10 +1,10 @@
-# The shared workspace
+# The shared drive
 
-The live half of the project: a folder on a synced drive (Google Drive, OneDrive or
+The live layer of the project: a folder on a synced drive (Google Drive, OneDrive or
 Dropbox) that reaches everyone on the team in near real time. It holds what changes by the
 hour, what the client edits and what people say. Once something is agreed, it moves to the
-other half, the governance repository in Git, which keeps its history.
-[`WORKSPACE.md`](../git/project-gov/WORKSPACE.md) maps both halves.
+versioned layer, the governance repository in Git, which keeps its history.
+[`WORKSPACE.md`](../git/project-gov/WORKSPACE.md) maps both layers.
 
 <!-- SKELETON:BEGIN (a new project never gets this note) -->
 > [!NOTE]
@@ -21,8 +21,8 @@ other half, the governance repository in Git, which keeps its history.
 | it is large or binary (recordings, decks, PDFs) | it is text that an agent must be able to trust as current (rules, decisions, plans) |
 | it is raw (transcripts, ideas, proposals under discussion) | it has been decided (an ADR, a PRD version, an answered worksheet) |
 
-Material hardens as it crosses over. Nothing on the left binds anyone until it has landed on
-the right:
+What the team agrees moves from the drive into Git. Nothing on the left binds anyone until it has
+landed on the right:
 
 ```mermaid
 flowchart LR

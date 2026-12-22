@@ -29,7 +29,7 @@ matters that we can see how it changed and go back.
 
 ## 3. Decision: the laws
 
-1. **Two halves, one map.** Live material lives on the shared drive. Agreed material lives in
+1. **Two layers, one map.** Live material lives on the shared drive. Agreed material lives in
    this governance repository. [`WORKSPACE.md`](../../WORKSPACE.md) says what lives where, and
    it is kept current.
 2. **The client's documents stay theirs; Git keeps mirrors.** The master PRD stays in Word, and

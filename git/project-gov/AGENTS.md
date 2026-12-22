@@ -48,7 +48,7 @@ Everything in this repository serves that loop.
 
 | Path | What lives there |
 |---|---|
-| [`WORKSPACE.md`](WORKSPACE.md) | The map of the whole workspace: both halves, the repositories, the drive's folders and how information flows. Start here to find anything |
+| [`WORKSPACE.md`](WORKSPACE.md) | The map of the whole workspace: both layers, the repositories, the drive's folders and how information flows. Start here to find anything |
 | `workspace.toml` | The one configuration file. Every tool reads it: the project, the shared drive's path, the PRD, the repositories, the backlog, the feedback and the digest |
 | `prd/` | The PRD's mirror (generated), its `sync/` and its `templates/` |
 | `architecture/` | The overview, `decisions/` (the ADRs, their index and their backlog), the `deviations/` register and `questions.md` |

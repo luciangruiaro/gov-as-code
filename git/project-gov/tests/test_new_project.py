@@ -22,7 +22,7 @@ bootstrap = load_script("tools/workspace/new_project.py", "new_project")
 
 
 class Template(unittest.TestCase):
-    def test_finds_both_halves(self):
+    def test_finds_both_layers(self):
         self.assertEqual(bootstrap.TEMPLATE_GOV, ROOT)
         self.assertTrue((bootstrap.TEMPLATE_SHARED / "PRD").is_dir())
 
@@ -85,7 +85,7 @@ class NewWorkspace(unittest.TestCase):
             if path.is_file() and bootstrap.is_text(path):
                 yield path.relative_to(self.dest).as_posix(), path.read_text(encoding="utf-8")
 
-    def test_it_makes_both_halves(self):
+    def test_it_makes_both_layers(self):
         self.assertEqual(self.done.returncode, 0, self.done.stderr)
         self.assertTrue((self.gov / "AGENTS.md").is_file())
         self.assertTrue((self.dest / "shared" / "PRD").is_dir())

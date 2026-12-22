@@ -1,7 +1,7 @@
 # AGENTS.md: rules for the skeleton
 
 This repository is the **governance-as-code skeleton**: every new project's workspace starts as
-a copy of it. It holds both halves of that workspace: `shared/`, the template of the synced
+a copy of it. It holds both layers of that workspace: `shared/`, the template of the synced
 drive, and `git/project-gov/`, the template of the governance repository.
 
 People and every coding agent follow the same rules here, and this file is where they are
@@ -15,7 +15,7 @@ alone goes here.
 
 1. **No client content, ever.** No names, data or documents from a real client. Every example is
    fictional and marked `SAMPLE`, and the bootstrap leaves it out of a new project.
-2. **Keep the two halves in step.** A folder added to `shared/` gets a README, and a row in
+2. **Keep the two layers in step.** A folder added to `shared/` gets a README, and a row in
    `git/project-gov/WORKSPACE.md`. A tool added to `git/project-gov/tools/` gets a test, and a
    row in that folder's README. [`CONTRIBUTING.md`](CONTRIBUTING.md) says what goes with every
    other part.

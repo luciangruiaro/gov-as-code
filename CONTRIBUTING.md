@@ -60,7 +60,7 @@ If you changed Hello World, run its own checks too:
 
 1. **No client content, ever.** No names, data or documents from a real client. Every example
    is fictional and marked `SAMPLE`.
-2. **The two halves stay in step.** The table above says what goes with what.
+2. **The two layers stay in step.** The table above says what goes with what.
 3. **A tool can be trusted.** It uses only Python's standard library, gives the same output for
    the same input, and has a test.
 4. **A page matches the code.** It says what works today, and labels what is still a stub.
