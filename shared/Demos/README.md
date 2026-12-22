@@ -6,7 +6,7 @@ be repeated.
 | | |
 |---|---|
 | **File names** | `YYYY-MM-DD - <topic>.mp4`, and beside it `YYYY-MM-DD - <topic> - script.md` |
-| **Written by** | People, or a recording tool driven from the governance repository |
+| **Written by** | People |
 | **Read by** | The client and the team. The daily digest names each new recording |
 
 A script lists the steps, the data it uses and the requirements it shows (`FR-…`). The ids

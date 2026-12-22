@@ -94,7 +94,8 @@ work, as the skills call it.
 | A program's map | `resources/work/plans/<program>/MAP.md` | `dev-map` |
 | A plan (`plans`) | `resources/work/plans/<YYYY-MM>/<slug>/<slug>.md`, with `STATUS.md` and `phases/` beside it | `dev-plan` |
 | An investigation (`debug`) | `resources/work/debug/<slug>/<slug>.md` | `dev-debug`, `dev-dig` |
-| A review or an audit (`reviews`) | `resources/audits/<YYYY-MM>/<slug>.md` | `dev-architecture`, `dev-code`, `dev-security`, `dev-spec`, `dev-regression`, `dev-test-scope`, `dev-documentation` |
+| A review or an audit (`reviews`) | `resources/audits/<YYYY-MM>/<slug>.md`. A check of a plan is `SPEC-CHECK.md`, beside the plan | `dev-architecture`, `dev-code`, `dev-security`, `dev-spec`, `dev-regression`, `dev-test-scope`, `dev-documentation` |
+| The draft of a status report | `resources/work/reports/<YYYY-MM>/`; the approved PDF goes to `Delivery/Updates/` on the drive | The delivery lead, or your agent |
 | A recap, a retrospective, a talk or a demo video (`recaps`, `retros`, `talks`, `demos`) | `resources/work/<kind>/<YYYY-MM>/` | `dev-recap`, `dev-retro`, `dev-slides`, `dev-demo-video` |
 | A workspace update: the draft, and the log of what was sent | `resources/local/digest/draft.md` and `messages.md`, on your machine only | Your agent |
 

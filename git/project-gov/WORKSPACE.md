@@ -167,8 +167,8 @@ ln -s "<path to the synced folder>" "<workspace>/shared"
 | `Assets/` | Brand guidelines, logos, screenshots | People | Decks, reports, UI work |
 | `Backlog/` | A one-way mirror of the backlog, by state, whichever tool holds it | `tools/mirrors/backlog.py` | Team, agents, digest |
 | `Decks/` | Presentations | People | Team, client, digest |
-| `Delivery/` | The planner, risks and issues, weekly reports (`Updates/`) | Delivery lead, report tool | Team, client, digest |
-| `Demos/` | Recordings and their scripts | People, recording tool | Client, team |
+| `Delivery/` | The planner, risks and issues, weekly reports (`Updates/`) | Delivery lead | Team, client, digest |
+| `Demos/` | Recordings and their scripts | People | Client, team |
 | `Documentation/` | The client's own documents | Client, team | Research, decisions |
 | `Feedback/` | A one-way mirror of in-app feedback | `tools/mirrors/feedback.py` | Team, digest, triage |
 | `PRD/` | The master PRD in Word | Client, product people | `prd/sync/sync.py` |

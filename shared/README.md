@@ -51,8 +51,8 @@ flowchart LR
 | [Assets](Assets/README.md) | Brand guidelines, logos, fonts, screenshots, exported diagrams | People |
 | [Backlog](Backlog/README.md) | A mirror of the backlog, whichever tool holds it, grouped by state | `tools/mirrors/backlog.py` only |
 | [Decks](Decks/README.md) | Presentations: kickoff, workshops, steering, demos, proposals | People |
-| [Delivery](Delivery/README.md) | The delivery plan, risks and issues, status reports | The delivery lead, the report tool |
-| [Demos](Demos/README.md) | Demo recordings and their scripts | People, a recording tool |
+| [Delivery](Delivery/README.md) | The delivery plan, risks and issues, status reports | The delivery lead |
+| [Demos](Demos/README.md) | Demo recordings and their scripts | People |
 | [Documentation](Documentation/README.md) | The client's documents about their own world | The client, the team |
 | [Feedback](Feedback/README.md) | A mirror of the feedback people send from inside the app | `tools/mirrors/feedback.py` only |
 | [PRD](PRD/README.md) | The master PRD in Word, the source of `prd/` in Git | The client, product people |

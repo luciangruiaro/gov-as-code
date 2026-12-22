@@ -6,7 +6,7 @@ Where the project stands and what could stop it: the plan, the risks and the sta
 |---|---|---|
 | `Delivery planner.<xlsx\|gsheet>` | Milestones, phases, owners (roles), dates, capacity | The delivery lead |
 | `Risks and issues.<xlsx\|gsheet>` | The RAID log: risks, assumptions, issues, dependencies | The delivery lead, with the team |
-| [`Updates/`](Updates/README.md) | Weekly status reports, `weekly-report-YYYY-MM-DD.pdf` | The report tool or the delivery lead |
+| [`Updates/`](Updates/README.md) | Weekly status reports, `YYYY-MM-DD - weekly report.pdf` | The delivery lead |
 
 The team, the client and the daily digest read this folder. The digest
 takes milestone dates from [`Team/Directives.md`](../Team/Directives.md), so repeat each one
