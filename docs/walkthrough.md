@@ -1,21 +1,30 @@
 # Walkthrough: one product, round the whole loop
 
 Hello World is the smallest product that travels the whole loop. A requirement becomes
-decisions, the decisions bind three repositories, and when the requirement changes, the
-change finds its way back to them. First you follow it, then you make the change yourself.
+decisions, and the decisions shape the code of three repositories. When the requirement
+changes, the change finds its way back to all of them. First you follow the loop, then you go
+round it yourself, as the client and as the one who decides.
 
 Everything here is fictional and marked `SAMPLE`. A new project starts without it.
 
-**You need** Git, Python 3.12 or newer, and pandoc 3 or newer. To run the page in steps 4 to 6,
-you also need Node 20 or newer and a container runtime, such as Docker. Without them, skip to
-step 7.
+**You need** Git, Python 3.12 or newer, and pandoc 3 or newer. Some steps need more:
+
+| Steps | Also need |
+|---|---|
+| 4 and 5, which run the page | Node 20 or newer, and a container runtime, such as Docker |
+| 6, which checks the page against its decision | Node 20 or newer |
+| 9, which lands the change in the code | A coding agent, or your own hands |
+
+Skip what you can't run: every step makes sense without the one before it, except that 7, 8 and 9
+belong together.
 
 ```text
 git clone https://github.com/luciangruiaro/gov-as-code.git
 cd gov-as-code
 ```
 
-On macOS and Linux, use `python3` where this page says `py -3.12`.
+This page says `py -3.12`. On macOS and Linux, type `python3` instead, and on Windows with only a
+newer Python, `py -3`.
 
 ## 1. Read the requirement
 
@@ -53,7 +62,8 @@ Four decision records (ADRs) say how to build it:
 
 Each record weighs its options, sets a few laws, and says how to tell that they hold. Its header
 names the requirements it rests on, and step 7 depends on that. All four are drafts, so they
-advise. A decision binds the code once a person has ratified it.
+advise. In a real project, a person ratifies a decision, and from then on every review holds the
+code to it.
 
 ## 3. See how they reach the code
 
@@ -80,6 +90,9 @@ cp .env.example .env
 py -3.12 -m pip install -r requirements.txt
 py -3.12 -m hello
 ```
+
+Recent Linux systems and Homebrew refuse to install a package for the whole machine. There, make a
+virtual environment first: `python3 -m venv .venv`, then `. .venv/bin/activate`.
 
 The page:
 
@@ -147,20 +160,22 @@ at its smallest.
 
 ## 7. Change the requirement
 
-The client now wants the greeting in the visitor's language. In a real project, they would edit
-the Word document. The sample's document is built from Markdown, so you edit that instead.
+The client now wants the greeting in the visitor's language. Play the client:
 
-1. In `git/project-gov/prd/templates/sample-master-prd.md`, find the `FR-006` row. Replace
-   "a greeting that is stored in the database" with "a greeting in the visitor's language,
-   stored in the database".
+1. In Word, open version 0.2 of the document, in `shared/PRD/`. In the `FR-006` row, replace "a
+   greeting that is stored in the database" with "a greeting in the visitor's language, stored in
+   the database".
 
-2. From `git/project-gov`, build version 0.3 of the Word document, as the client would send it:
+2. Save it beside the old one, under the same name with `v0.3` at the end.
+
+   Without Word, make the same change in `git/project-gov/prd/templates/sample-master-prd.md`,
+   which the sample is built from. Then build version 0.3 from `git/project-gov`:
 
    ```text
    pandoc prd/templates/sample-master-prd.md -o "../../shared/PRD/Product Requirements Document (Master) - Project Name v0.3.docx"
    ```
 
-3. Mirror it, and read the difference:
+3. From `git/project-gov`, mirror it and read the difference:
 
    ```text
    py -3.12 prd/sync/sync.py
@@ -174,13 +189,14 @@ the Word document. The sample's document is built from Markdown, so you edit tha
    the home page shows a greeting [-that is-]{+in the visitor’s language,+} stored in the database
    ```
 
-4. Ask which decisions it touches:
+4. Ask which decisions it touches, and add the new file to the drive's index:
 
    ```text
    py -3.12 prd/sync/impact.py --write
+   py -3.12 tools/workspace/index.py
    ```
 
-   It counts what changed, and lists every page that cites it (shortened here):
+   The first command counts what changed, and lists every page that cites it (shortened here):
 
    ```text
    1 id: 0 added, 0 removed, 1 changed.
@@ -191,18 +207,55 @@ the Word document. The sample's document is built from Markdown, so you edit tha
    ```
 
 One reworded sentence leads to the database, the API and the page. Nobody had to remember the
-link, and no language model was involved: the script followed the ids.
+link, and no language model was involved: the script followed the ids. In a real project,
+[the sync's steps](../git/project-gov/prd/sync/SYNC.md) also check what may go into Git, log the
+change and commit it.
 
 ## 8. Answer it
 
-The same command started a worksheet in `git/project-gov/resources/audits/`. It holds the old
+`impact.py` also started a worksheet in `git/project-gov/resources/audits/`. It holds the old
 wording, the new wording and one question: do the decisions that cite this requirement still
 hold as written?
 
-An agent may draft the options and a recommendation. Only a person writes the answer. The answer
-then moves the decisions, and the decisions move the code. This
-[answered worksheet](../git/project-gov/resources/audits/2026-01-20_prd-adr-alignment.md) shows
-what that looks like.
+An agent may draft the options and a recommendation. Only a person answers, and this time that is
+you. Open the worksheet, and write after **Answer:**
+
+```text
+Amend ADR-005: the table holds one greeting per language. Amend ADR-006: the API picks the browser's language, or English, and names it in its answer. Amend ADR-007: the page marks the greeting with that language.
+```
+
+These three are drafts, so you may amend them in place. A ratified decision is never rewritten: a
+new one supersedes it. For a change that touches more, see this
+[answered worksheet](../git/project-gov/resources/audits/2026-01-20_prd-adr-alignment.md).
+
+## 9. Land the answer
+
+The answer moves the decisions, and the decisions move the code. Open your coding agent in `git/`,
+and ask:
+
+```text
+Read the answer in the newest worksheet in project-gov/resources/audits/, and land it: amend the ADRs it names first, then bring the code in line with them, with tests. Add a greeting in Romanian. Commit nothing.
+```
+
+When it is done, `git diff` shows the decisions and the code side by side. To see the result, start
+the database again from empty, so that it takes the new migration. From `git/project-db`:
+
+```text
+docker compose down -v
+docker compose up -d
+```
+
+Start the API again as in step 4, and ask it for Romanian (on Windows, type `curl.exe`):
+
+```text
+curl -H "Accept-Language: ro" http://localhost:47102/api/hello
+```
+
+It answers with the Romanian greeting, and without the header with the English one.
+
+The last step is yours. Read the diff, and merge it when the code does what the decisions say. That
+closes the loop: one sentence changed in Word, and it became a diff, a question, an answer, three
+decisions and the code that keeps them.
 
 ## Clean up
 
