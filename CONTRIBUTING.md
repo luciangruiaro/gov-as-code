@@ -111,6 +111,14 @@ match.
 are plain HTML, with no build step and no network. After a change, open the page and go through
 its steps in both themes.
 
+Two pages also have their picture in the documents, once for each theme. Take it again when the
+page changes:
+
+| Picture, in `docs/images/` | Shows |
+|---|---|
+| `hero-light.webp`, `hero-dark.webp`, at the top of the README | The top of `docs/demos/index.html`, 1440 by 700 pixels |
+| `hello-world-light.webp`, `hello-world-dark.webp`, in the walkthrough | The page of `project-fe`, with its greeting |
+
 ## Commit
 
 - Work on a branch, and keep each commit to one concern. A reviewer should be able to read it
