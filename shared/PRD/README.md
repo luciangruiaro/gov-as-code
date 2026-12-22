@@ -1,22 +1,29 @@
 # PRD
 
-**Holds:** the **master PRD** in Word, the one source of the product requirements. The governance repository keeps a Markdown mirror of it in `prd/`, so every version is kept and every change is a reviewable diff.
+The master PRD in Word: the one source of the product's requirements. The client reads,
+comments on and agrees it here. The governance repository keeps a Markdown mirror of it in
+`prd/`, so every version is kept and every change is a diff that people can review.
 
 | Path | What |
 |---|---|
-| `Product Requirements Document (Master) - <Product> vN.N.docx` | The master PRD. The sync picks the highest version in the name, then the latest saved. |
-| `Templates/PRD template.docx` | The template to start one, built from `prd/templates/master-prd-template.md` |
-| `Archive/` | Superseded versions, if you prefer to keep them as files (Git has them anyway) |
+| `Product Requirements Document (Master) - <Product> vN.N.docx` | The master PRD. The sync takes the highest version in the name, then the latest saved |
+| `Templates/PRD template.docx` | The document to start from |
+| `Archive/` | Earlier versions, if you want them as files. Git has them anyway |
 
-**Naming:** keep `(Master)` and the version `vN.N` in the file name. A new version in the name renames the mirror in Git, and its change log carries over.
+The client's product owner and the delivery team write it. `prd/sync/sync.py` reads it when a
+person asks for a sync, by the steps in `prd/sync/SYNC.md`. Everything in Git that cites a
+requirement follows from there.
 
-**Written by:** the client's product owner and the delivery team. **Read by:** `prd/sync/sync.py` (on request: the steps in `prd/sync/SYNC.md`), and then everything in Git that cites a requirement id.
+## Rules
 
-**Rules:**
-- Edit here, never the mirror in Git.
-- Every requirement keeps a stable id on its own table row (`FR-001`), so a change is one line in the diff.
-- A Google Doc has no content on disk: download it as Word before syncing.
+1. **Edit here, never the mirror in Git.** The next sync would overwrite it.
+2. **Keep `(Master)` and the version, `vN.N`, in the file name.** A new version renames the
+   mirror, and its change log carries over.
+3. **Give every requirement a stable id on its own table row**, such as `FR-001`. A change is
+   then one line in the diff, and every decision that cites the id can be found.
+4. **Keep it in Word.** A Google Doc has no content on disk: download it as Word before a sync.
 
 <!-- SAMPLE:BEGIN -->
-> The `… - Project Name v0.1.docx` file is a SAMPLE, built from `prd/templates/sample-master-prd.md`. A new project drops it.
+> The `… - Project Name v0.1.docx` file is a SAMPLE, built from
+> `prd/templates/sample-master-prd.md`. A new project drops it.
 <!-- SAMPLE:END -->

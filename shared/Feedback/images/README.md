@@ -1,3 +1,7 @@
 # Feedback / images
 
-Screenshots attached to feedback items, written by `tools/mirrors/feedback.py`: `YYYY-MM-DD-<id8>-<n>.png`, where `<id8>` is the first 8 characters of the item's id. The pull blurs nothing, so the app's feedback widget must not capture screens that show customer data.
+Screenshots attached to feedback items, named `YYYY-MM-DD-<id8>-<n>.png`: the item's date, the
+first 8 characters of its id, and the picture's number.
+
+`tools/mirrors/feedback.py` copies them as they are and blurs nothing. The app's feedback
+button must therefore never capture a screen that shows customer data.
