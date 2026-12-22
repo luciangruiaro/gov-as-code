@@ -51,7 +51,8 @@ gate, and `governance-map.html#deviations` opens one part of the map.
 | The parts of the map, their words and the change it follows | [`governance-map-data.js`](governance-map-data.js) |
 | The recorded runs | [`trace-runs.js`](trace-runs.js) |
 | A step's words in the other two | The list of steps at the end of the page |
-| The header, the steps, the keys, the present mode | [`demo.js`](demo.js) and [`demo.css`](demo.css), which the four pages share |
+| The steps, the keys, the present mode and the look | [`demo.js`](demo.js) and [`demo.css`](demo.css), which the four pages share |
+| The header and its links | Each of the five HTML pages |
 | The colours and the type | The UI kit: a new brand there rebrands the demos |
 
 The colours have one meaning everywhere. Crimson is English, and the models that read it.
@@ -59,4 +60,5 @@ Teal is code, and the rules it keeps. Charcoal is people, and coral marks where 
 breaks.
 
 The still drawings are in [`docs/images/`](../images/): one SVG file each, for light and dark
-screens. A drawing rests on the page, and `#play` at the end of its address sets it moving.
+screens. A drawing rests on the page, and `#play` at the end of its address sets it moving. The
+four that show these demos at rest never move.

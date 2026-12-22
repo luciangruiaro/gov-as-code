@@ -85,7 +85,8 @@ agent can edit. All of them share a few conventions, written at the top of each 
   the rules it keeps. Charcoal is people. Coral marks where something breaks, always with a
   word or an icon beside it.
 - **It follows the reader's theme:** light by default, dark when their system is.
-- **It rests.** It moves only when its address ends in `#play`.
+- **It rests.** It moves only when its address ends in `#play`. The four that show a demo at
+  rest never do.
 - **It carries its own letters,** and only the ones it uses. After you change its words, embed
   them again:
 
