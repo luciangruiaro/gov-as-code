@@ -47,6 +47,17 @@ class SharedIndex(unittest.TestCase):
         self.assertNotIn("README.md", first)
         self.assertIn("## Decks\n\n_No files yet", first)
 
+    def test_only_a_drive_outside_git_has_dates(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            shared = Path(tmp) / "shared"
+            (shared / "PRD").mkdir(parents=True)
+            (shared / "PRD" / "Master v0.1.docx").write_bytes(b"x")
+            on_a_drive = index.index(shared)
+            (Path(tmp) / ".git").mkdir()
+            in_git = index.index(shared)
+        self.assertRegex(on_a_drive, r"\| 1 B \| \d{4}-\d\d-\d\d \|\n")
+        self.assertIn("| File | Size |\n|---|---|\n| [Master v0.1.docx](PRD/Master%20v0.1.docx) | 1 B |\n", in_git)
+
     def test_workspace_md_has_the_tree_markers(self):
         text = (ROOT / "WORKSPACE.md").read_text(encoding="utf-8")
         self.assertIn("<!-- TREE:BEGIN", text)

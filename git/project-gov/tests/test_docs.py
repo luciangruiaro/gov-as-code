@@ -66,6 +66,11 @@ class Pages(unittest.TestCase):
         self.assertTrue(named)
         self.assertEqual([page for page in named if not (SKELETON / page).exists()], [])
 
+    def test_the_drives_index_is_current(self):
+        index = load_script("tools/workspace/index.py", "workspace_index")
+        written = (SKELETON / "shared" / "INDEX.md").read_text(encoding="utf-8")
+        self.assertEqual(written, index.index(SKELETON / "shared"), "run tools/workspace/index.py")
+
 
 if __name__ == "__main__":
     unittest.main()
