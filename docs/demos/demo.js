@@ -1,7 +1,24 @@
-// Shared by the demos: the theme button, the present button, and a stepper with buttons, keys and a link to every step.
+// Shared by the demos: the theme button, the present button, a stepper with buttons, keys and a link to every step, and the
+// card about the part you selected.
 const Demo = (() => {
   const root = document.documentElement;
   const $ = (id) => document.getElementById(id);
+
+  // An SVG element, and an HTML one.
+  function E(parent, tag, cls, attrs = {}, text) {
+    const e = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    if (cls) e.setAttribute('class', cls);
+    for (const name in attrs) e.setAttribute(name, attrs[name]);
+    if (text !== undefined) e.textContent = text;
+    parent.append(e);
+    return e;
+  }
+  function H(tag, cls, ...children) {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    e.append(...children);
+    return e;
+  }
 
   // System, light, dark: the choice is shared with the UI kit's preview page, and beats the system's.
   function theme() {
@@ -76,7 +93,17 @@ const Demo = (() => {
     return { go, next, back };
   }
 
+  /* The card about the part you selected: a heading, then its contents. It takes the place of what follows it on the
+     page until it is closed. Without a heading it hides. */
+  function detail(heading, contents, close) {
+    const card = $('detail'), button = H('button', 'lg-btn lg-btn--ghost lg-btn--sm', 'Close');
+    card.hidden = !heading;
+    button.type = 'button';
+    button.addEventListener('click', close);
+    card.replaceChildren(...(heading ? [H('div', 'lg-row', heading, H('span', 'lg-spacer'), button), ...contents] : []));
+  }
+
   theme();
   $('present').addEventListener('click', (e) => { e.currentTarget.blur(); present(); });
-  return { $, keys, present, stepper };
+  return { $, E, H, detail, keys, present, stepper };
 })();

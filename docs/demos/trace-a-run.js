@@ -1,7 +1,7 @@
 /* Draws a recorded run as a trace, replays it, walks it back to the root cause and turns it into a test.
    The recording is in trace-runs.js. */
 'use strict';
-const { $ } = Demo;
+const { $, E, H } = Demo;
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const time = (ms) => (ms >= 995 ? (ms / 1000).toFixed(2) + ' s' : ms + ' ms');
@@ -40,14 +40,6 @@ for (const run of RUNS) {
 }
 
 /* ---------- drawing helpers: colours come from the f- and s- classes in demo.css ---------- */
-function E(parent, tag, cls, attrs = {}, text) {
-  const e = document.createElementNS('http://www.w3.org/2000/svg', tag);
-  if (cls) e.setAttribute('class', cls);
-  for (const name in attrs) e.setAttribute(name, attrs[name]);
-  if (text !== undefined) e.textContent = text;
-  parent.append(e);
-  return e;
-}
 const hide = (e, hidden) => e.classList.toggle('off', Boolean(hidden));
 const empty = (id) => { const g = $(id); g.replaceChildren(); return g; };
 
@@ -407,12 +399,6 @@ function playOrPause() {
 const canPause = () => state.view === 'run' && (Boolean(settle) || state.at < art.run.end);
 
 /* ---------- the panel ---------- */
-function H(tag, cls, ...children) {
-  const e = document.createElement(tag);
-  if (cls) e.className = cls;
-  e.append(...children);
-  return e;
-}
 const facts = (pairs) => H('dl', 'facts', ...pairs.map(([name, value]) => H('div', '', H('dt', '', name), H('dd', '', value))));
 const block = (name, text, tone = '') => [H('h3', 'lg-label', name), H('pre', 'lg-code ' + tone, text)];
 
@@ -423,7 +409,7 @@ function paintPlay() {
 }
 
 function paintPanel() {
-  const { run } = art, more = $('more'), detail = $('detail'), s = run.by[state.selected], over = !settle && state.at >= run.end;
+  const { run } = art, more = $('more'), s = run.by[state.selected], over = !settle && state.at >= run.end;
   paintPlay();
   more.replaceChildren();
   if (state.view === 'run' && over) {
@@ -441,17 +427,13 @@ function paintPanel() {
   }
   if (state.view === 'test') more.append(...block('Fails today', run.test.red, 'bad'), ...block('The fix', run.test.fix[1], run.test.fix[0]), H('p', 'why', run.test.say));
 
-  detail.hidden = !s;
-  detail.replaceChildren();
-  if (!s) return;
-  const spent = s.id === 'root' ? total(run.spans) : s.tok, close = H('button', 'lg-btn lg-btn--ghost lg-btn--sm', 'Close');
-  close.type = 'button';
-  close.addEventListener('click', () => select(null));
-  detail.append(
-    H('div', 'lg-row', H('h2', 'mono', s.name), H('span', 'lg-spacer'), close),
+  if (!s) return Demo.detail(null);
+  const spent = s.id === 'root' ? total(run.spans) : s.tok;
+  Demo.detail(H('h2', 'mono', s.name), [
     facts([['Type', s.type], ['Time', time(s.t1 - s.t0)], ['Tokens', spent ? tokens(spent) : '0'], ['Cost', spent ? dollars(spent) : '$0']]),
     ...block(s.seg ? 'Draft, then the limit' : 'In', s.in), ...block(s.seg ? 'Evaluate, then the next prompt' : 'Out', s.out, s.st === 'bad' ? 'bad' : s.type),
-    H('p', 'why', s.why));
+    H('p', 'why', s.why),
+  ], () => select(null));
 }
 
 function select(id) {

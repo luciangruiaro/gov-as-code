@@ -9,8 +9,6 @@
 <link rel="stylesheet" href="../../git/project-gov/resources/ui-kit/lgro-ui.css">
 <link rel="stylesheet" href="demo.css">
 <style>
-  .demo__canvas { overflow-x: auto; }                      /* on a phone, the trace scrolls sideways */
-  #trace { min-width: 720px; }
   .off { display: none; }
   .lbl { font-weight: 700; letter-spacing: 1.2px; }
   .wrong { text-decoration: underline; }
@@ -47,17 +45,12 @@
 
   .facts { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--lg-s2) var(--lg-s4); margin: 0; padding: var(--lg-s2) 0; border-block: 1px solid var(--lg-line); }
   .facts dt { font-size: var(--lg-fs-0); color: var(--muted); } .facts dd { margin: 0; font: 500 var(--lg-fs-1)/1.4 var(--lg-mono); }
-  .demo__more { display: grid; gap: var(--lg-s2); } .demo__more:empty { display: none; }
-  :is(.demo__more, .detail) p { margin: 0; } .by { font-size: var(--lg-fs-1); }
+  .by { font-size: var(--lg-fs-1); }
   .hops { margin: 0; padding-left: var(--lg-s5); display: grid; gap: var(--lg-s2); }
   .hops button { vertical-align: top; padding: 0; border: 0; background: none; color: var(--ink); font: 400 var(--lg-fs-1)/1.5 var(--lg-font); text-align: left; cursor: pointer; }
-  .detail { display: grid; gap: var(--lg-s2); } .detail[hidden] { display: none; } .detail:not([hidden]) + .demo__steps { display: none; }
-  .detail h2 { font-size: var(--lg-fs-3); font-weight: 500; }
-  :is(.demo__more, .detail) h3 { color: var(--muted); }
-  :is(.demo__more, .detail) pre { margin: 0; padding: var(--lg-s2) var(--lg-s3); font-size: var(--lg-fs-0); white-space: pre-wrap; overflow-wrap: anywhere; border-left: 4px solid var(--wire); }
+  :is(.demo__more, .demo__detail) pre { margin: 0; padding: var(--lg-s2) var(--lg-s3); font-size: var(--lg-fs-0); white-space: pre-wrap; overflow-wrap: anywhere; border-left: 4px solid var(--wire); }
   pre.bad { border-left-color: var(--bad); } pre.rule { border-left-color: var(--code); } pre:is(.model, .loop) { border-left-color: var(--model); } pre.person { border-left-color: var(--ink); }
   .why { font-weight: 500; }
-  .present .detail { position: fixed; top: var(--lg-s4); right: var(--lg-s4); width: 420px; max-height: calc(100vh - 110px); overflow: auto; }
 </style>
 </head>
 <body>
@@ -83,7 +76,7 @@
   </header>
 
   <div class="demo__stage">
-    <div class="demo__canvas">
+    <div class="demo__canvas demo__canvas--wide">
       <svg id="trace" viewBox="0 0 1560 1140" role="group" aria-labelledby="trace-title trace-desc">
         <title id="trace-title">The trace of one agent run</title>
         <desc id="trace-desc">The customer's question at the top, one row for each step with its type, its time and its result, and the answer at the bottom. A recorded example with illustrative data.</desc>
@@ -119,7 +112,7 @@
         <button class="lg-btn lg-btn--solid" id="next" type="button">Next →</button>
         <button class="lg-btn lg-btn--ghost" id="play" type="button">Replay</button>
       </div>
-      <section class="lg-card detail" id="detail" aria-label="The selected step" hidden></section>
+      <section class="lg-card demo__detail" id="detail" aria-label="The selected step" hidden></section>
       <ol class="demo__steps" id="steps"></ol>
     </div>
   </div>

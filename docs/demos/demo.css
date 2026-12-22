@@ -52,10 +52,19 @@
 .demo__stage { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: var(--lg-s5); align-items: start; }
 .demo__canvas { background: var(--bg); border: 1px solid var(--lg-line); border-radius: var(--lg-r-l); overflow: hidden; }
 .demo__canvas svg { display: block; width: 100%; height: auto; }
+.demo__canvas--wide { overflow-x: auto; }                  /* on a phone, a wide drawing scrolls sideways */
+.demo__canvas--wide svg { min-width: 720px; }
 .demo__panel { display: grid; gap: var(--lg-s4); position: sticky; top: 60px; }
 .demo__now { display: grid; gap: var(--lg-s2); min-height: 196px; align-content: start; }
 .demo__now p { margin: 0; }
 .demo__count { font: 400 var(--lg-fs-0)/1.4 var(--lg-mono); color: var(--muted); }
+.demo__more, .demo__detail { display: grid; gap: var(--lg-s2); }
+.demo__more:empty, .demo__detail[hidden], .demo__detail:not([hidden]) + :is(.demo__now, .demo__steps) { display: none; }  /* it replaces what follows it */
+.demo__detail p { margin: 0; }
+.demo__detail > .lg-row { align-items: start; flex-wrap: nowrap; }
+.demo__detail h2 { margin-top: 2px; font-size: var(--lg-fs-3); font-weight: 500; }
+:is(.demo__more, .demo__detail) h3 { color: var(--muted); }
+.demo__detail h3 { margin-top: var(--lg-s2); }
 .demo__steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; }
 .demo__steps button { width: 100%; display: flex; gap: var(--lg-s3); align-items: baseline; padding: 5px var(--lg-s2); border: 0; border-radius: var(--lg-r-s); background: none; color: var(--ink); font: 400 var(--lg-fs-1)/1.4 var(--lg-font); text-align: left; cursor: pointer; }
 .demo__steps button::before { content: attr(data-n); flex: none; width: 2ch; font-family: var(--lg-mono); color: var(--muted); }
@@ -78,4 +87,5 @@ kbd { display: inline-block; min-width: 20px; padding: 0 5px; border: 1px solid 
 .present .demo__canvas { border: 0; border-radius: 0; min-height: 0; }
 .present .demo__canvas svg { height: 100%; }
 .present .demo__panel { position: static; display: flex; justify-content: space-between; align-items: center; padding: var(--lg-s3) var(--lg-s5); border-top: 1px solid var(--lg-line); }
-.present .demo__now { min-height: 0; display: flex; align-items: baseline; gap: var(--lg-s3); padding: 0; border: 0; background: none; box-shadow: none; }
+.present .demo__panel .demo__now { min-height: 0; display: flex; align-items: baseline; gap: var(--lg-s3); padding: 0; border: 0; background: none; box-shadow: none; }
+.present .demo__detail { position: fixed; top: var(--lg-s4); right: var(--lg-s4); width: 420px; max-height: calc(100vh - 110px); overflow: auto; }
