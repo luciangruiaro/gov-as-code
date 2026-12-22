@@ -78,7 +78,7 @@
       <ol class="demo__steps" id="steps"></ol>
     </div>
   </div>
-  <p class="demo__keys"><kbd>→</kbd> or a click on the drawing: next · <kbd>←</kbd> back · <kbd>0</kbd>–<kbd>9</kbd> jump · <kbd>P</kbd> present. The skills come from the pack in <a href="../../git/project-gov/resources/skills/README.md">resources/skills</a>.</p>
+  <p class="demo__keys"><kbd>→</kbd> or a click on the drawing: next · <kbd>←</kbd> back · <kbd>0</kbd>–<kbd>9</kbd> jump · <kbd>P</kbd> present. The skills come from <a href="../../git/project-gov/resources/skills/README.md">their source</a>, always at the latest version.</p>
 </main>
 
 <script src="demo.js"></script>
@@ -93,7 +93,7 @@
     { title: 'Document', text: '<code>dev-documentation</code> checks every claim in the docs against the code, or writes the page you ask for.' },
     { title: 'Deliver', text: '<code>dev-group-and-commit</code> splits the change into small commits, <code>dev-mr</code> raises the request to merge, and <code>dev-bump-version</code> prepares a release. A person makes every merge.' },
     { title: 'Longer than one session', text: 'Some work takes weeks and many sessions. <code>dev-map</code> keeps its decisions, what is done and what comes next in one file, and hands the next piece to a plan.' },
-    { title: 'Around the work', text: 'The rest of the pack helps with setting up a machine, recapping a sprint, holding a retro, and making slides or a video. <code>dev-skill-creator</code> writes a skill for a gap that none of these covers.' },
+    { title: 'Around the work', text: 'The other skills help with setting up a machine, recapping a sprint, holding a retro, and making slides or a video. <code>dev-skill-creator</code> writes a skill for a gap that none of these covers.' },
   ];
   const flow = Demo.$('flow');
   const steps = Demo.stepper({ steps: STEPS, onStep: (now) => {
