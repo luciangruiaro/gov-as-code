@@ -10,6 +10,7 @@ decision.
 | [`work/brainstorms/`](work/brainstorms/README.md) | A rough idea seen from several sides, with one direction recommended | `dev-brainstorm` | `<YYYY-MM>/<slug>/<slug>.md` |
 | [`work/plans/`](work/plans/README.md) | Plans with their phases and status, and the maps of longer programs | `dev-plan`, `dev-map` | `<YYYY-MM>/<slug>/<slug>.md`, `<program>/MAP.md` |
 | [`work/debug/`](work/debug/README.md) | Investigations: the symptom, the hypotheses, the evidence, the cause | `dev-debug`, `dev-dig` | `<slug>/<slug>.md` |
+| `work/recaps/`, `work/retros/`, `work/talks/`, `work/demos/` | What the team tells others, and what it learned. Each folder appears with its first file | `dev-recap`, `dev-retro`, `dev-slides`, `dev-demo-video` | `<YYYY-MM>/<slug>` |
 | [`audits/`](audits/README.md) | Reviews and audits, and the worksheets that follow a PRD change | `prd/sync/impact.py`, the review skills | `YYYY-MM-DD_prd-adr-alignment.md`, `<YYYY-MM>/<slug>.md` |
 | `local/` | Your own scratch files and digest drafts. Gitignored | You | As you like |
 
