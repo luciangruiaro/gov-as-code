@@ -31,8 +31,10 @@ flowchart LR
 
     classDef stage fill:#ffffff,stroke:#c73a52,stroke-width:2px,color:#2c2d2f
     classDef open fill:#f4f4f4,stroke:#2c2d2f,stroke-width:1px,color:#2c2d2f
+    classDef zone fill:transparent,stroke:#1cb9c8,stroke-width:1px,stroke-dasharray:4 3
     class raw,proposal,prd open
     class mirror,adr stage
+    class live,agreed zone
 ```
 
 ## Folders
