@@ -88,7 +88,7 @@ def command(tool: str, target: Path) -> list[str] | None:
     if not exe:
         return None
     cmd = [exe, "analyze", ".", "--index-only"]
-    # A folder inside a bigger repository (the skeleton's git/project-gov) is indexed on its own, not as the parent.
+    # A folder inside a bigger repository is indexed on its own, not as its parent.
     return cmd if (target / ".git").exists() else cmd + ["--skip-git"]
 
 

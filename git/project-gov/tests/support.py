@@ -8,7 +8,7 @@ from collections.abc import Iterator
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-# The governance-as-code skeleton holds this repository in git/project-gov/. A project's own copy has no bootstrap.
+# Only the governance-as-code skeleton has the bootstrap: there, its root is two folders up. A project's copy has none.
 SKELETON = ROOT.parents[1] if (ROOT / "tools" / "workspace" / "new_project.py").is_file() else None
 LOCAL = {".git", ".claude", ".agents", ".gitnexus", "graphify-out", "node_modules", "dist", "local", "__pycache__"}
 if str(ROOT / "tools") not in sys.path:

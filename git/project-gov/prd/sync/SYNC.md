@@ -95,7 +95,8 @@ without `--write` it changes nothing.
 With `--write` it starts the **alignment worksheet**. Each changed id gets one question: what it
 said before, what it says now, what cites it, the decision needed, the options, a
 recommendation, where the answer lands, and a blank **Answer**. An agent may draft the options
-and the recommendation. Only the design authority writes an answer.
+and the recommendation. Only the design authority writes an answer. A second worksheet on the same
+day ends in `-2`, so none is ever overwritten.
 
 Once the questions are answered, land them: amend or supersede ADRs, add backlog entries, close
 questions, propose deviation rows. The sync itself changes only the mirror.
