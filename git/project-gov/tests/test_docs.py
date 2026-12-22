@@ -5,6 +5,8 @@ from __future__ import annotations
 
 import importlib.util
 import re
+import subprocess
+import sys
 import unittest
 import xml.etree.ElementTree as ET
 
@@ -66,10 +68,10 @@ class Pages(unittest.TestCase):
         self.assertTrue(named)
         self.assertEqual([page for page in named if not (SKELETON / page).exists()], [])
 
-    def test_the_drives_index_is_current(self):
-        index = load_script("tools/workspace/index.py", "workspace_index")
-        written = (SKELETON / "shared" / "INDEX.md").read_text(encoding="utf-8")
-        self.assertEqual(written, index.index(SKELETON / "shared"), "run tools/workspace/index.py")
+    def test_the_generated_pages_are_current(self):
+        run = subprocess.run([sys.executable, ROOT / "tools" / "workspace" / "index.py", "--check"],
+                             capture_output=True, encoding="utf-8")
+        self.assertEqual(run.returncode, 0, run.stdout)
 
 
 if __name__ == "__main__":

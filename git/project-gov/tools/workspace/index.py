@@ -6,7 +6,8 @@ Usage: py -3.12 tools/workspace/index.py [--check]
    last saved, so people and agents can see what exists without crawling the drive. Folder READMEs are left out:
    they are the structure, not the content. So are the dates when the drive is a folder in Git, because a clone sets
    them all to the day it was made.
-2. WORKSPACE.md gets the workspace's tree (folders only) between <!-- TREE:BEGIN --> and <!-- TREE:END -->.
+2. WORKSPACE.md gets the workspace's tree (folders only) between <!-- TREE:BEGIN --> and <!-- TREE:END -->. It shows
+   the repositories that workspace.toml names, cloned or not, so it reads the same on every machine.
 
 Office lock files (~$*), desktop.ini, .DS_Store, Thumbs.db and hidden files are skipped. --check changes nothing and
 exits 1 when either output is stale. Output is sorted and has no clock in it: the same tree gives the same files.
@@ -96,7 +97,7 @@ def index(shared: Path) -> str:
 
 def tree(ws: config.Workspace) -> str:
     root, shared, git_dir = ws.workspace_dir, ws.shared, ws.git_dir
-    lines = [f"{root.name}/"]
+    lines = ["<workspace>/"]
 
     def note(path: Path) -> str:
         if path == shared:
@@ -109,11 +110,14 @@ def tree(ws: config.Workspace) -> str:
             return GOV_NOTES.get(path.name, "")
         return ""
 
+    # What the configuration decides, not the disk: the two halves, and the repositories in git/.
+    repos = [ws.root] + [git_dir / r["slug"] for r in ws.repos if r.get("slug")]
+    declared = {root: [git_dir] + [shared] * (shared.parent == root), git_dir: sorted(repos, key=lambda p: p.name.lower())}
     # How many levels to show below a folder: the shared drive two, git/ and this repository one, others none.
     expand = {shared: 2, git_dir: 1, ws.root: 1}
 
     def walk(path: Path, levels: int, prefix: str) -> None:
-        children = folders(path)
+        children = declared.get(path) or folders(path)
         for i, child in enumerate(children):
             last = i == len(children) - 1
             label = f"{prefix}{'└── ' if last else '├── '}{child.name}/"
