@@ -9,8 +9,7 @@ There is one folder per job.
 tools/
 ├── workspace/      the workspace itself
 │   ├── config.py       loads workspace.toml, resolves every path, reads .env (all tools import it)
-│   ├── index.py        writes the shared drive's INDEX.md and the tree in WORKSPACE.md
-│   └── new_project.py  starts a new project's workspace (skeleton only; never copied)
+│   └── index.py        writes the shared drive's INDEX.md and the tree in WORKSPACE.md
 ├── architecture/   the decisions
 │   └── adr_index.py    rebuilds the ADR index in architecture/decisions/README.md
 ├── mirrors/        one-way mirrors onto the shared drive                    (stubs)
@@ -34,7 +33,6 @@ touches.
 | Tool | State | Run |
 |---|---|---|
 | `workspace/index.py` | implemented | `py -3.12 tools/workspace/index.py [--check]` |
-| `workspace/new_project.py` | implemented, skeleton only | `py -3.12 tools/workspace/new_project.py --name NAME --slug SLUG --dest PATH [--shared PATH] [--keep-samples] [--dry-run]` |
 | `architecture/adr_index.py` | implemented | `py -3.12 tools/architecture/adr_index.py [--check]` |
 | `mirrors/backlog.py` | **stub** | `py -3.12 tools/mirrors/backlog.py [--full] [--dry-run]` |
 | `mirrors/feedback.py` | **stub** | `py -3.12 tools/mirrors/feedback.py [--full] [--dry-run]` |

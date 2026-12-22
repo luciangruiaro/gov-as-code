@@ -90,6 +90,11 @@ class NewWorkspace(unittest.TestCase):
             check = subprocess.run([sys.executable, tool, "--check"], cwd=self.gov, capture_output=True, encoding="utf-8")
             self.assertEqual(check.returncode, 0, check.stdout + check.stderr)
 
+    def test_its_own_checks_of_links_and_scripts_pass(self):
+        check = subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests", "-p", "test_links.py"],
+                               cwd=self.gov, capture_output=True, encoding="utf-8")
+        self.assertEqual(check.returncode, 0, check.stderr)
+
     def test_a_folder_in_use_is_refused(self):
         again = self.start("--no-git")
         self.assertNotEqual(again.returncode, 0)
