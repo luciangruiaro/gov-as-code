@@ -22,10 +22,12 @@ One workspace where people and coding agents share the requirements, the decisio
 </div>
 
 <p>
+<a href="docs/demos/README.md">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/hero-dark.webp">
   <img src="docs/images/hero-light.webp" alt="The demos' opening page: the title Governance as Code beside an example run. One sentence changes in the client's Word document, and the tools find the three decisions behind it: the database, the API and the page">
 </picture>
+</a>
 </p>
 
 Your code has a history, a review and a way back. The requirements, the decisions and the
@@ -33,15 +35,19 @@ rules behind it usually don't: they live in a chat, on a slide or in someone's m
 **Governance as code** puts them in Git too. People and coding agents work from the same
 files, and every change has a date, a reason and a diff.
 
-This repository is the skeleton that a new project starts from. It brings the folders, the
-templates, the rules for agents and a set of tested tools, with a small fictional product
-that shows the whole loop. It holds no client content.
+This repository is the skeleton that a new project starts from. It makes a **workspace**: one
+folder that holds the team's shared drive and its Git repositories side by side, with the
+templates, the rules for agents and a set of tested tools. A small fictional product shows the
+whole loop, and there is no client content here.
 
 ## Quick start
 
 You need Git and Python 3.12 or newer. The tools use only Python's standard library, and the
-one that reads Word documents also needs pandoc 3 or newer. On macOS and Linux, use `python3`
-in place of `py -3.12`.
+one that reads Word documents also needs pandoc 3 or newer. This page says `py -3.12`: on macOS
+and Linux, type `python3` instead, and on Windows with only a newer Python, `py -3`.
+
+To see it work first, follow [the walkthrough](docs/walkthrough.md). It takes one small product
+round the whole loop, in the clone that step 1 makes.
 
 1. Get the skeleton:
 
@@ -56,27 +62,37 @@ in place of `py -3.12`.
    py -3.12 git/project-gov/tools/workspace/new_project.py --name "Acme Portal" --slug acme --dest ../acme-workspace
    ```
 
-   It copies both halves of the workspace, renames `project-gov` to `acme-gov`, leaves the
-   samples out and rebuilds the indexes. It commits nothing, and it ends with a list of next
-   steps. Add `--dry-run` to see the plan first. Add `--shared` with the path of a synced drive
-   folder to fill that folder and link it into the workspace.
+   It copies `shared/` and `git/project-gov/`, calls the second one `acme-gov`, and leaves the
+   samples out. It commits nothing, and it ends with a list of next steps. Add `--dry-run` to see
+   the plan first, or `--help` for the other options.
 
-3. Open `../acme-workspace/git/acme-gov` with your coding agent, and ask:
+   Here `shared/` is a plain folder on your machine, which is enough for a try. When your team has
+   a synced drive, add `--shared "<a folder on it>"`: the tool fills that folder, and links it into
+   the workspace.
+
+3. Open `../acme-workspace/git/acme-gov` with your coding agent, and write your first record:
+
+   ```text
+   Help me write down one decision we have already made. Use architecture/decisions/_template.md.
+   ```
+
+   The page on [decisions](git/project-gov/architecture/decisions/README.md#ratify-a-decision) says
+   how to ratify it. From then on it binds.
+
+4. Give your agent the skills, which take it from an idea to a merge the way your team works:
 
    ```text
    Scaffold the skills: follow resources/skills/README.md
    ```
 
-   The agent installs the latest skills on your machine. They come from `dev-skills`, a private
+   It installs the latest version on your machine. The skills come from `dev-skills`, a private
    repository: ask its owner for read access, or
    [name a source of your own](git/project-gov/resources/skills/README.md#add-a-source).
+   Everything else works without them.
 
-Then bring in what your project already knows. Put the client's requirements in
-`shared/PRD/` and [mirror them into Git](git/project-gov/prd/sync/SYNC.md), or write down one
-[decision](git/project-gov/architecture/decisions/README.md) your team has already made.
-
-To see it work before you start, follow [the walkthrough](docs/walkthrough.md): it takes one
-small product round the whole loop, in the clone you just made.
+Then put the client's requirements in `shared/PRD/`, and
+[mirror them into Git](git/project-gov/prd/sync/SYNC.md). From there on, each change in Word finds
+the decisions that it touches.
 
 ## How it works
 
@@ -141,8 +157,8 @@ and trace AI features with the same discipline.
 ## The demos
 
 Four drawings explain themselves step by step. Click through them on your own, or present them
-to a team: open [`docs/demos/index.html`](docs/demos/index.html) from your clone in a browser.
-They need no server and no network.
+to a team: open `docs/demos/index.html` from your clone in a browser. They need no server and no
+network.
 
 <table>
   <tr>
