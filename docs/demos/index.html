@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demos · Governance as code</title>
+<meta name="description" content="Four demos of governance as code to click through or present, and every drawing from the docs.">
+<link rel="stylesheet" href="../../git/project-gov/resources/ui-kit/fonts.css">
+<link rel="stylesheet" href="../../git/project-gov/resources/ui-kit/lgro-ui.css">
+<link rel="stylesheet" href="demo.css">
+<style>
+  section { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--lg-s4); }
+  section p { margin: 0; }
+  img { display: block; width: 100%; height: auto; }
+  .demos { grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: var(--lg-s5); }
+  .demos a { display: grid; gap: var(--lg-s2); align-content: start; color: var(--ink); }
+  .demos img { aspect-ratio: 4 / 3; object-fit: contain; margin-bottom: var(--lg-s2); }
+  .demos h2 { color: var(--lg-accent); }
+  .drawings { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: var(--lg-s4); align-items: start; }
+  .drawings a { display: grid; gap: var(--lg-s2); color: var(--ink); font-size: var(--lg-fs-1); font-weight: 500; }
+  .drawings img { border: 1px solid var(--lg-line); border-radius: var(--lg-r-m); }
+  .drawings a:hover img { border-color: var(--wire); }
+  @media (prefers-reduced-motion: reduce) { #play { display: none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#demos">Skip to the demos</a>
+<nav class="lg-nav" aria-label="Demos">
+  <a class="lg-nav__brand" href="index.html" aria-current="page">Governance <em>as code</em></a>
+  <div class="lg-nav__links">
+    <a href="governance-map.html">Governance map</a>
+    <a href="skills-flow.html">Skills flow</a>
+    <a href="evaluation-loop.html">Evaluation loop</a>
+    <a href="trace-a-run.html">Trace a run</a>
+  </div>
+  <span class="lg-spacer"></span>
+  <button class="lg-btn lg-btn--ghost lg-btn--sm" id="theme" type="button">Theme: system</button>
+</nav>
+
+<main class="lg-container demo">
+  <header class="demo__head">
+    <span class="lg-eyebrow">Demos</span>
+    <h1>Four demos to click through</h1>
+    <p>Each one is a drawing that explains itself step by step, on your own screen or in front of a team. They run from disk: no server, no network, no build.</p>
+  </header>
+
+  <section class="demos" id="demos" tabindex="-1">
+    <a class="lg-card lg-card--lift" href="governance-map.html">
+      <img src="../images/governance-map.svg" width="1200" height="960" alt="">
+      <h2>The governance map</h2>
+      <p>The whole workspace on one page. Click a part to read about it, or follow one change from a user’s comment to the release.</p>
+    </a>
+    <a class="lg-card lg-card--lift" href="skills-flow.html">
+      <img src="../images/skills-flow.svg" width="1040" height="760" alt="">
+      <h2>The skills flow</h2>
+      <p>The way from an idea to a merge: what each skill leaves behind, and where a person decides.</p>
+    </a>
+    <a class="lg-card lg-card--lift" href="evaluation-loop.html">
+      <img src="../images/evaluation-loop.svg" width="1040" height="760" alt="">
+      <h2>The evaluation loop</h2>
+      <p>Every change to an AI feature runs on the same cases. See how a regression stops at the gate, and how a failure becomes a new case.</p>
+    </a>
+    <a class="lg-card lg-card--lift" href="trace-a-run.html">
+      <img src="../images/trace.svg" width="1560" height="1140" alt="">
+      <h2>Trace a run</h2>
+      <p>Four recorded runs of one AI feature. Walk each failure back to its cause, and turn it into a test.</p>
+    </a>
+  </section>
+
+  <section>
+    <div class="lg-row">
+      <h2>Every drawing in the docs</h2>
+      <span class="lg-spacer"></span>
+      <button class="lg-btn lg-btn--outline lg-btn--sm" id="play" type="button" aria-pressed="false">Play the animations</button>
+    </div>
+    <p>Select a drawing to open it alone, full size. The docs explain each one: <a href="../../PHILOSOPHY.md">the philosophy</a> and <a href="../developer-loop.md">the developer loop</a>.</p>
+    <h3>Governance as code</h3>
+    <div class="drawings">
+      <a href="../images/bottleneck.svg#play"><img src="../images/bottleneck.svg" width="1040" height="753" alt="" loading="lazy">You became the bottleneck</a>
+      <a href="../images/attention.svg#play"><img src="../images/attention.svg" width="1040" height="760" alt="" loading="lazy">Execution got cheap. Attention did not.</a>
+      <a href="../images/ai-native-sdlc.svg#play"><img src="../images/ai-native-sdlc.svg" width="1040" height="760" alt="" loading="lazy">The AI-native life cycle, 2025</a>
+      <a href="../images/two-layers.svg#play"><img src="../images/two-layers.svg" width="1040" height="760" alt="" loading="lazy">Two layers</a>
+      <a href="../images/everything-in.svg#play"><img src="../images/everything-in.svg" width="1040" height="760" alt="" loading="lazy">Everything in one place</a>
+      <a href="../images/md-or-code.svg#play"><img src="../images/md-or-code.svg" width="1040" height="744" alt="" loading="lazy">md or code?</a>
+      <a href="../images/decision-loop.svg#play"><img src="../images/decision-loop.svg" width="1040" height="758" alt="" loading="lazy">How a decision becomes a rule</a>
+      <a href="../images/human-proxy.svg#play"><img src="../images/human-proxy.svg" width="1040" height="760" alt="" loading="lazy">The human proxy</a>
+    </div>
+    <h3>The developer loop, rewired</h3>
+    <div class="drawings">
+      <a href="../images/loop-rewired.svg#play"><img src="../images/loop-rewired.svg" width="1040" height="760" alt="" loading="lazy">The loop, rewired</a>
+      <a href="../images/inverted-tower.svg#play"><img src="../images/inverted-tower.svg" width="1040" height="758" alt="" loading="lazy">Systems that build systems</a>
+      <a href="../images/new-problems.svg#play"><img src="../images/new-problems.svg" width="1040" height="734" alt="" loading="lazy">New solutions, new problems</a>
+      <a href="../images/in-app-reasoning.svg#play"><img src="../images/in-app-reasoning.svg" width="1040" height="760" alt="" loading="lazy">Reasoning inside an app</a>
+      <a href="../images/agent-anatomy.svg#play"><img src="../images/agent-anatomy.svg" width="1040" height="760" alt="" loading="lazy">Anatomy of an AI agent</a>
+      <a href="../images/orchestration.svg#play"><img src="../images/orchestration.svg" width="1040" height="760" alt="" loading="lazy">AI orchestration</a>
+      <a href="../images/self-aware-agents.svg#play"><img src="../images/self-aware-agents.svg" width="1040" height="738" alt="" loading="lazy">A self-aware agent</a>
+      <a href="../images/thinking-loop.svg#play"><img src="../images/thinking-loop.svg" width="1040" height="760" alt="" loading="lazy">The iterative thinking loop</a>
+      <a href="../images/orchestration-loop.svg#play"><img src="../images/orchestration-loop.svg" width="1040" height="671" alt="" loading="lazy">The orchestration loop</a>
+      <a href="../images/one-repository.svg#play"><img src="../images/one-repository.svg" width="1040" height="760" alt="" loading="lazy">One repository</a>
+      <a href="../images/judge.svg#play"><img src="../images/judge.svg" width="1040" height="760" alt="" loading="lazy">Let one model grade another</a>
+      <a href="../images/regressions.svg#play"><img src="../images/regressions.svg" width="1040" height="760" alt="" loading="lazy">Catch regressions case by case</a>
+      <a href="../images/machinery-or-app.svg#play"><img src="../images/machinery-or-app.svg" width="1040" height="756" alt="" loading="lazy">Machinery or app?</a>
+      <a href="../images/three-things.svg#play"><img src="../images/three-things.svg" width="1040" height="760" alt="" loading="lazy">Three things to remember</a>
+    </div>
+  </section>
+</main>
+
+<script src="demo.js"></script>
+<script>
+  // A drawing rests, unless its address ends in #play.
+  const play = document.getElementById('play');
+  play.addEventListener('click', () => {
+    const on = play.getAttribute('aria-pressed') !== 'true';
+    play.setAttribute('aria-pressed', on);
+    play.textContent = on ? 'Stop the animations' : 'Play the animations';
+    for (const img of document.querySelectorAll('.drawings img')) img.src = img.getAttribute('src').replace(/#play$/, '') + (on ? '#play' : '');
+  });
+</script>
+</body>
+</html>

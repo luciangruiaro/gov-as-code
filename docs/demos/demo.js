@@ -104,6 +104,6 @@ const Demo = (() => {
   }
 
   theme();
-  $('present').addEventListener('click', (e) => { e.currentTarget.blur(); present(); });
+  $('present')?.addEventListener('click', (e) => { e.currentTarget.blur(); present(); });   // the index has no such button
   return { $, E, H, detail, keys, present, stepper };
 })();
