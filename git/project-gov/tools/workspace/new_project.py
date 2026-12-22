@@ -79,16 +79,9 @@ EMPTY_DATED = re.compile(r"^## \d{4}-\d{2}-\d{2}\n\s*(?=^## |\Z)", re.MULTILINE)
 
 
 def skip(dirpath: str, names: list[str]) -> set[str]:
-    """shutil.copytree's ignore: local and generated folders anywhere, personal files (sources.local.toml and the
-    like), this script and its test, Copilot's skills folder, and any submodule checked out under resources/skills/ (a new project chooses its
-    own skills with resources/skills/skills.py)."""
-    here = Path(dirpath)
-    dropped = {n for n in names if n in DROPPED | SKELETON_ONLY or any(fnmatch.fnmatch(n, p) for p in DROPPED_FILES)}
-    if here.name == ".github":
-        dropped |= {n for n in names if n == "skills"}
-    if here.parts[-2:] == ("resources", "skills"):
-        dropped |= {n for n in names if (here / n / ".git").exists()}
-    return dropped
+    """shutil.copytree's ignore: local and generated folders anywhere, personal files (CLAUDE.local.md and the
+    like), and this script with its test."""
+    return {n for n in names if n in DROPPED | SKELETON_ONLY or any(fnmatch.fnmatch(n, p) for p in DROPPED_FILES)}
 
 
 def say(text: str) -> None:
@@ -268,7 +261,7 @@ def main() -> int:
 Next steps:
   1. cd "{gov}"
   2. Fill in workspace.toml: the [[repo]] urls, [backlog], [feedback], [digest].
-  3. py -3.12 resources/skills/skills.py setup   (choose your skills; see resources/skills/README.md)
+  3. Ask your coding agent to scaffold the skills: resources/skills/README.md says how.
   4. copy .env.example .env, then fill in what you use.
   5. Put the master PRD in Word into "{shared / 'PRD'}", then: py -3.12 prd/sync/sync.py --log "First mirror in Git"
   6. Ratify ADR-001 at kickoff; fill in Team/ on the drive; clone the product repositories into "{dest / 'git'}".

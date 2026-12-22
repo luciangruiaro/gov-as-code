@@ -20,7 +20,6 @@ resources/local/
 # The agents' local folders: installed skills, personal settings
 .claude/
 .agents/
-resources/skills/local/
 
 # Code graphs, refreshed by tools/repos/scan.py
 graphify-out/

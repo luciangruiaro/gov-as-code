@@ -4,7 +4,7 @@
 |---|---|---|
 | [`architecture.md`](architecture.md) | The overview: context, building blocks, flows, quality attributes. Current state only. | Solution architect, with agents |
 | [`decisions/`](decisions/) | The ADRs, their [index](decisions/README.md), the [template](decisions/_template.md) and the [backlog](decisions/backlog.md) of questions that need an ADR | People and agents, from the template; ratified by the solution architect |
-| [`deviations/`](deviations/README.md) | Where the as-built code departs from a ratified ADR, with an exit condition per row | Proposed by `dev-architecture-review`, appended by the architect |
+| [`deviations/`](deviations/README.md) | Where the as-built code departs from a ratified ADR, with an exit condition per row | Proposed by `dev-architecture`, appended by the architect |
 | [`questions.md`](questions.md) | Open questions (`q…`) and working assumptions (`a…`), cited wherever a claim is not yet confirmed | Anyone; answers are recorded with a date |
 
 How the parts connect:

@@ -18,4 +18,4 @@ A ticket file opens with `# KEY-n: summary` and a Field/Value table (type, statu
 - Never edit these files: change the ticket, and the next pull rewrites it.
 - Text only: no attachments (screenshots are where data leaks).
 - One pull at a time: check `_STATUS.md` before running one by hand.
-- Tickets are claims; mainline code is the witness. "Done" here is checked against the code by `dev-spec-verify`.
+- Tickets are claims; mainline code is the witness. "Done" here is checked against the code by `dev-spec`.

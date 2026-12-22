@@ -1,13 +1,11 @@
-# Trusted sources of skills. A change to this file is a change to what the team trusts: review it in a PR.
-# The installer (skills.py) reads it; a developer's own sources and overrides go in sources.local.toml (gitignored).
+# Where this project's skills come from. Ask your coding agent to scaffold them: README.md, beside this file, says how.
+# A source is followed at its latest version. List only sources the whole team trusts: an agent does what a skill says.
 
 [[source]]
-name = "dev-skills"                       # kebab-case, unique
+name = "dev-skills"
 url = "https://github.com/luciangruiaro/dev-skills.git"
-ref = "main"                              # the branch that update --latest follows
-commit = "d775daa5f33004f028ae800bfead476b9a3c0a78"   # the pinned commit: what everyone installs
-include = ["dev-*"]                       # skill folder globs (default: all)
-# path = ".agents/skills"                 # where its skills live; default: auto-detect .agents/skills, .claude/skills, skills/
-recommended = true
-about = "Generic SDLC workflow skills: brainstorm, map, plan, debug, dig, refactor, test scope, architecture review, spec verify, doc audit, group and commit, bump version, install."
+ref = "main"                                   # the branch to follow
+install = "py -3 tools/pack/pack.py install"   # the source's own installer, run in its clone
+only = []                                      # [] = every skill, or the names of the ones to take
+about = "The habits of a careful engineer: explore, plan, build, verify, document and deliver."
 access = "Private: ask the owner for read access."

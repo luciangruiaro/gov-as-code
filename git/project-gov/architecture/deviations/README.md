@@ -6,7 +6,7 @@ This folder sits beside `decisions/`: the decisions say what the system must be,
 
 **Rules**
 - A row is added the same day the deviation is found or knowingly introduced. A mid-sprint workaround is allowed if it is logged here.
-- The `dev-architecture-review` skill **proposes** rows; the design authority (solution architect) appends them.
+- The `dev-architecture` skill **proposes** rows; the design authority (solution architect) appends them.
 - A row is removed only with a link to the merge that closed it, in the commit message.
 - Evidence is mainline code (`repo:path:line`), not a ticket: tickets and docs are claims; code is the witness.
 

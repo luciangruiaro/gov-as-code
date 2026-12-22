@@ -47,7 +47,7 @@ gov-as-code/
 | | Git (this repository) | Shared drive | Local only (gitignored) |
 |---|---|---|---|
 | **For** | Agreed material that needs history and review | Live material that must reach everyone now | Personal settings and secrets |
-| **Examples** | PRD mirror, ADRs, deviation register, questions, skill sources, plans, brainstorms, debug notes, audits, tools | Word PRD, decks, demos, transcripts, team files, backlog and feedback mirrors | `.env`, installed skills (`.claude/`, `.agents/`, `resources/skills/local/`), `*.local.md`, `resources/local/` |
+| **Examples** | PRD mirror, ADRs, deviation register, questions, skill sources, plans, brainstorms, debug notes, audits, tools | Word PRD, decks, demos, transcripts, team files, backlog and feedback mirrors | `.env`, installed skills (`.claude/`, `.agents/`), `*.local.md`, `resources/local/` |
 | **Changes by** | A reviewed commit | Saving a file | You |
 | **History** | Full: `git log`, `git diff` | The drive's version history | None |
 | **Names** | Roles only | Names allowed (in `Team/`) | Anything |
@@ -120,7 +120,7 @@ Status: the PRD flow, the indexes, the code-graph scan and the digest (collector
 | How the code is built, without reading all of it | `graphify-out/GRAPH_REPORT.md` in each repository, and the GitNexus MCP tools (`AGENTS.md`, "Code intelligence") |
 | Plans, brainstorms, investigations | `resources/work/` |
 | Reviews and audits | `resources/audits/` |
-| The skills, and which tool reads what | `resources/skills/README.md`, and `AGENTS.md` |
+| Where the skills come from, and which agent reads what | `resources/skills/README.md`, and `AGENTS.md` |
 | Brand and UI tokens | `resources/ui-kit/` |
 | Schedules, ports, notifications | `operations/README.md` |
 | Every file on the drive | `shared/INDEX.md` |

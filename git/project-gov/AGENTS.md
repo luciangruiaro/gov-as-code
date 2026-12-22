@@ -4,7 +4,7 @@ This repository is Project Name's **governance as code**. We version the code th
 - the **product requirements**: a Markdown mirror of the master PRD, which stays in Word on the shared drive;
 - the **decisions** that bind the product repositories (ADRs), with their backlog, the deviation register and the open questions;
 - the **map** of the whole workspace ([`WORKSPACE.md`](WORKSPACE.md)) and the **tools** that keep its mirrors and indexes current;
-- the **skills** that people and coding agents share (brainstorm, plan, implement, verify, review, debug, commit), installed from trusted sources by `resources/skills/skills.py`.
+- the **skills** that people and coding agents share (brainstorm, plan, implement, verify, review, debug, commit), scaffolded from the sources in `resources/skills/sources.toml`.
 
 People and every coding agent follow the same rules. This file is canonical.
 
@@ -25,13 +25,13 @@ Everything in this repository serves that loop.
 | `workspace.toml` | The one configuration file: project, shared-drive path, PRD pattern and ids, repositories, backlog, feedback, digest. |
 | `prd/` | The PRD mirror (generated; never edit), `sync/` (sync.py, impact.py, SYNC.md) and `templates/`. |
 | `architecture/` | `architecture.md` (overview), `decisions/` (ADRs, index, template, backlog), `deviations/` (the register), `questions.md`. |
-| `resources/` | `ui-kit/` (brand tokens), `skills/` (the trusted skill sources and their installer), `work/` (brainstorms, plans, debug), `audits/` (reviews and alignment worksheets). |
+| `resources/` | `ui-kit/` (brand tokens), `skills/` (where the skills come from), `work/` (brainstorms, plans, debug), `audits/` (reviews and alignment worksheets). |
 | `operations/` | Schedules, notifications, ports. |
 | `tools/` | Deterministic tools, one folder per job: `workspace/` (config, index), `architecture/` (ADR index), `mirrors/` (backlog, feedback), `repos/` (code sync, code graphs), `reporting/` (digest, dashboard). Standard library only; stubs say so in their docstring. |
 | `tests/` | Checks for the tools, the generated files and these agent files. |
 | `.github/copilot-instructions.md` | Copilot's entry file: repeats the hard rules below. |
 
-**Local only (gitignored):** `.env` (copy `.env.example`), `.claude/` and `.agents/` (the agents' skill folders), `resources/skills/local/`, `resources/local/`, `*.local.md`, `*.local.toml`, and the code graphs `graphify-out/` and `.gitnexus/`.
+**Local only (gitignored):** `.env` (copy `.env.example`), `.claude/` and `.agents/` (the agents' skill folders), `resources/local/`, `*.local.md`, `*.local.toml`, and the code graphs `graphify-out/` and `.gitnexus/`.
 
 ## Agent tools
 | Tool | Reads its instructions from | Reads skills from |
@@ -41,7 +41,7 @@ Everything in this repository serves that loop.
 | Claude Code | `CLAUDE.md`, which imports this file | `.claude/skills/` |
 | Any other agent | This file: point it here | `<name>/SKILL.md` in either folder, read as plain instructions |
 
-The skill folders are gitignored. `py -3.12 resources/skills/skills.py setup` fills them from the trusted sources: run it once after cloning ([`resources/skills/README.md`](resources/skills/README.md)).
+The skill folders are gitignored. After cloning, scaffold the skills into them by following [`resources/skills/README.md`](resources/skills/README.md).
 
 This file is the one source of instructions. Tools that offer to write their own section into an agent file are told not to: `.gitnexusrc` sets `skipAgentsMd`, and `graphify claude install` and `graphify codex install` are not used, because the section below already covers them.
 
@@ -72,11 +72,11 @@ Each repository in the workspace (this one, and the product repositories cloned 
 8. **Commit only when asked, and never push unless asked.**
 <!-- HARD-RULES:END -->
 
-## Skills (`resources/skills/`)
-Skills come from trusted sources listed in [`resources/skills/sources.toml`](resources/skills/sources.toml), each pinned to a commit that changes only through a PR. Run `py -3.12 resources/skills/skills.py setup` to install them for your agents, and `update` to keep them current. The recommended source, dev-skills, provides the generic `dev-*` workflow skills: brainstorm, map, plan, debug, dig, refactor a module, test scope, architecture review, spec verify, doc audit, group and commit, bump version, install. Use them as entry points, not gates. This file's "Architecture review" and "Where things land" configure them, and `dev-install` checks for Python 3.12+, pandoc 3+ and git here. Change a skill only in its source, and put project rules in this file instead.
+## Skills
+The skills come from the sources in [`resources/skills/sources.toml`](resources/skills/sources.toml), always at their latest version. When asked to scaffold or update them, follow [`resources/skills/README.md`](resources/skills/README.md). The `dev-*` skills cover the whole flow: brainstorm, map, plan, debug, test, review, document, commit, release. Use them as entry points, not gates. They read this file first: "Architecture review" and "Where things land" configure them, and `dev-install` checks for Python 3.12+, pandoc 3+ and git here. Change a skill only in its source, and put project rules in this file instead.
 
 ## Architecture review
-When `dev-architecture-review` runs here:
+When `dev-architecture` runs here:
 - Only `VISION-RATIFIED` ADRs produce findings. `DRAFT` ADRs give advisory notes, `CLOSED-DONE` ADRs act as regression guards, and `DEFERRED` ADRs give nothing.
 - Check `architecture/deviations/README.md` first. A known deviation is reported as `known: DEV-xxx`. A new one is listed under "Proposed register rows", which the design authority appends; the review never writes them.
 - **Severity:** `CRITICAL` for personal or customer data, secrets and safety; `HIGH` for breaking a ratified law; `MEDIUM` for an unlabelled claim, a hand-edited generated file or new technology with no ADR; `LOW` for naming.
@@ -91,13 +91,13 @@ The `dev-*` skills take their output paths from this table.
 | A business decision | The master PRD in Word, then `prd/` through a sync | — |
 | A PRD change's impact on decisions | `resources/audits/YYYY-MM-DD_prd-adr-alignment.md` | — |
 | A technical decision | `architecture/decisions/backlog.md`, then `architecture/decisions/ADR-0NN-slug.md` | — |
-| A deviation from a ratified ADR | `architecture/deviations/README.md` (proposed by reviews, appended by the architect) | `dev-architecture-review` |
+| A deviation from a ratified ADR | `architecture/deviations/README.md` (proposed by reviews, appended by the architect) | `dev-architecture` |
 | An open question or assumption | `architecture/questions.md` | — |
 | Brainstorm | `resources/work/brainstorms/<YYYY-MM>/<slug>/<slug>.md` | `dev-brainstorm` |
 | Program map | `resources/work/plans/<program>/MAP.md` | `dev-map` |
 | Plan | `resources/work/plans/<YYYY-MM>/<slug>/<slug>.md`, with `STATUS.md` and `phases/` beside it | `dev-plan` |
 | Investigation | `resources/work/debug/<slug>/<slug>.md` | `dev-debug`, `dev-dig` |
-| Review or audit | `resources/audits/YYYY-MM-DD_slug.{md,html}` | `dev-architecture-review`, `dev-spec-verify`, `dev-doc-audit` |
+| Review or audit (the skills' `reviews`) | `resources/audits/<YYYY-MM>/<slug>.md` | `dev-architecture`, `dev-code`, `dev-security`, `dev-spec`, `dev-regression`, `dev-test-scope`, `dev-documentation` |
 | Workspace updates: the log of drafts and sends, and the draft being sent | `resources/local/digest/messages.md` and `draft.md` (local only) | — |
 
 ## Commands
@@ -109,7 +109,6 @@ py -3.12 tools/workspace/index.py [--check]              # the drive's INDEX.md 
 py -3.12 tools/repos/scan.py [--check] [PATH ...]        # refresh the code graphs (Graphify, GitNexus)
 py -3.12 tools/reporting/digest.py [--since-last | --hours N]   # the workspace update's evidence bundle
 py -3.12 tools/reporting/chat.py [--to SPACE] [--dry-run] "…"   # post to the team chat (webhooks in .env)
-py -3.12 resources/skills/skills.py [setup | status | update | remove]   # the skills, from trusted sources
 py -3.12 -m unittest discover -s tests                   # every check
 ```
 `py -3.12` is the Windows launcher. On macOS and Linux, run `python3` wherever these files say `py -3.12`.
@@ -117,7 +116,7 @@ py -3.12 -m unittest discover -s tests                   # every check
 ## IDs and naming
 - **PRD requirements:** `FR-001`, `NFR-001`, `GR-001` (guardrails), `CFG-001` (parameters), `SM-001` (measures), `TRG-001` (triggers), `OI-001` (open items). Ids are stable and never reused, with one requirement per table row.
 - **ADR backlog entries:** `adr-001`. **ADR files:** `ADR-001-kebab-slug.md`. **Deviations:** `DEV-001`. **Questions and assumptions:** `q1`, `a1`.
-- **Reports:** `YYYY-MM-DD_slug.{md,html}`. **Brainstorms and plans** go in the month they were created: `<YYYY-MM>/<slug>/<slug>.md`. **Investigations:** `<slug>/<slug>.md`.
+- **Reviews:** `<YYYY-MM>/<slug>.md`. **PRD alignment worksheets:** `YYYY-MM-DD_prd-adr-alignment.md`. **Brainstorms and plans** go in the month they were created: `<YYYY-MM>/<slug>/<slug>.md`. **Investigations:** `<slug>/<slug>.md`.
 
 ## ADR status vocabulary
 `DRAFT` → `VISION-RATIFIED` → `CLOSED-DONE`, or `DEFERRED`. The meanings are in [`architecture/decisions/README.md`](architecture/decisions/README.md). The **design authority** is the solution architect, who ratifies ADRs.

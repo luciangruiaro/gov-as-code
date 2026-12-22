@@ -11,5 +11,5 @@ Written by `dev-plan`, and by `dev-map` for programs that span several plans or 
 
 **Rules**
 - The month is when the plan was created. Plans never move, and month folders are never renamed.
-- Every plan cites the PRD ids and the ADRs it implements. `dev-spec-verify` checks the code against it, claim by claim.
+- Every plan cites the PRD ids and the ADRs it implements. `dev-spec` checks the code against it, claim by claim.
 - Tests and documentation are deliverables in every phase, not afterthoughts.
