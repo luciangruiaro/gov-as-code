@@ -160,7 +160,7 @@ def report(found: list[Change], old_path: str | None, new_path: str, base: str) 
     lines = [f"PRD impact: `{base}:{old_path}` -> `{new_path}`" if old_path else
              f"PRD impact: no mirror at `{base}`, so every id in `{new_path}` counts as added",
              "",
-             f"{len(found)} ids: {counts['added']} added, {counts['removed']} removed, {counts['changed']} changed.",
+             f"{len(found)} id{'s' * (len(found) != 1)}: {counts['added']} added, {counts['removed']} removed, {counts['changed']} changed.",
              "", *summary_rows(found)]
     for c in found:
         if c.cited_by:

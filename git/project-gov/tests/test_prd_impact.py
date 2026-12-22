@@ -65,6 +65,12 @@ class Changes(unittest.TestCase):
         self.assertIn("single sign-on.", self.found["FR-001"].before[0])
         self.assertEqual(self.found["OI-002"].after, [])
 
+    def test_the_report_counts_what_changed(self):
+        every = impact.report(list(self.found.values()), "old.md", "new.md", "HEAD")
+        self.assertIn("3 ids: 1 added, 1 removed, 1 changed.", every)
+        one = impact.report([self.found["FR-001"]], "old.md", "new.md", "HEAD")
+        self.assertIn("1 id: 0 added, 0 removed, 1 changed.", one)
+
     def test_no_previous_version_means_all_added(self):
         self.assertEqual({c.kind for c in impact.changes("", OLD, IDS)}, {"added"})
 
