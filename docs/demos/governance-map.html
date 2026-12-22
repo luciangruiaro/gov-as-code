@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Governance map · Governance as code</title>
+<meta name="description" content="The whole workspace on one page: click a part to read about it, or follow one change from a user's comment to the release.">
+<link rel="stylesheet" href="../../git/project-gov/resources/ui-kit/fonts.css">
+<link rel="stylesheet" href="../../git/project-gov/resources/ui-kit/lgro-ui.css">
+<link rel="stylesheet" href="demo.css">
+<style>
+  .caps { letter-spacing: 1.2px; }
+  .hit { fill: transparent; }
+  .chip { fill: color-mix(in srgb, var(--on-code) 8%, transparent); stroke-opacity: .5; }
+
+  .part { cursor: pointer; }
+  .part:focus { outline: none; }
+  .ring { fill: none; display: none; }
+  .part:is(.focus, :focus-visible) > .ring { display: inline; }
+  .part:hover > .ring { display: inline; stroke: var(--wire); }
+
+  :is(.part, .line text) { transition: opacity var(--lg-t-med); }
+  .lit :is(.part:not(.on), .line:not(.on) text) { opacity: .25; }
+  .lit .line:not(.on) path { stroke: var(--line); }
+  .lit .part:not(.on):is(:hover, :focus-visible) { opacity: 1; }
+  .lit .line.on path { stroke: var(--ink); stroke-width: 3.5; }
+  .lit .part.on > .shape { fill: var(--ink); stroke: var(--ink); }
+  .lit .part.on > .dot { fill: var(--on-ink); }
+  .lit .part.on > .shape ~ .number { fill: var(--ink); }
+  .lit .part.on > .shape ~ .name { fill: var(--on-ink); }
+
+  .token { opacity: 0; pointer-events: none; }
+  .token.shown { opacity: 1; }
+  .token circle { fill: var(--lg-gold); }
+  .token text { fill: var(--lg-navy); }
+  @media (prefers-reduced-motion: no-preference) {
+    .token { transition: transform var(--lg-t-slow) var(--lg-ease), opacity var(--lg-t-med); }
+    .lit .line.on path:not(.head) { stroke-dasharray: 11 7; animation: flow .9s linear infinite; }
+  }
+  @keyframes flow { to { stroke-dashoffset: -18; } }
+
+  .near { display: flex; flex-wrap: wrap; gap: 6px; }
+  .near button { padding: 2px 10px; border: 1px solid var(--line); border-radius: var(--lg-r-round); background: none; color: var(--ink); font: 500 var(--lg-fs-1)/1.6 var(--lg-font); cursor: pointer; }
+  .near button:hover { background: var(--soft); }
+  .page { font-size: var(--lg-fs-1); overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<a class="skip" href="#next">Skip to the steps</a>
+<nav class="lg-nav" aria-label="Demos">
+  <a class="lg-nav__brand" href="index.html">Governance <em>as code</em></a>
+  <div class="lg-nav__links">
+    <a href="governance-map.html" aria-current="page">Governance map</a>
+    <a href="skills-flow.html">Skills flow</a>
+    <a href="evaluation-loop.html">Evaluation loop</a>
+    <a href="trace-a-run.html">Trace a run</a>
+  </div>
+  <span class="lg-spacer"></span>
+  <button class="lg-btn lg-btn--ghost lg-btn--sm" id="present" type="button">Present</button>
+  <button class="lg-btn lg-btn--ghost lg-btn--sm" id="theme" type="button">Theme: system</button>
+</nav>
+
+<main class="lg-container demo">
+  <header class="demo__head">
+    <span class="lg-eyebrow">Demo</span>
+    <h1>The governance map</h1>
+    <p>The whole workspace on one page: who does what, where everything lives, and how it flows. Click a part to read about it, or follow one fictional change from a user’s comment to the release.</p>
+  </header>
+
+  <div class="demo__stage">
+    <div class="demo__canvas demo__canvas--wide">
+      <svg id="map" viewBox="0 0 1200 960" role="group" aria-labelledby="map-title map-desc">
+        <title id="map-title">The governance map</title>
+        <desc id="map-desc">Seven stages across the top, from Discover to Learn, each with the role that leads it. Below, the workspace: the shared drive, the governance repository and the product repositories. What comes in is on the left, what goes out is on the right, and the coding agents are underneath, where a person makes every merge.</desc>
+      </svg>
+    </div>
+    <div class="demo__panel">
+      <section class="lg-card demo__detail" id="detail" aria-label="The selected part" hidden></section>
+      <section class="lg-card demo__now" aria-live="polite">
+        <p class="demo__count" id="count"></p>
+        <h2 id="title"></h2>
+        <p id="text"></p>
+        <div class="demo__more" id="more"></div>
+      </section>
+      <div class="lg-row">
+        <button class="lg-btn lg-btn--ghost" id="back" type="button">← Back</button>
+        <button class="lg-btn lg-btn--solid" id="next" type="button">Next →</button>
+      </div>
+      <ol class="demo__steps" id="steps"></ol>
+    </div>
+  </div>
+  <p class="demo__keys"><kbd>→</kbd> next · <kbd>←</kbd> back · a click on a part: read about it, then <kbd>Esc</kbd> · <kbd>0</kbd>–<kbd>9</kbd> jump · <kbd>P</kbd> present. Steps 1 to 4 have sample files in this repository, and the later ones show how such a change goes on. The words are in <a href="governance-map-data.js">governance-map-data.js</a>.</p>
+</main>
+<script src="demo.js"></script>
+<script src="governance-map-data.js"></script>
+<script src="governance-map.js"></script>
+</body>
+</html>
