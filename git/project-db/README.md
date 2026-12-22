@@ -26,7 +26,7 @@ order. Next, start the API: [`project-be`](../project-be/README.md).
 The page shows what the row says, so a change needs no deploy (FR-006):
 
 ```text
-docker compose exec db psql -U hello_owner -d hello -c "UPDATE greeting SET message = 'Hello, governance!' WHERE id = 1"
+docker compose exec db psql -U hello_owner -d hello -c "UPDATE greeting SET message = 'Hello, governance' WHERE id = 1"
 ```
 
 Reload the page, and it shows the new text. The API can't do this: its role may only read the
