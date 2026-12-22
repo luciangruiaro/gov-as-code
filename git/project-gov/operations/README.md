@@ -1,7 +1,12 @@
-# Operations: schedules, notifications, ports
+# Operations
+
+The jobs that keep the workspace current, the chat spaces they post to, and the ports this
+project's servers use.
 
 ## Schedules
-The jobs that keep the workspace current. Times are the team's local time. A stub job does nothing until its tool is implemented (`tools/README.md`).
+
+Times are the team's local time. A stub does nothing until the project implements its tool
+([`tools/README.md`](../tools/README.md)).
 
 | Job | Command | When | Status |
 |---|---|---|---|
@@ -13,24 +18,44 @@ The jobs that keep the workspace current. Times are the team's local time. A stu
 | Workspace index | `py -3.12 tools/workspace/index.py` | Daily 07:45 | implemented |
 | PRD sync | The steps in `prd/sync/SYNC.md` | On each new PRD version: a person runs it | implemented |
 
-Schedule them on the machine that runs the team's jobs, so that only one machine writes each mirror:
-- **Windows:** `schtasks /Create /SC WEEKLY /D MON,TUE,WED,THU,FRI /ST 07:30 /TN "<slug> code sync" /TR "py -3.12 <path>\tools\repos\sync.py"`
-- **macOS:** a launchd agent in `~/Library/LaunchAgents/`.
-- **Linux:** `cron`, for example `30 7 * * 1-5 cd <path> && python3 tools/repos/sync.py`.
+Run them all on one machine, so that only one ever writes a mirror. On Windows, use the Task
+Scheduler:
+
+```text
+schtasks /Create /SC WEEKLY /D MON,TUE,WED,THU,FRI /ST 07:30 /TN "<slug> code sync" /TR "py -3.12 <path>\tools\repos\sync.py"
+```
+
+On Linux, use `cron`:
+
+```text
+30 7 * * 1-5 cd <path> && python3 tools/repos/sync.py
+```
+
+On macOS, use a launchd agent in `~/Library/LaunchAgents/`.
 
 ## Notifications
+
 | Space | What it gets | Webhook (`.env`) |
 |---|---|---|
 | Notifications | The daily digest and the on-demand workspace updates (`workspace.toml` `[digest] space`); mirror failures | `CHAT_WEBHOOK_NOTIFICATIONS` |
 | Discussion | Questions to the team; decisions to note | `CHAT_WEBHOOK_DISCUSSION` |
 | Test | Anything being tried out | `CHAT_WEBHOOK_TEST` |
 
-Everything posts through `tools/reporting/chat.py`, signed with a persona: `CHAT_PERSONA_BOT` for automated posts, `CHAT_PERSONA_ARCHITECT` for posts made for the design authority. To get a webhook in Google Chat, open the space, then Apps & integrations > Webhooks > Add webhook, and paste the whole URL into `.env`. A webhook URL is a secret: it lives only in `.env`.
+Everything posts through `tools/reporting/chat.py`, signed with a persona: `CHAT_PERSONA_BOT` for
+automated posts, `CHAT_PERSONA_ARCHITECT` for posts made for the design authority.
 
-The digest never posts automatically unless `DIGEST_AUTO_SEND=true`. By default, a person approves each draft. Each draft and send is logged in `resources/local/digest/messages.md`, and the next update starts where the last *sent* one stopped.
+To get a webhook in Google Chat, open the space, then **Apps & integrations** > **Webhooks** >
+**Add webhook**, and paste the whole URL into `.env`. A webhook URL is a secret, so it lives
+nowhere else.
+
+A person approves each digest before it is sent, unless `DIGEST_AUTO_SEND=true`. Every draft and
+every send is logged in `resources/local/digest/messages.md`, and the next digest starts where
+the last one that was *sent* stopped.
 
 ## Ports
-A block reserved for this project's local servers, so they don't collide with other projects on the same machine.
+
+A block reserved for this project's local servers, so that they don't collide with another
+project's on the same machine.
 
 | Port | Serves |
 |---|---|

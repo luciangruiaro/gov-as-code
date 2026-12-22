@@ -1,8 +1,11 @@
-# tools/: the deterministic half
+# Tools
 
-Everything that can be computed is computed here, so people and agents spend judgment only where it is needed. Each tool uses the standard library only (Python 3.12+), reads `workspace.toml` through `workspace/config.py`, and gives the same output for the same input. The tools are grouped **one folder per job**, and the tools in a folder work together.
+Whatever can be computed is computed here, so that people and agents spend their judgement only
+where it is needed. A tool uses Python 3.12's standard library and nothing else, reads
+`workspace.toml` through `workspace/config.py`, and gives the same output for the same input.
+There is one folder per job.
 
-```
+```text
 tools/
 ├── workspace/      the workspace itself
 │   ├── config.py       loads workspace.toml, resolves every path, reads .env (all tools import it)
@@ -22,7 +25,11 @@ tools/
     └── dashboard.py    one offline HTML dashboard                            (stub)
 ```
 
-The PRD's own tools live with the PRD, in [`../prd/sync/`](../prd/sync/SYNC.md): `sync.py` (Word → Markdown mirror) and `impact.py` (mirror diff → the decisions it touches).
+The PRD's own tools live with it, in [`../prd/sync/`](../prd/sync/SYNC.md): `sync.py` turns Word
+into the Markdown mirror, and `impact.py` turns a change in the mirror into the decisions it
+touches.
+
+## Run them
 
 | Tool | State | Run |
 |---|---|---|
@@ -37,10 +44,19 @@ The PRD's own tools live with the PRD, in [`../prd/sync/`](../prd/sync/SYNC.md):
 | `reporting/chat.py` | implemented | `py -3.12 tools/reporting/chat.py [--to SPACE] [--persona NAME] [--thread KEY] [--dry-run] ("message" \| --file PATH)` |
 | `reporting/dashboard.py` | **stub** | `py -3.12 tools/reporting/dashboard.py [--out FILE]` |
 
-**A stub** has its intended command line and its full contract in the module docstring: inputs, outputs and file formats, and rules. It exits 2, pointing to that contract. To implement one: plan it (`dev-plan`), write the tests first, and keep the contract, or change the docstring and this README in the same commit.
+## Implement a stub
 
-**Conventions**
-- **Placement:** a new tool goes in the folder of the job it serves. Create a new folder only for a new job.
-- **Imports:** a tool puts `tools/` on `sys.path` and imports `from workspace import config`. Tools never import each other across folders; shared code belongs in `workspace/`.
-- **Flags:** `--check` changes nothing and exits 1 when an output is stale. `--dry-run` prints the plan and writes nothing.
-- **Writes:** write files only after every fetch has succeeded, and only when their content changed.
+A stub already has its command line, and its docstring holds the full contract: inputs, outputs,
+file formats and rules. Run it, and it exits with code 2 and points to that contract.
+
+Plan it first (`dev-plan`), then write the tests, then the code. Keep to the contract, or change
+the docstring and this page in the same commit.
+
+## Conventions
+
+- A new tool goes in the folder of the job it serves. Create a folder only for a new job.
+- A tool puts `tools/` on `sys.path` and imports `from workspace import config`. Tools never
+  import each other across folders: what they share belongs in `workspace/`.
+- `--check` changes nothing, and exits with code 1 when an output is stale. `--dry-run` prints
+  the plan and writes nothing.
+- A tool writes only after every fetch has succeeded, and only the files whose content changed.
