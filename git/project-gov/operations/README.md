@@ -14,7 +14,7 @@ Times are the team's local time. A stub does nothing until the project implement
 | Code graphs (Graphify, GitNexus) | `py -3.12 tools/repos/scan.py` | Weekdays 07:40, after the code sync | implemented |
 | Backlog mirror | `py -3.12 tools/mirrors/backlog.py` | Weekdays 07:00, 12:00, 16:00 | stub |
 | Feedback mirror | `py -3.12 tools/mirrors/feedback.py` | Hourly, 08:00 to 18:00 | stub |
-| Daily digest (collect, compose, approve, send) | `tools/reporting/digest.py` and `chat.py`, run by a scheduled agent session; any time by a person | Weekdays 08:30, before stand-up | implemented |
+| Daily digest | A scheduled agent session, or a person at any time: `py -3.12 tools/reporting/digest.py --since-last`, then a draft, an approval and `chat.py` | Weekdays 08:30, before stand-up | The collector and the sender are implemented; the agent writes the draft |
 | Workspace index | `py -3.12 tools/workspace/index.py` | Daily 07:45 | implemented |
 | PRD sync | The steps in `prd/sync/SYNC.md` | On each new PRD version: a person runs it | implemented |
 
@@ -48,9 +48,18 @@ To get a webhook in Google Chat, open the space, then **Apps & integrations** > 
 **Add webhook**, and paste the whole URL into `.env`. A webhook URL is a secret, so it lives
 nowhere else.
 
-A person approves each digest before it is sent, unless `DIGEST_AUTO_SEND=true`. Every draft and
-every send is logged in `resources/local/digest/messages.md`, and the next digest starts where
-the last one that was *sent* stopped.
+The agent that writes the digest waits for a person to approve each draft, unless `.env` says
+`DIGEST_AUTO_SEND=true`. The switch is an instruction to the agent: no tool enforces it.
+
+It logs every draft and every send in `resources/local/digest/messages.md`, on your machine, under a
+heading like this one:
+
+```text
+## 2026-11-18 (24h window, collected 2026-11-18 08:30) - status: SENT TO NOTIFICATIONS 2026-11-18
+```
+
+With `--since-last`, the next digest starts at the `collected` time of the newest heading whose
+status is `SENT`, so nothing falls between two digests. A draft that waits is `PENDING APPROVAL`.
 
 ## Ports
 

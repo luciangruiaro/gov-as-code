@@ -68,6 +68,7 @@ mirror_dir = "Feedback"
 table = "feedback"             # the app's table or view that holds the items
 
 [digest]
+# The agent that writes the update follows channel and space. The collector, tools/reporting/digest.py, reads the rest.
 channel = "chat"               # where the update goes: the team chat (webhooks live in .env)
 space = "notifications"        # its default space: test | notifications | discussion (operations/README.md)
 window_hours = 24              # Tuesday to Friday; Mondays look back 72 hours; --since-last resumes from the last sent
