@@ -13,9 +13,12 @@
 
 </div>
 
-[The philosophy](../PHILOSOPHY.md) versions the project. This page is about what you build
-inside it once agents join in: how an agent is put together, how it thinks, and how you check it
-with the discipline you already use for code.
+This page is for teams whose product has an AI feature, or will get one. You can use the skeleton
+without it.
+
+[The philosophy](../PHILOSOPHY.md) versions the project. Here the subject is what you build inside
+it: how an agent is put together, how it thinks, and how you check it with the discipline you
+already use for code.
 
 The drawings share one colour code. Crimson is English, and the models that read it. Teal is
 code, and the rules it keeps. Charcoal is people, and coral marks where something breaks.
@@ -43,8 +46,8 @@ which is the part your users get, ends up as the smallest block.
 
 ![New solutions, new problems. A staircase: writing code by hand is solved by agents, which create too many pull requests to review. An evaluator agent solves that, and raises the question of who checks the evaluator. Rules and a judge solve that, and bring judges that drift and costs that grow. The next step is a question mark](images/new-problems.svg)
 
-There is good news in this. The app that builds the app is still an app. You already know how to
-design one, test one and own one, and the rest of this page does exactly that.
+The app that builds the app is still an app. You already know how to design one, test one and own
+one. The rest of this page does that, one part at a time.
 
 ## Inside an agent
 
