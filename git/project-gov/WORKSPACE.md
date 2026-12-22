@@ -11,6 +11,9 @@ The workspace has two halves. The **shared drive** (`shared/`) syncs in near rea
 gov-as-code/
 ├── docs/
 ├── git/
+│   ├── project-be/                         Backend services and APIs
+│   ├── project-db/
+│   ├── project-fe/                         Frontend, including the in-app feedback widget
 │   └── project-gov/                        this repository
 │       ├── .github/                        Copilot's entry file
 │       ├── architecture/                   ADRs, deviations, questions
@@ -21,6 +24,10 @@ gov-as-code/
 │       └── tools/                          deterministic tools, one folder per job
 └── shared/                                 the shared drive (synced; a link in a real workspace)
     ├── Assets/
+    ├── Backlog/
+    │   ├── current/
+    │   ├── done/
+    │   └── upcoming/
     ├── Decks/
     ├── Delivery/
     │   └── Updates/
@@ -28,10 +35,6 @@ gov-as-code/
     ├── Documentation/
     ├── Feedback/
     │   └── images/
-    ├── Jira/
-    │   ├── backlog/
-    │   ├── current-sprint/
-    │   └── done/
     ├── PRD/
     │   └── Templates/
     ├── Team/
@@ -77,7 +80,7 @@ Product repositories are cloned beside this one, in the workspace's `git/` folde
 | `Demos/` | Recordings and their scripts | People, film tool | Client, team |
 | `Documentation/` | The client's own documents | Client, team | Research, decisions |
 | `Feedback/` | One-way mirror of in-app feedback | `tools/mirrors/feedback.py` | Team, digest, triage |
-| `Jira/` | One-way mirror of the backlog, by state | `tools/mirrors/backlog.py` | Team, agents, digest |
+| `Backlog/` | One-way mirror of the backlog, by state | `tools/mirrors/backlog.py` | Team, agents, digest |
 | `PRD/` | The master PRD in Word | Client, product people | `prd/sync/sync.py` |
 | `Team/` | Structure, matrices, directives, ideas, proposals, bot notes | People | Team, digest |
 | `Transcripts/` | Call notes and transcripts | Meeting tools, people | Team, digest |
@@ -87,7 +90,7 @@ Product repositories are cloned beside this one, in the workspace's `git/` folde
 ## 6. How information flows
 ```
  client & team ──edit──▶ PRD/*.docx ──sync.py──▶ prd/*.md ──git diff──▶ impact.py ──▶ audits/*_prd-adr-alignment.md ──answers──▶ ADRs
- Jira / Azure DevOps ──mirrors/backlog.py──▶ Jira/         app database ──mirrors/feedback.py──▶ Feedback/
+ backlog handler ──mirrors/backlog.py──▶ Backlog/          app database ──mirrors/feedback.py──▶ Feedback/
  product repos ──repos/sync.py──▶ git/<repo>/              ideas ──▶ proposals ──▶ ADR backlog ──▶ ADRs
                          all of it ──reporting/digest.py──▶ evidence bundle ──written up──▶ reporting/chat.py ──▶ team chat (approval-gated)
 ```
@@ -95,7 +98,7 @@ Product repositories are cloned beside this one, in the workspace's `git/` folde
 | Flow | From → to | Tool | Direction | When |
 |---|---|---|---|---|
 | Requirements | `PRD/` → `prd/` → audits worksheet → ADRs | `prd/sync/sync.py`, `impact.py` | One-way into Git | On each PRD change |
-| Backlog | Jira or Azure DevOps → `Jira/` | `tools/mirrors/backlog.py` | One-way out | Three times a day |
+| Backlog | The backlog handler (Jira, Azure DevOps…) → `Backlog/` | `tools/mirrors/backlog.py` | One-way out | Three times a day |
 | Feedback | The app's database → `Feedback/` | `tools/mirrors/feedback.py` | One-way out | Hourly in working hours |
 | Code | Product repositories → `git/<repo>/` | `tools/repos/sync.py` | Fast-forward only | Daily, before the digest |
 | Code graphs | Each repository → its `graphify-out/` (Graphify) and `.gitnexus/` (GitNexus) | `tools/repos/scan.py` | Local snapshots, never committed | After each code sync, and after code changes |
@@ -112,7 +115,7 @@ Status: the PRD flow, the indexes, the code-graph scan and the digest (collector
 | What is not yet confirmed | `architecture/questions.md` |
 | Where the code departs from a decision | `architecture/deviations/README.md` |
 | What needs a decision next | `architecture/decisions/backlog.md`, and open proposals in `Team/Proposals/` |
-| What is in the sprint | `Jira/index.md` on the drive |
+| What is in the sprint | `Backlog/index.md` on the drive |
 | What users are saying | `Feedback/index.md` on the drive |
 | Who does what, and who expects what | `Team/Team structure.md`, `Team/Responsibilities matrix.md` |
 | What the leads asked for | `Team/Directives.md` |

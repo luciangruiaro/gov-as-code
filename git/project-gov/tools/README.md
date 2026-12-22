@@ -11,7 +11,7 @@ tools/
 ├── architecture/   the decisions
 │   └── adr_index.py    rebuilds the ADR index in architecture/decisions/README.md
 ├── mirrors/        one-way mirrors onto the shared drive                    (stubs)
-│   ├── backlog.py      Jira or Azure DevOps → Jira/, grouped by state
+│   ├── backlog.py      the backlog handler (Jira, Azure DevOps…) → Backlog/
 │   └── feedback.py     the app's feedback table → Feedback/
 ├── repos/          the product repositories beside this one
 │   ├── sync.py         clones them, then fast-forwards only                 (stub)

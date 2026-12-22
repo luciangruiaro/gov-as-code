@@ -10,7 +10,7 @@ This repository is the **skeleton** every new project starts from. It has struct
 ├── shared/            the SHARED DRIVE: synced in near real time to the whole team (Drive, OneDrive, Dropbox)
 │   ├── Assets/  Decks/  Delivery/  Demos/  Documentation/
 │   ├── Feedback/      one-way mirror of the app's in-app feedback
-│   ├── Jira/          one-way mirror of the backlog, grouped by state
+│   ├── Backlog/       one-way mirror of the backlog, grouped by state
 │   ├── PRD/           the master PRD, in Word: the client's document
 │   ├── Team/          structure, responsibilities and competency matrices, directives, ideas, proposals, bot notes
 │   └── Transcripts/   client and internal calls
@@ -52,7 +52,7 @@ Requirements: Python 3.12+ (standard library only), pandoc 3+ for the PRD sync, 
 | `AGENTS.md` (one rule set for every agent tool), `CLAUDE.md`, Copilot instructions, `WORKSPACE.md` | Complete |
 | Skills: none committed; `resources/skills/` lists their sources, and your agent scaffolds the latest | Complete |
 | PRD sync (Word → Markdown), PRD impact (diff → decisions → worksheet), ADR index, workspace index, code-graph scan (Graphify, GitNexus), digest collector, chat sender (Google Chat webhooks), bootstrap | Implemented and tested |
-| Backlog pull (Jira or Azure DevOps), feedback pull, code sync, dashboard | Stubs, each with its full contract in the docstring: implement per project |
+| Backlog pull (for Jira, Azure DevOps or another handler), feedback pull, code sync, dashboard | Stubs, each with its full contract in the docstring: implement per project |
 
 ## Samples
 All fictional, marked `SAMPLE`, dropped by the bootstrap:

@@ -4,7 +4,7 @@ Usage: py -3.12 tools/reporting/dashboard.py [--out resources/audits/YYYY-MM-DD_
 
 Contract: read only files that are already in the workspace (the mirrors on the shared drive, this repository and the
 clones), and write one self-contained HTML page styled with resources/ui-kit/ (CSS inlined, no external assets).
-- Backlog: tickets by state; points per sprint, carry-over and cycle time (from the Jira mirror).
+- Backlog: tickets by state; points per sprint, carry-over and cycle time (from the backlog mirror).
 - Feedback: items per week by kind and by triage status (from the Feedback mirror).
 - Code: commits per repository per week, from the clones.
 - Decisions: ADRs by status, open deviations by severity, unanswered alignment questions.

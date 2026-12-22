@@ -7,6 +7,15 @@
 
 _No files yet: see the folder's README for what goes here._
 
+## Backlog
+
+| File | Size | Saved |
+|---|---|---|
+| [current/PRJ-1.md](Backlog/current/PRJ-1.md) | 1005 B | 2026-12-22 |
+| [done/PRJ-3.md](Backlog/done/PRJ-3.md) | 822 B | 2026-12-22 |
+| [index.md](Backlog/index.md) | 946 B | 2026-12-22 |
+| [upcoming/PRJ-2.md](Backlog/upcoming/PRJ-2.md) | 783 B | 2026-12-22 |
+
 ## Decks
 
 _No files yet: see the folder's README for what goes here._
@@ -30,15 +39,6 @@ _No files yet: see the folder's README for what goes here._
 | [2026-01-15-a1b2c3d4.md](Feedback/2026-01-15-a1b2c3d4.md) | 913 B | 2026-07-01 |
 | [images/2026-01-15-a1b2c3d4-1.png](Feedback/images/2026-01-15-a1b2c3d4-1.png) | 550 B | 2026-07-01 |
 | [index.md](Feedback/index.md) | 466 B | 2026-07-01 |
-
-## Jira
-
-| File | Size | Saved |
-|---|---|---|
-| [backlog/PRJ-2.md](Jira/backlog/PRJ-2.md) | 769 B | 2026-12-04 |
-| [current-sprint/PRJ-1.md](Jira/current-sprint/PRJ-1.md) | 991 B | 2026-12-04 |
-| [done/PRJ-3.md](Jira/done/PRJ-3.md) | 808 B | 2026-12-04 |
-| [index.md](Jira/index.md) | 962 B | 2026-07-01 |
 
 ## PRD
 

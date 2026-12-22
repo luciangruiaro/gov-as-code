@@ -11,7 +11,7 @@
 | Labels | FR-002 |
 | Parent | — |
 | Updated | 2026-01-14 16:05 |
-| Link | https://example.atlassian.net/browse/PRJ-1 |
+| Link | https://backlog.example.com/PRJ-1 |
 
 > SAMPLE. A fictional ticket, here to show the format `tools/mirrors/backlog.py` writes. A new project drops it.
 
@@ -25,4 +25,4 @@ As a requester, I submit a request with a title, a description and attachments, 
 ## Comments
 - 2026-01-14, backend engineer: API merged; the upload limit reads CFG-001 from configuration.
 
-_Mirrored from Jira. Do not edit: run tools/mirrors/backlog.py to refresh._
+_Mirrored from the backlog. Do not edit: change the ticket, and the next pull rewrites this file._

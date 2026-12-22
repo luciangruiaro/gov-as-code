@@ -11,7 +11,7 @@
 | Labels | — |
 | Parent | — |
 | Updated | 2026-01-13 17:40 |
-| Link | https://example.atlassian.net/browse/PRJ-3 |
+| Link | https://backlog.example.com/PRJ-3 |
 
 > SAMPLE. A fictional ticket. A new project drops it.
 
@@ -24,4 +24,4 @@ Create the product repositories listed in the governance repo's `workspace.toml`
 ## Comments
 _None._
 
-_Mirrored from Jira. Do not edit: run tools/mirrors/backlog.py to refresh._
+_Mirrored from the backlog. Do not edit: change the ticket, and the next pull rewrites this file._

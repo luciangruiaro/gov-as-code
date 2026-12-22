@@ -359,7 +359,7 @@ def when(value: str) -> datetime | None:
 def backlog_section(ws: config.Workspace, window: Window, notes: list[str]) -> str:
     out = ["## 3. Backlog"]
     settings = ws.section("backlog")
-    mirror, key = ws.shared / settings.get("mirror_dir", "Jira"), settings.get("project_key", "")
+    mirror, key = ws.shared / settings.get("mirror_dir", "Backlog"), settings.get("project_key", "")
     tickets = sorted(mirror.rglob(f"{key}-*.md")) if key and mirror.is_dir() else []
     if not tickets:
         notes.append(f"backlog: no mirror in {mirror.name}/ yet (tools/mirrors/backlog.py), so tickets are not covered")
@@ -436,7 +436,7 @@ def drive_section(ws: config.Workspace, window: Window, notes: list[str]) -> str
         notes.append("drive: the shared drive is not linked in (WORKSPACE.md section 5), so drive, calls and team "
                      "are not covered")
         return "\n".join(out + ["- drive not linked"])
-    skip = {root / ws.section("backlog").get("mirror_dir", "Jira"), root / ws.section("feedback").get("mirror_dir",
+    skip = {root / ws.section("backlog").get("mirror_dir", "Backlog"), root / ws.section("feedback").get("mirror_dir",
             "Feedback"), root / "Transcripts", root / "INDEX.md"}
     found: list[str] = []
 

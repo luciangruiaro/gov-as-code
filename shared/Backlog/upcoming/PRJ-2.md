@@ -11,7 +11,7 @@
 | Labels | FR-001, ADR-002 |
 | Parent | — |
 | Updated | 2026-01-14 11:20 |
-| Link | https://example.atlassian.net/browse/PRJ-2 |
+| Link | https://backlog.example.com/PRJ-2 |
 
 > SAMPLE. A fictional ticket. A new project drops it.
 
@@ -25,4 +25,4 @@ As a user, I sign in with my organisation account; the app keeps no passwords (F
 ## Comments
 _None._
 
-_Mirrored from Jira. Do not edit: run tools/mirrors/backlog.py to refresh._
+_Mirrored from the backlog. Do not edit: change the ticket, and the next pull rewrites this file._
