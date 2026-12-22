@@ -3,19 +3,48 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Demos · Governance as code</title>
-<meta name="description" content="Four demos of governance as code to click through or present, and every drawing from the docs.">
+<title>Governance as code</title>
+<meta name="description" content="Version the project, not only the code: four demos to click through or present, and every drawing from the docs.">
 <link rel="stylesheet" href="../../git/project-gov/resources/ui-kit/fonts.css">
 <link rel="stylesheet" href="../../git/project-gov/resources/ui-kit/lgro-ui.css">
 <link rel="stylesheet" href="demo.css">
 <style>
+  .hero { background:
+    radial-gradient(60% 90% at 0 0, color-mix(in srgb, var(--lg-crimson) 13%, transparent), transparent 62%),
+    radial-gradient(55% 80% at 100% 42%, color-mix(in srgb, var(--lg-teal) 22%, transparent), transparent 64%), var(--lg-bg); }
+  .hero::before { content: ''; position: absolute; inset: 0; background:
+    linear-gradient(color-mix(in srgb, var(--lg-ink) 5%, transparent) 1px, transparent 1px) 0 0 / 56px 56px,
+    linear-gradient(90deg, color-mix(in srgb, var(--lg-ink) 5%, transparent) 1px, transparent 1px) 0 0 / 56px 56px;
+    mask-image: radial-gradient(75% 90% at 50% 45%, white, transparent); }
+  .hero .lg-hero__inner { max-width: 1280px; padding: 72px var(--lg-s4) 64px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 580px); gap: 56px; align-items: center; }
+  .hero h1 { margin: var(--lg-s4) 0 0; font-size: clamp(44px, 6.3vw, 86px); line-height: .98; letter-spacing: -.02em; text-transform: uppercase; background: linear-gradient(var(--ink) 40%, color-mix(in srgb, var(--ink) 62%, var(--lg-bg))); background-clip: text; color: transparent; }
+  .hero__why { gap: var(--lg-s2); padding: 6px 14px; background: var(--surface); color: var(--muted); font-size: var(--lg-fs-1); font-weight: 400; }
+  .hero__why::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--lg-accent); }
+  .hero__line { margin: var(--lg-s4) 0 0; font-size: 24px; line-height: 1.3; color: var(--muted); }
+  .hero__line strong { color: var(--lg-accent); font-weight: 500; }
+  .hero .lg-hero__sub { margin: var(--lg-s3) 0 var(--lg-s5); color: var(--muted); font-size: 17px; }
+  .hero .lg-btn { min-height: 44px; }
+  .hero__facts { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: var(--lg-s4); margin: 36px 0 0; }
+  .hero__facts dt { font: 400 var(--lg-fs-0)/1.4 var(--lg-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--lg-accent); }
+  .hero__facts dd { margin: 2px 0 0; max-width: 15ch; font-size: var(--lg-fs-1); line-height: 1.45; }
+  .run { margin: 0; min-width: 0; border-radius: var(--lg-r-l); overflow: hidden; background: var(--lg-navy); color: var(--lg-paper); font-family: var(--lg-mono); box-shadow: 0 0 0 1px color-mix(in srgb, var(--lg-cyan) 16%, transparent), 0 30px 60px -18px color-mix(in srgb, var(--lg-navy) 60%, transparent); }
+  .run figcaption { display: flex; align-items: center; gap: 9px; padding: 12px 18px; border-bottom: 1px solid color-mix(in srgb, var(--lg-paper) 14%, transparent); font-size: 13px; color: var(--dim); }
+  .run figcaption i { width: 11px; height: 11px; border-radius: 50%; background: var(--lg-coral); }
+  .run figcaption i + i { background: var(--lg-gold); } .run figcaption i + i + i { background: var(--lg-teal); margin-right: 6px; }
+  .run figcaption b { margin-left: auto; padding: 2px 10px; border: 1px solid color-mix(in srgb, var(--lg-paper) 26%, transparent); border-radius: var(--lg-r-round); font-size: 11px; font-weight: 400; letter-spacing: .08em; }
+  .run pre { margin: 0; padding: 20px 22px 24px; overflow-x: auto; font: 400 14px/1.62 var(--lg-mono); }
+  .run { --dim: color-mix(in srgb, var(--lg-paper) 62%, var(--lg-navy)); }
+  .run em, .run s { font-style: normal; text-decoration: none; } .run em { color: var(--dim); } .run s { color: var(--lg-coral); }
+  .run ins { color: var(--lg-cyan); text-decoration: none; } .run mark { background: none; color: var(--lg-gold); }
+  @media (max-width: 1080px) { .hero .lg-hero__inner { grid-template-columns: minmax(0, 1fr); padding: 48px var(--lg-s4); gap: 40px; } }
+  @media (max-width: 560px) { .hero__facts { grid-template-columns: repeat(2, 1fr); } .run pre { padding: 14px; font-size: 11.5px; } }
   section { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--lg-s4); }
   section p { margin: 0; }
   img { display: block; width: 100%; height: auto; }
   .demos { grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: var(--lg-s5); }
   .demos a { display: grid; gap: var(--lg-s2); align-content: start; color: var(--ink); }
   .demos img { aspect-ratio: 4 / 3; object-fit: contain; margin-bottom: var(--lg-s2); }
-  .demos h2 { color: var(--lg-accent); }
+  .demos h3 { color: var(--lg-accent); }
   .drawings { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: var(--lg-s4); align-items: start; }
   .drawings a { display: grid; gap: var(--lg-s2); color: var(--ink); font-size: var(--lg-fs-1); font-weight: 500; }
   .drawings img { border: 1px solid var(--lg-line); border-radius: var(--lg-r-m); }
@@ -37,32 +66,71 @@
   <button class="lg-btn lg-btn--ghost lg-btn--sm" id="theme" type="button">Theme: system</button>
 </nav>
 
+<header class="lg-hero hero">
+  <div class="lg-container lg-hero__inner">
+    <div>
+      <a class="lg-chip hero__why" href="../../PHILOSOPHY.md">What if we could program the project itself? <span aria-hidden="true">→</span></a>
+      <h1>Governance<br>as code</h1>
+      <p class="hero__line">Version the project, <strong>not only the code</strong></p>
+      <p class="lg-hero__sub">The requirements, the decisions and the rules live in Git, beside the code they shape. People and coding agents read the same files, and every change has a date, a reason and a diff.</p>
+      <div class="lg-row">
+        <a class="lg-btn lg-btn--solid" href="#demos">See the demos</a>
+        <a class="lg-btn lg-btn--outline" href="../../PHILOSOPHY.md">Read the philosophy</a>
+      </div>
+      <dl class="hero__facts">
+        <div><dt>Versioned</dt><dd>every decision has a history</dd></div>
+        <div><dt>Shared</dt><dd>one context, people and agents</dd></div>
+        <div><dt>Checked</dt><dd>rules that must hold are code</dd></div>
+        <div><dt>Yours</dt><dd>a person makes every merge</dd></div>
+      </dl>
+    </div>
+    <figure class="run">
+      <figcaption><i></i><i></i><i></i>git/project-gov<b>EXAMPLE RUN</b></figcaption>
+<pre><em># The client changed one sentence in Word.</em>
+
+<ins>❯</ins> py -3.12 prd/sync/sync.py
+<ins>❯</ins> git diff --staged --word-diff -- prd/
+  <mark>FR-006</mark>   a greeting <s>[-that is-]</s>
+           <ins>{+in the visitor’s language,+}</ins>
+           stored in the database
+
+<ins>❯</ins> py -3.12 prd/sync/impact.py --write
+  1 id: 0 added, 0 removed, 1 changed.
+  <mark>FR-006</mark>   ADR-005   <em>the database   project-db</em>
+           ADR-006   <em>the API        project-be</em>
+           ADR-007   <em>the page       project-fe</em>
+
+<em># Three decisions to look at again, and
+# one question for a person to answer.</em></pre>
+    </figure>
+  </div>
+</header>
+
 <main class="lg-container demo">
   <header class="demo__head">
-    <span class="lg-eyebrow">Demos</span>
-    <h1>Four demos to click through</h1>
+    <h2>Four demos to click through</h2>
     <p>Each one is a drawing that explains itself step by step, on your own screen or in front of a team. They run from disk: no server, no network, no build.</p>
   </header>
 
   <section class="demos" id="demos" tabindex="-1">
     <a class="lg-card lg-card--lift" href="governance-map.html">
       <img src="../images/governance-map.svg" width="1200" height="960" alt="">
-      <h2>The governance map</h2>
+      <h3>The governance map</h3>
       <p>The whole workspace on one page. Click a part to read about it, or follow one change from a user’s comment to the release.</p>
     </a>
     <a class="lg-card lg-card--lift" href="skills-flow.html">
       <img src="../images/skills-flow.svg" width="1040" height="760" alt="">
-      <h2>The skills flow</h2>
+      <h3>The skills flow</h3>
       <p>The way from an idea to a merge: what each skill leaves behind, and where a person decides.</p>
     </a>
     <a class="lg-card lg-card--lift" href="evaluation-loop.html">
       <img src="../images/evaluation-loop.svg" width="1040" height="760" alt="">
-      <h2>The evaluation loop</h2>
+      <h3>The evaluation loop</h3>
       <p>Every change to an AI feature runs on the same cases. See how a regression stops at the gate, and how a failure becomes a new case.</p>
     </a>
     <a class="lg-card lg-card--lift" href="trace-a-run.html">
       <img src="../images/trace.svg" width="1560" height="1140" alt="">
-      <h2>Trace a run</h2>
+      <h3>Trace a run</h3>
       <p>Four recorded runs of one AI feature. Walk each failure back to its cause, and turn it into a test.</p>
     </a>
   </section>
