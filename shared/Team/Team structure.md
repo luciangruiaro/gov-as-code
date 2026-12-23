@@ -1,6 +1,8 @@
 # Team structure
 
-> Roles first: files in Git name roles, and this table maps them to people. Keep it current: the daily digest uses it to know who is in the room. One row per person; a person with two roles gets two rows.
+> Files in Git name roles, and this table maps them to people. Keep it current: the daily
+> digest uses it to turn the author of a commit into a role. One row per person and role, so
+> someone with two roles has two rows.
 
 | Role | Name | Organisation | Allocation | Time zone | Reach them on |
 |---|---|---|---|---|---|
@@ -14,4 +16,5 @@
 | DevOps engineer | <name> | Delivery team | 25% | | |
 | QA engineer | <name> | Delivery team | 100% | | |
 
-**Agents on the team:** coding agents work under the same rules as people (`AGENTS.md` in the governance repo). The daily digest bot posts to the team channel as `<bot name>`.
+**Agents on the team.** Coding agents work under the same rules as people: `AGENTS.md` in the
+governance repository. The daily digest's bot posts to the team channel as `<bot name>`.

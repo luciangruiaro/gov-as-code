@@ -1,9 +1,21 @@
 # Documentation
 
-**Holds:** the client's documents about their world: system and integration docs, data dictionaries, API specs, process descriptions, onboarding guides, access instructions (never the credentials themselves).
+The client's own documents about their world. People and agents come here before they ask the
+client a question that is already answered.
 
-**Naming:** keep the client's own file names, so both sides can find them. Group them by source system in subfolders (`<System>/`) once there are more than a handful.
+| | |
+|---|---|
+| **Holds** | System and integration documents, data dictionaries, API specifications, process descriptions, onboarding guides, and instructions for getting access (never the credentials) |
+| **File names** | The client's own, so that both sides can find them. Group them by source system, in `<System>/`, once there are more than a handful |
+| **Written by** | The client and the team |
+| **Read by** | People and agents who research the client's systems |
 
-**Written by:** the client and the team. **Read by:** people and agents researching the client's systems. Facts from here that a decision rests on are cited in Git, and anything not yet confirmed gets a `q…` or `a…` id in `architecture/questions.md`.
+When a decision rests on a fact from here, the decision cites the document in Git. Whatever
+isn't confirmed yet gets a question (`q…`) or an assumption (`a…`) in
+`architecture/questions.md`.
 
-**Rules:** documents that contain personal or customer data stay in the client's systems; keep a pointer here instead.
+## Rules
+
+- A document that contains personal or customer data stays in the client's systems. Keep a
+  pointer to it here instead: its name, its owner's role and where to ask for it.
+- Never edit a client's document. If it is wrong, tell them, and log the question.

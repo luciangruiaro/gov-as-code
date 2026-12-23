@@ -1,26 +1,75 @@
-# UI kit: the Prodigy Design System
+# The UI kit: the brand every page wears
 
-The brand for everything this project builds with a screen: the app's own UI (unless the client mandates its own design system), and this repository's reports, dashboards and explainers. It is the design system of the Prodigy Agentic Framework.
+Two files hold the brand. Every HTML page this project makes, whether a report, a dashboard, an
+explainer or the app itself, loads them and takes its colours, type, spacing, shadows and
+motion from them. Replace the two files, and every one of those pages wears the new brand, with
+nothing to rebuild.
 
-| File | What it is |
+| File | Holds |
 |---|---|
-| [`ui-kit.md`](ui-kit.md) | **The canonical reference**, copied verbatim from the framework. Sections 1–9 hold the tokens (colour, type, shadows, radius, spacing, motion) and the CSS variable map. Sections 10–12 hold the component and composite patterns, written for the framework's React and Tailwind front-ends. |
-| [`prodigy-tokens.css`](prodigy-tokens.css) | The tokens as CSS custom properties, light and dark, with a minimal base, for this repository's HTML pages. Values come from `ui-kit.md` sections 1 and 9; `tests/test_ui_kit.py` keeps them equal. |
+| [`lgro-ui.css`](lgro-ui.css) | The design tokens, the `--lg-*` custom properties, for the light and the dark theme, and a few components, the `.lg-*` classes |
+| [`fonts.css`](fonts.css) | The typefaces, Roboto and Roboto Mono, embedded so that pages work offline |
+| [`preview.html`](preview.html) | The whole kit on one page: open it to see the brand in both themes |
 
-## The system at a glance
-- **Colour:** primary `#001FBA` (dark theme `#3b5bff`), accent `#00FFBD`. Canvas `#f9fafb` in light, `#001528` in dark; text `#0f173d` in light, `#ffffff` in dark. The phase palette (planning, routing, execution, evaluation, replan, synthesis) doubles as a categorical palette for charts.
-- **Type:** Manrope for body text, Sora for display, JetBrains Mono for code and data. All are on Google Fonts.
-- **Shape:** radius from 8 to 24 px; shadows tinted with the brand primary.
-- **Motion:** 180, 280 and 360 ms, plus an expo ease.
+The kit that ships here is **LGRO UI**. It is a default, not a fixed look: a project with a
+brand of its own swaps it in on the first day.
+
+The typefaces, Roboto and Roboto Mono, belong to their project authors and come under the
+[SIL Open Font License 1.1](https://openfontlicense.org): you may use, embed and share them.
 
 ## Use it in a page
-```html
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="prodigy-tokens.css">
-```
-Use the tokens (`var(--color-primary)`, `var(--radius-md)`), never raw hex values. For a self-contained report, inline the CSS. Offline, the fonts fall back to the system sans-serif and monospace.
 
-## Keeping it current
-- When the framework's kit changes, copy its `resources/work/ui-kit.md` over this one. If sections 1 or 9 changed, update `prodigy-tokens.css` in the same commit; the test will name any value that differs.
-- When a client mandates its own brand, replace both files with the client's kit and keep the token names (`--color-*`, `--font-*`, `--radius-*`), so existing pages keep working. Record the switch as an ADR.
+```html
+<link rel="stylesheet" href="../ui-kit/fonts.css">
+<link rel="stylesheet" href="../ui-kit/lgro-ui.css">
+```
+
+Take every value from a token, such as `var(--lg-accent)` or `var(--lg-r-m)`, and never write
+a colour of your own. For a report that travels as one file, inline both stylesheets.
+
+The theme follows the reader's system. To let them choose, set `data-theme="light"` or
+`data-theme="dark"` on the `<html>` element, as `preview.html` does.
+
+## Change the brand
+
+1. Write your brand's stylesheet, or adapt `lgro-ui.css`. Keep the token names and give them
+   your values. Set the light values on `:root` and the dark ones twice, as the file does:
+   once for readers whose system is dark, and once for those who chose dark.
+2. Save it over `lgro-ui.css`, and your typefaces over `fonts.css`, embedded rather than
+   linked. Keep both file names, because the pages link them by name.
+3. Open `preview.html` and look at both themes.
+4. Run the kit's checks:
+
+   ```text
+   py -3.12 -m unittest discover -s tests -p test_ui_kit.py
+   ```
+
+   They name any token that a page uses and your stylesheet lacks. They also name each Mermaid
+   diagram that still wears the old colours: Markdown can't load a stylesheet, so a diagram names
+   its colours in its `classDef` lines. Change them there.
+5. Copy the two files into any repository that keeps its own copy, as a web app does. The shared
+   drive's `README.md` and `Team/README.md` have a diagram each, too.
+
+When a client mandates the brand, record the switch as a decision (an ADR).
+
+## What the pages rely on
+
+The tokens are the contract.
+
+| Group | Examples | Used for |
+|---|---|---|
+| Colour roles | `--lg-accent`, `--lg-ink`, `--lg-muted`, `--lg-bg`, `--lg-surface`, `--lg-line` | Text, backgrounds, borders and the accent, per theme |
+| States | `--lg-info`, `--lg-warn`, `--lg-danger` | Alerts, chips and chart marks |
+| Palette | `--lg-crimson`, `--lg-cyan`, `--lg-teal`, `--lg-gold`, `--lg-coral` | The fixed colours of charts and diagrams |
+| Type | `--lg-font`, `--lg-mono`, `--lg-fs-0` to `--lg-fs-7` | The typefaces and the type scale |
+| Shape and depth | `--lg-s1` to `--lg-s7`, `--lg-r-s`, `--lg-r-m`, `--lg-shadow-1`, `--lg-shadow-2` | Spacing, corners and shadows |
+| Motion | `--lg-t-fast`, `--lg-t-med`, `--lg-ease`, `--lg-spring` | Transition times and curves |
+
+The classes, such as `.lg-btn`, `.lg-card` and `.lg-table`, are a convenience. A replacement
+brand should keep them, or the parts of a page that use them lose their style.
+
+## Keep it current
+
+`lgro-ui.css` and `fonts.css` are unmodified copies from the LGRO UI kit. To take a newer
+version, copy its two files over these and run the checks. Don't edit them here: a style that
+one page needs belongs in that page.

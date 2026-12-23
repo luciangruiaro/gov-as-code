@@ -1,14 +1,14 @@
-"""Collect the evidence for a workspace update (the gov-digest skill) as one Markdown bundle.
+"""Collect the evidence for a workspace update as one Markdown bundle.
 
 Usage: py -3.12 tools/reporting/digest.py [--since-last] [--hours N] [--until "YYYY-MM-DD HH:MM"] [--fetch]
 
-The collector is deterministic: no language model, no judgment. The gov-digest skill writes the update from its
+The collector is deterministic: no language model, no judgment. A person or an agent writes the update from its
 output, and from the files and diffs the output names, and from nothing else.
 
 Window (local time, ending now or at --until):
 - --hours N (alias --since): the last N hours, any day.
 - --since-last: from the `collected` stamp of the newest SENT entry in the digest log
-  (resources/local/digest/messages.md, kept by gov-digest), so updates never leave a gap; any day. While nothing
+  (resources/local/digest/messages.md, the log of updates), so updates never leave a gap; any day. While nothing
   has been sent yet, the standard window applies.
 - Standard: workspace.toml [digest] window_hours (24) from Tuesday to Friday, three times that on Monday; at
   weekends, exit 3 (no update).
@@ -134,9 +134,10 @@ def mtime(path: Path) -> datetime | None:
 
 
 def table_rows(text: str, first: str) -> list[list[str]]:
-    """The cells of the Markdown table rows whose first cell matches the regex `first`."""
+    """The cells of the Markdown table rows whose first cell matches the regex `first`. Example rows in an HTML comment
+    don't count."""
     rows = []
-    for line in text.splitlines():
+    for line in re.sub(r"<!--.*?-->", "", text, flags=re.DOTALL).splitlines():
         if line.startswith("|"):
             cells = [c.strip() for c in line.strip().strip("|").split("|")]
             if cells and re.fullmatch(first, cells[0]):
@@ -242,7 +243,7 @@ def code_section(ws: config.Workspace, window: Window, fetch: bool, notes: list[
     people = roles(ws.shared)
     for label, path in repositories(ws):
         if path is None:
-            notes.append(f"code: {label} is not cloned in git/ (gov-code-sync), so it is not covered")
+            notes.append(f"code: {label} is not cloned in git/ (tools/repos/sync.py), so it is not covered")
             continue
         rc, top = git(path, "rev-parse", "--show-toplevel")
         if rc != 0:
@@ -359,10 +360,10 @@ def when(value: str) -> datetime | None:
 def backlog_section(ws: config.Workspace, window: Window, notes: list[str]) -> str:
     out = ["## 3. Backlog"]
     settings = ws.section("backlog")
-    mirror, key = ws.shared / settings.get("mirror_dir", "Jira"), settings.get("project_key", "")
+    mirror, key = ws.shared / settings.get("mirror_dir", "Backlog"), settings.get("project_key", "")
     tickets = sorted(mirror.rglob(f"{key}-*.md")) if key and mirror.is_dir() else []
     if not tickets:
-        notes.append(f"backlog: no mirror in {mirror.name}/ yet (gov-backlog-sync), so tickets are not covered")
+        notes.append(f"backlog: no mirror in {mirror.name}/ yet (tools/mirrors/backlog.py), so tickets are not covered")
         return "\n".join(out + ["- no mirror"])
     index = mirror / "index.md"
     pull = re.search(r"^> Last pull: (.+)$", index.read_text(encoding="utf-8"), re.MULTILINE) if index.is_file() else None
@@ -405,7 +406,7 @@ def feedback_section(ws: config.Workspace, window: Window, notes: list[str]) -> 
     out = ["## 4. Feedback"]
     mirror = ws.shared / ws.section("feedback").get("mirror_dir", "Feedback")
     if not mirror.is_dir():
-        notes.append(f"feedback: no mirror in {mirror.name}/ yet (gov-feedback-sync)")
+        notes.append(f"feedback: no mirror in {mirror.name}/ yet (tools/mirrors/feedback.py)")
         return "\n".join(out + ["- no mirror"])
     rows = []
     for path in sorted(mirror.glob("*.md")):
@@ -436,7 +437,7 @@ def drive_section(ws: config.Workspace, window: Window, notes: list[str]) -> str
         notes.append("drive: the shared drive is not linked in (WORKSPACE.md section 5), so drive, calls and team "
                      "are not covered")
         return "\n".join(out + ["- drive not linked"])
-    skip = {root / ws.section("backlog").get("mirror_dir", "Jira"), root / ws.section("feedback").get("mirror_dir",
+    skip = {root / ws.section("backlog").get("mirror_dir", "Backlog"), root / ws.section("feedback").get("mirror_dir",
             "Feedback"), root / "Transcripts", root / "INDEX.md"}
     found: list[str] = []
 
@@ -538,7 +539,7 @@ def bundle(ws: config.Workspace, window: Window, fetch: bool = False) -> str:
 def main(argv: list[str] | None = None) -> int:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # the Windows console
-    p = argparse.ArgumentParser(description="Collect the workspace update's evidence bundle (gov-digest).")
+    p = argparse.ArgumentParser(description="Collect the workspace update's evidence bundle.")
     p.add_argument("--hours", "--since", type=float, metavar="N", help="the last N hours, any day")
     p.add_argument("--since-last", action="store_true", help="from the last SENT update in the digest log, any day")
     p.add_argument("--until", metavar='"YYYY-MM-DD HH:MM"', help="the window's end (default: now)")

@@ -1,13 +1,20 @@
 # Delivery
 
-**Holds:** the delivery planner (milestones, phases, capacity), scope and estimate sheets, the risk and issue log, and status reports.
+Where the project stands and what could stop it: the plan, the risks and the status reports.
 
-| Path | What |
-|---|---|
-| `Delivery planner.<xlsx\|gsheet>` | Milestones, phases, owners (roles), dates |
-| `Risks and issues.<xlsx\|gsheet>` | The RAID log |
-| [`Updates/`](Updates/README.md) | Weekly status reports, generated or written: `weekly-report-YYYY-MM-DD.pdf` |
+| Path | What | Written by |
+|---|---|---|
+| `Delivery planner.<xlsx\|gsheet>` | Milestones, phases, owners (roles), dates, capacity | The delivery lead |
+| `Risks and issues.<xlsx\|gsheet>` | The RAID log: risks, assumptions, issues, dependencies | The delivery lead, with the team |
+| [`Updates/`](Updates/README.md) | Weekly status reports, `YYYY-MM-DD - weekly report.pdf` | The delivery lead |
 
-**Written by:** delivery lead, and the weekly report tool for `Updates/`. **Read by:** the team, the client, the daily digest (milestone dates).
+The team, the client and the daily digest read this folder. The digest
+takes milestone dates from [`Team/Directives.md`](../Team/Directives.md), so repeat each one
+there.
 
-**Rules:** contract (SOW) documents stay in the vendor's contract system, not here; cite their sections instead.
+## Rules
+
+- Contract documents (the SOW) stay in the vendor's contract system. Cite their sections here,
+  and never copy their text.
+- A risk that needs a technical decision gets an entry in the ADR backlog in Git, and its row
+  here links to it.

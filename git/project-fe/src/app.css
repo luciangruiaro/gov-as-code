@@ -1,0 +1,34 @@
+/* ADR-007 law 2: layout only. Every colour, size, corner, shadow and typeface comes from the UI kit. */
+
+.page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: var(--lg-s7) var(--lg-s4);
+}
+
+.greeting {
+  width: min(600px, 100%);
+  display: grid;
+  gap: var(--lg-s4);
+  padding: var(--lg-s7) var(--lg-s6) var(--lg-s5);
+  border-top: 4px solid var(--lg-accent);
+  box-shadow: var(--lg-shadow-2);
+}
+
+.greeting h1 { font-size: clamp(var(--lg-fs-5), 8vw, var(--lg-fs-7)); }
+.greeting p { margin: 0; }
+.greeting [role='alert'] { display: grid; justify-items: start; gap: var(--lg-s3); }
+
+.path {
+  margin-top: var(--lg-s4);
+  padding-top: var(--lg-s4);
+  border-top: 1.5px dashed var(--lg-line);
+  font: 400 var(--lg-fs-0)/1.4 var(--lg-mono);
+}
+
+.toggle {
+  position: absolute;
+  top: var(--lg-s4);
+  right: var(--lg-s4);
+}

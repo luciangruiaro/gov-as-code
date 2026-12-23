@@ -3,8 +3,8 @@
 Usage: py -3.12 tools/reporting/chat.py [--to test|notifications|discussion] [--persona bot|architect|"Name"]
                                         [--no-persona] [--thread KEY] [--dry-run] ("message" | --file PATH)
 
-The one tool in tools/ that sends anything out. The gov-chat skill posts with it ("tell the team …"), and the
-gov-digest skill delivers the workspace update with it.
+The one tool in tools/ that sends anything out. People and agents post with it ("tell the team …"), and the
+workspace update is delivered with it.
 
 Settings, from .env (gitignored; copy .env.example) or the process environment, which wins:
 - Spaces (operations/README.md): CHAT_WEBHOOK_TEST, CHAT_WEBHOOK_NOTIFICATIONS, CHAT_WEBHOOK_DISCUSSION. The

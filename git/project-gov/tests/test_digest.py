@@ -49,8 +49,7 @@ def workspace(tmp: Path) -> config.Workspace:
         "project": {"name": "Demo", "slug": "demo"},
         "shared": {"path": "../../shared"},
         "repo": [{"slug": "demo-be", "role": "Backend"}],
-        "backlog": {"mirror_dir": "Jira", "project_key": "PRJ"},
-        "feedback": {"mirror_dir": "Feedback"},
+        "backlog": {"project_key": "PRJ"},  # no mirror_dir: the folders' default names, Backlog/ and Feedback/
         "digest": {"window_hours": 24, "team_notes": "Team/Bot notes.md", "directives": "Team/Directives.md"},
     })
 
@@ -133,7 +132,12 @@ class Code(unittest.TestCase):
                   "| Id | Question | Requirements | Owner (role) | Status | Answer (date) |\n|---|---|---|---|---|---|\n"
                   "| q1 | Which provider? | FR-001 | client IT lead | open | — |\n"
                   "| q2 | Which region? | NFR-001 | devops engineer | answered | EU (2026-11-01) |\n")
+            write(ws.root / "architecture" / "deviations" / "README.md",
+                  "| ID | ADR § | As-built deviation | Evidence | Severity | Disposition |\n|---|---|---|---|---|---|\n"
+                  "| — | — | No deviations recorded yet. | — | — | — |\n\n"
+                  "<!-- Example row:\n| DEV-001 | ADR-002 | An example | x.py:1 | LOW | tracked |\n-->\n")
             text = digest.governance_section(ws, last_24h())
+        self.assertIn("deviation register: 0 row(s)", text)
         self.assertIn("ADR-001: DRAFT → VISION-RATIFIED (One)", text)
         self.assertIn("ADR-002: new, DRAFT (Two)", text)
         self.assertIn("open questions: 1", text)
@@ -149,9 +153,9 @@ class Drive(unittest.TestCase):
             old = (now - timedelta(days=4)).strftime(digest.STAMP)
             ticket = "# PRJ-{n}: {title}\n\n| Field | Value |\n|---|---|\n| Status | {status} |\n| Sprint | S1 |\n" \
                      "| Assignee | backend engineer |\n| Updated | {updated} |\n"
-            write(ws.shared / "Jira" / "current-sprint" / "PRJ-1.md",
+            write(ws.shared / "Backlog" / "current" / "PRJ-1.md",
                   ticket.format(n=1, title="Submit a request", status="In Progress", updated=stamp))
-            write(ws.shared / "Jira" / "done" / "PRJ-2.md",
+            write(ws.shared / "Backlog" / "done" / "PRJ-2.md",
                   ticket.format(n=2, title="Old work", status="Done", updated=old), age_hours=96)
             created = (now - timedelta(hours=1)).astimezone().isoformat()
             write(ws.shared / "Feedback" / "2026-11-20-abcd1234.md",
@@ -179,7 +183,7 @@ class Drive(unittest.TestCase):
         self.assertIn("new: 2026-11-20-abcd1234 · bug · page Request detail", feedback)
         self.assertIn('"Bug: The upload fails"', feedback)
         self.assertIn("`Delivery/Updates/weekly.md`", drive)
-        for left_out in ("old.pptx", "desktop.ini", "INDEX.md", "Jira/", "Feedback/", "Transcripts/"):
+        for left_out in ("old.pptx", "desktop.ini", "INDEX.md", "Backlog/", "Feedback/", "Transcripts/"):
             self.assertNotIn(left_out, drive)
         self.assertIn("Stand-up - notes.md` (readable here)", calls)
         self.assertIn("Review.gdoc` (cloud-only: read it in the browser)", calls)

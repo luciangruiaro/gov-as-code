@@ -1,26 +1,26 @@
-# Secrets and personal settings
-.env
-.claude/
-*.local.md
-*.local.toml
-
-# Personal skills and working files
-.agents/skills/local-*/
-resources/local/
-
-# Code graphs: local snapshots, refreshed by tools/repos/scan.py
-graphify-out/
-.gitnexus/
-
-# Python
-__pycache__/
-*.pyc
-.pytest_cache/
-
-# IDE and OS noise
+# IDE and operating system
 .idea/
 .vscode/
 .DS_Store
 Thumbs.db
 desktop.ini
 ~$*
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Secrets and personal settings never enter Git
+.env
+*.local.md
+*.local.toml
+resources/local/
+
+# The agents' local folders: installed skills, personal settings
+.claude/
+.agents/
+
+# Code graphs, refreshed by tools/repos/scan.py
+graphify-out/
+.gitnexus/

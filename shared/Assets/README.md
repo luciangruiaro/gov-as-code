@@ -1,9 +1,19 @@
 # Assets
 
-**Holds:** brand guidelines, logos, fonts, icons, product screenshots, and diagrams exported for slides or documents.
+The brand and visual material that decks, reports and screens are built from.
 
-**Naming:** `<kind> - <what>.<ext>`, for example `Logo - primary - dark.svg` or `Brand guidelines v2.pdf`. Screenshots: `YYYY-MM-DD - <screen>.png`.
+| | |
+|---|---|
+| **Holds** | Brand guidelines, logos, fonts, icons, product screenshots, and diagrams exported for slides or documents |
+| **File names** | `<kind> - <what>.<ext>`, such as `Logo - primary - dark.svg` or `Brand guidelines v2.pdf`. Screenshots start with their date: `YYYY-MM-DD - <screen>.png` |
+| **Written by** | People |
+| **Read by** | Anyone who builds decks, reports or screens |
 
-**Written by:** people. **Read by:** anyone building decks, reports or UI. The design tokens that code uses live in Git: `resources/ui-kit/` in the governance repo.
+The brand that code uses lives in Git, in the governance repository's `resources/ui-kit/`.
+When the guidelines here change, change the kit too, because every page takes its colours and
+type from it.
 
-**Rules:** no screenshots that show customer or end-user data.
+## Rules
+
+- Screenshots never show customer or end-user data.
+- An exported diagram keeps its editable source beside it, under the same name.

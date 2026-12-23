@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The skills flow · Governance as code</title>
+<meta name="description" content="Six stages from an idea to a merge, the skills that serve each one, and the points where a person decides.">
+<link rel="stylesheet" href="../../git/project-gov/resources/ui-kit/fonts.css">
+<link rel="stylesheet" href="../../git/project-gov/resources/ui-kit/lgro-ui.css">
+<link rel="stylesheet" href="demo.css">
+<style>
+  #flow { cursor: pointer; }
+  .lbl { font-weight: 700; letter-spacing: 1.2px; }
+  /* data-from="n" appears at step n and stays; data-until="n", an empty slot, leaves at step n */
+  .r, .slot.off { display: none; }
+  .r.on { display: inline; }
+  .st.new .card { stroke: var(--ink); stroke-width: 3; }
+  @media (prefers-reduced-motion: no-preference) { .st.new { animation: fade .4s ease-out; } }
+  @keyframes fade { from { opacity: 0; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#next">Skip to the steps</a>
+<nav class="lg-nav" aria-label="Demos">
+  <a class="lg-nav__brand" href="index.html">Governance <em>as code</em></a>
+  <div class="lg-nav__links">
+    <a href="governance-map.html">Governance map</a>
+    <a href="skills-flow.html" aria-current="page">Skills flow</a>
+    <a href="evaluation-loop.html">Evaluation loop</a>
+    <a href="trace-a-run.html">Trace a run</a>
+  </div>
+  <span class="lg-spacer"></span>
+  <button class="lg-btn lg-btn--ghost lg-btn--sm" id="present" type="button">Present</button>
+  <button class="lg-btn lg-btn--ghost lg-btn--sm" id="theme" type="button">Theme: system</button>
+</nav>
+
+<main class="lg-container demo">
+  <header class="demo__head">
+    <span class="lg-eyebrow">Demo</span>
+    <h1>The skills flow</h1>
+    <p>How the team works is written down as skills, and people and agents follow the same ones. Each skill stops at its output, and a person decides the next step.</p>
+  </header>
+
+  <div class="demo__stage">
+    <div class="demo__canvas">
+      <svg id="flow" viewBox="0 0 1040 760" role="img" aria-labelledby="flow-title flow-desc">
+        <title id="flow-title">The skills flow, from an idea to a merge</title>
+        <desc id="flow-desc">Six stages on a U-shaped track. Explore: brainstorm, dig and debug leave a direction you chose. Plan: plan leaves phases, one session each. Build: plan runs it, or you do, and leaves commits on a branch. Verify: test-scope, code, architecture, security, spec and regression leave findings with evidence. Document: documentation leaves pages that match the code. Deliver: group-and-commit, mr and bump-version leave a request to merge, which a person merges. Findings go from Verify back to Build: fix one thing, then check again. Above the track, map keeps what is decided, what is done and what comes next. Below it are the skills around the work: install, recap, retro, slides, demo-video and skill-creator. Every skill's name starts with dev-.</desc>
+        <defs><marker id="arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="17" markerHeight="17" markerUnits="userSpaceOnUse" orient="auto"><path d="M2 1 L10 6 L2 11" fill="none" stroke-width="2.2" class="s-ink"/></marker><marker id="arrow-bad" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="17" markerHeight="17" markerUnits="userSpaceOnUse" orient="auto"><path d="M2 1 L10 6 L2 11" fill="none" stroke-width="2.2" class="s-bad"/></marker><marker id="arrow-wire" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="17" markerHeight="17" markerUnits="userSpaceOnUse" orient="auto"><path d="M2 1 L10 6 L2 11" fill="none" stroke-width="2.2" class="s-wire"/></marker></defs>
+        <rect width="1040" height="760" class="f-bg"/>
+        <g data-until="1" class="slot"><rect x="40" y="118" width="294" height="182" rx="18" stroke-width="2" stroke-dasharray="8 8" fill="none" class="s-wire"/><circle cx="74" cy="150" r="16" stroke-width="2" fill="none" class="s-wire"/><text x="74" y="157" font-size="19" font-weight="700" text-anchor="middle" class="f-muted">1</text><text x="100" y="159" font-size="28" font-weight="700" class="f-muted">Explore</text></g>
+        <g data-until="2" class="slot"><rect x="373" y="118" width="294" height="182" rx="18" stroke-width="2" stroke-dasharray="8 8" fill="none" class="s-wire"/><circle cx="407" cy="150" r="16" stroke-width="2" fill="none" class="s-wire"/><text x="407" y="157" font-size="19" font-weight="700" text-anchor="middle" class="f-muted">2</text><text x="433" y="159" font-size="28" font-weight="700" class="f-muted">Plan</text></g>
+        <g data-until="3" class="slot"><rect x="706" y="118" width="294" height="182" rx="18" stroke-width="2" stroke-dasharray="8 8" fill="none" class="s-wire"/><circle cx="740" cy="150" r="16" stroke-width="2" fill="none" class="s-wire"/><text x="740" y="157" font-size="19" font-weight="700" text-anchor="middle" class="f-muted">3</text><text x="766" y="159" font-size="28" font-weight="700" class="f-muted">Build</text></g>
+        <g data-until="4" class="slot"><rect x="706" y="366" width="294" height="256" rx="18" stroke-width="2" stroke-dasharray="8 8" fill="none" class="s-wire"/><circle cx="740" cy="398" r="16" stroke-width="2" fill="none" class="s-wire"/><text x="740" y="405" font-size="19" font-weight="700" text-anchor="middle" class="f-muted">4</text><text x="766" y="407" font-size="28" font-weight="700" class="f-muted">Verify</text></g>
+        <g data-until="6" class="slot"><rect x="373" y="366" width="294" height="256" rx="18" stroke-width="2" stroke-dasharray="8 8" fill="none" class="s-wire"/><circle cx="407" cy="398" r="16" stroke-width="2" fill="none" class="s-wire"/><text x="407" y="405" font-size="19" font-weight="700" text-anchor="middle" class="f-muted">5</text><text x="433" y="407" font-size="28" font-weight="700" class="f-muted">Document</text></g>
+        <g data-until="7" class="slot"><rect x="40" y="366" width="294" height="256" rx="18" stroke-width="2" stroke-dasharray="8 8" fill="none" class="s-wire"/><circle cx="74" cy="398" r="16" stroke-width="2" fill="none" class="s-wire"/><text x="74" y="405" font-size="19" font-weight="700" text-anchor="middle" class="f-muted">6</text><text x="100" y="407" font-size="28" font-weight="700" class="f-muted">Deliver</text></g>
+        <g data-from="1" class="r st"><rect x="40" y="118" width="294" height="182" rx="18" stroke-width="2" class="card f-surface s-line"/><circle cx="74" cy="150" r="16" class="f-model"/><text x="74" y="157" font-size="19" font-weight="700" text-anchor="middle" class="f-on-model">1</text><text x="100" y="159" font-size="28" font-weight="700" class="f-ink">Explore</text><rect x="60" y="174" width="138" height="34" rx="17" stroke-width="1.8" class="f-model-soft s-model"/><text x="129" y="197.5" font-size="19" text-anchor="middle" class="mono f-ink">brainstorm</text><rect x="60" y="213" width="58" height="34" rx="17" stroke-width="1.8" class="f-model-soft s-model"/><text x="89" y="236.5" font-size="19" text-anchor="middle" class="mono f-ink">dig</text><rect x="126" y="213" width="81" height="34" rx="17" stroke-width="1.8" class="f-model-soft s-model"/><text x="166.5" y="236.5" font-size="19" text-anchor="middle" class="mono f-ink">debug</text><g transform="translate(62 266)"><path d="M0 0 H8 L13 5 V17 H0 Z M8 0 V5 H13" fill="none" stroke-width="2" stroke-linejoin="round" class="s-code"/></g><text x="84" y="281" font-size="20" class="f-code-text">a direction you chose</text></g>
+        <g data-from="2" class="r st"><path d="M334 151 H371" fill="none" stroke-width="3" marker-end="url(#arrow)" class="s-ink"/><g transform="translate(334 151)"><circle r="15" class="f-ink"/><g class="f-on-ink" transform="scale(0.625)"><circle cy="-6.5" r="7"/><path d="M-12.5 13.5 C-12.5 1.5 12.5 1.5 12.5 13.5 Z"/></g></g><rect x="373" y="118" width="294" height="182" rx="18" stroke-width="2" class="card f-surface s-line"/><circle cx="407" cy="150" r="16" class="f-model"/><text x="407" y="157" font-size="19" font-weight="700" text-anchor="middle" class="f-on-model">2</text><text x="433" y="159" font-size="28" font-weight="700" class="f-ink">Plan</text><rect x="393" y="174" width="70" height="34" rx="17" stroke-width="1.8" class="f-model-soft s-model"/><text x="428" y="197.5" font-size="19" text-anchor="middle" class="mono f-ink">plan</text><g transform="translate(395 266)"><path d="M0 0 H8 L13 5 V17 H0 Z M8 0 V5 H13" fill="none" stroke-width="2" stroke-linejoin="round" class="s-code"/></g><text x="417" y="281" font-size="20" class="f-code-text">phases, one session each</text></g>
+        <g data-from="3" class="r st"><path d="M667 151 H704" fill="none" stroke-width="3" marker-end="url(#arrow)" class="s-ink"/><g transform="translate(667 151)"><circle r="15" class="f-ink"/><g class="f-on-ink" transform="scale(0.625)"><circle cy="-6.5" r="7"/><path d="M-12.5 13.5 C-12.5 1.5 12.5 1.5 12.5 13.5 Z"/></g></g><rect x="706" y="118" width="294" height="182" rx="18" stroke-width="2" class="card f-surface s-line"/><circle cx="740" cy="150" r="16" class="f-model"/><text x="740" y="157" font-size="19" font-weight="700" text-anchor="middle" class="f-on-model">3</text><text x="766" y="159" font-size="28" font-weight="700" class="f-ink">Build</text><rect x="726" y="174" width="70" height="34" rx="17" stroke-width="1.8" class="f-model-soft s-model"/><text x="761" y="197.5" font-size="19" text-anchor="middle" class="mono f-ink">plan</text><text x="807" y="198" font-size="21" class="f-ink">runs it, or you do</text><g transform="translate(728 266)"><path d="M0 0 H8 L13 5 V17 H0 Z M8 0 V5 H13" fill="none" stroke-width="2" stroke-linejoin="round" class="s-code"/></g><text x="750" y="281" font-size="20" class="f-code-text">commits on a branch</text></g>
+        <g data-from="4" class="r st"><path d="M940 300 V364" fill="none" stroke-width="3" marker-end="url(#arrow)" class="s-ink"/><rect x="706" y="366" width="294" height="256" rx="18" stroke-width="2" class="card f-surface s-line"/><circle cx="740" cy="398" r="16" class="f-model"/><text x="740" y="405" font-size="19" font-weight="700" text-anchor="middle" class="f-on-model">4</text><text x="766" y="407" font-size="28" font-weight="700" class="f-ink">Verify</text><rect x="726" y="422" width="138" height="34" rx="17" stroke-width="1.8" class="f-model-soft s-model"/><text x="795" y="445.5" font-size="19" text-anchor="middle" class="mono f-ink">test-scope</text><rect x="872" y="422" width="70" height="34" rx="17" stroke-width="1.8" class="f-model-soft s-model"/><text x="907" y="445.5" font-size="19" text-anchor="middle" class="mono f-ink">code</text><rect x="726" y="461" width="161" height="34" rx="17" stroke-width="1.8" class="f-model-soft s-model"/><text x="806.5" y="484.5" font-size="19" text-anchor="middle" class="mono f-ink">architecture</text><rect x="726" y="500" width="115" height="34" rx="17" stroke-width="1.8" class="f-model-soft s-model"/><text x="783.5" y="523.5" font-size="19" text-anchor="middle" class="mono f-ink">security</text><rect x="849" y="500" width="70" height="34" rx="17" stroke-width="1.8" class="f-model-soft s-model"/><text x="884" y="523.5" font-size="19" text-anchor="middle" class="mono f-ink">spec</text><rect x="726" y="539" width="138" height="34" rx="17" stroke-width="1.8" class="f-model-soft s-model"/><text x="795" y="562.5" font-size="19" text-anchor="middle" class="mono f-ink">regression</text><g transform="translate(728 588)"><path d="M0 0 H8 L13 5 V17 H0 Z M8 0 V5 H13" fill="none" stroke-width="2" stroke-linejoin="round" class="s-code"/></g><text x="750" y="603" font-size="20" class="f-code-text">findings with evidence</text></g>
+        <g data-from="5" class="r st"><path d="M800 366 V304" fill="none" stroke-width="3" marker-end="url(#arrow-bad)" class="s-bad" stroke-dasharray="7 6"/><g transform="translate(800 366)"><circle r="15" class="f-ink"/><g class="f-on-ink" transform="scale(0.625)"><circle cy="-6.5" r="7"/><path d="M-12.5 13.5 C-12.5 1.5 12.5 1.5 12.5 13.5 Z"/></g></g><text x="782" y="341" font-size="21" font-weight="500" text-anchor="end" class="f-bad-text">findings: fix one thing, then check again</text></g>
+        <g data-from="6" class="r st"><path d="M706 400 H669" fill="none" stroke-width="3" marker-end="url(#arrow)" class="s-ink"/><rect x="373" y="366" width="294" height="256" rx="18" stroke-width="2" class="card f-surface s-line"/><circle cx="407" cy="398" r="16" class="f-model"/><text x="407" y="405" font-size="19" font-weight="700" text-anchor="middle" class="f-on-model">5</text><text x="433" y="407" font-size="28" font-weight="700" class="f-ink">Document</text><rect x="393" y="422" width="172" height="34" rx="17" stroke-width="1.8" class="f-model-soft s-model"/><text x="479" y="445.5" font-size="19" text-anchor="middle" class="mono f-ink">documentation</text><g transform="translate(395 588)"><path d="M0 0 H8 L13 5 V17 H0 Z M8 0 V5 H13" fill="none" stroke-width="2" stroke-linejoin="round" class="s-code"/></g><text x="417" y="603" font-size="20" class="f-code-text">pages that match the code</text></g>
+        <g data-from="7" class="r st"><path d="M373 400 H336" fill="none" stroke-width="3" marker-end="url(#arrow)" class="s-ink"/><rect x="40" y="366" width="294" height="256" rx="18" stroke-width="2" class="card f-surface s-line"/><circle cx="74" cy="398" r="16" class="f-model"/><text x="74" y="405" font-size="19" font-weight="700" text-anchor="middle" class="f-on-model">6</text><text x="100" y="407" font-size="28" font-weight="700" class="f-ink">Deliver</text><rect x="60" y="422" width="207" height="34" rx="17" stroke-width="1.8" class="f-model-soft s-model"/><text x="163.5" y="445.5" font-size="19" text-anchor="middle" class="mono f-ink">group-and-commit</text><rect x="60" y="461" width="47" height="34" rx="17" stroke-width="1.8" class="f-model-soft s-model"/><text x="83.5" y="484.5" font-size="19" text-anchor="middle" class="mono f-ink">mr</text><rect x="115" y="461" width="161" height="34" rx="17" stroke-width="1.8" class="f-model-soft s-model"/><text x="195.5" y="484.5" font-size="19" text-anchor="middle" class="mono f-ink">bump-version</text><g transform="translate(62 588)"><path d="M0 0 H8 L13 5 V17 H0 Z M8 0 V5 H13" fill="none" stroke-width="2" stroke-linejoin="round" class="s-code"/></g><text x="84" y="603" font-size="20" class="f-code-text">a request to merge</text><g transform="translate(312 604)"><circle r="15" class="f-ink"/><g class="f-on-ink" transform="scale(0.625)"><circle cy="-6.5" r="7"/><path d="M-12.5 13.5 C-12.5 1.5 12.5 1.5 12.5 13.5 Z"/></g></g></g>
+        <g data-from="8" class="r st"><path d="M40 400 H30 Q18 400 18 388 V74 Q18 62 30 62 H38" fill="none" stroke-width="3" marker-end="url(#arrow-wire)" class="s-wire" stroke-dasharray="7 6"/><path d="M520 86 V116" fill="none" stroke-width="3" marker-end="url(#arrow-wire)" class="s-wire" stroke-dasharray="7 6"/><rect x="40" y="36" width="960" height="50" rx="16" stroke-width="2" stroke-dasharray="8 6" class="card f-surface s-wire"/><text x="60" y="68" font-size="19" class="lbl f-muted">PROGRAM</text><rect x="178" y="44" width="58" height="34" rx="17" stroke-width="1.8" class="f-model-soft s-model"/><text x="207" y="67.5" font-size="19" text-anchor="middle" class="mono f-ink">map</text><text x="980" y="68" font-size="20" text-anchor="end" class="f-ink">what is decided, what is done, and what comes next</text></g>
+        <g data-from="9" class="r st"><rect x="40" y="652" width="960" height="72" rx="16" stroke-width="2" stroke-dasharray="8 6" class="card f-surface s-wire"/><text x="60" y="683" font-size="19" class="lbl f-muted">AROUND</text><text x="60" y="707" font-size="19" class="lbl f-muted">THE WORK</text><rect x="190" y="671" width="104" height="34" rx="17" stroke-width="1.8" class="f-model-soft s-model"/><text x="242" y="694.5" font-size="19" text-anchor="middle" class="mono f-ink">install</text><rect x="302" y="671" width="81" height="34" rx="17" stroke-width="1.8" class="f-model-soft s-model"/><text x="342.5" y="694.5" font-size="19" text-anchor="middle" class="mono f-ink">recap</text><rect x="391" y="671" width="81" height="34" rx="17" stroke-width="1.8" class="f-model-soft s-model"/><text x="431.5" y="694.5" font-size="19" text-anchor="middle" class="mono f-ink">retro</text><rect x="480" y="671" width="92" height="34" rx="17" stroke-width="1.8" class="f-model-soft s-model"/><text x="526" y="694.5" font-size="19" text-anchor="middle" class="mono f-ink">slides</text><rect x="580" y="671" width="138" height="34" rx="17" stroke-width="1.8" class="f-model-soft s-model"/><text x="649" y="694.5" font-size="19" text-anchor="middle" class="mono f-ink">demo-video</text><rect x="726" y="671" width="172" height="34" rx="17" stroke-width="1.8" class="f-model-soft s-model"/><text x="812" y="694.5" font-size="19" text-anchor="middle" class="mono f-ink">skill-creator</text></g>
+      </svg>
+    </div>
+    <div class="demo__panel">
+      <section class="lg-card demo__now" aria-live="polite">
+        <p class="demo__count" id="count"></p>
+        <h2 id="title"></h2>
+        <p id="text"></p>
+      </section>
+      <div class="lg-row">
+        <button class="lg-btn lg-btn--ghost" id="back" type="button">← Back</button>
+        <button class="lg-btn lg-btn--solid" id="next" type="button">Next →</button>
+      </div>
+      <ol class="demo__steps" id="steps"></ol>
+    </div>
+  </div>
+  <p class="demo__keys"><kbd>→</kbd> or a click on the drawing: next · <kbd>←</kbd> back · <kbd>0</kbd>–<kbd>9</kbd> jump · <kbd>P</kbd> present. The skills come from <a href="../../git/project-gov/resources/skills/README.md">their source</a>, always at the latest version.</p>
+</main>
+
+<script src="demo.js"></script>
+<script>
+  const STEPS = [
+    { title: 'Six stages, still empty', text: 'A skill is a plain-English file that says how one activity is done. People can read it, and a coding agent follows it. Run one alone, or chain several: every name starts with <code>dev-</code>.' },
+    { title: 'Explore', text: '<code>dev-brainstorm</code> talks an idea through, compares ways to frame it and recommends one. For a bug or a strange number, <code>dev-debug</code> and <code>dev-dig</code> find the cause first. Then it stops: you choose the direction.' },
+    { title: 'Plan', text: '<code>dev-plan</code> writes what to build and how, in phases small enough for one session. It asks its questions in one batch, and waits for you to approve the plan.' },
+    { title: 'Build', text: '<code>dev-plan</code> carries out its own plan phase by phase, or you build from it yourself. The ratified decisions bind both of you.' },
+    { title: 'Verify', text: 'Six skills look at the new code, one concern each: tests, code, architecture, security, the spec, and what the change may have broken. Each one reports its findings with evidence, and changes nothing.' },
+    { title: 'Findings go back', text: 'You decide which findings to fix. Each becomes a focused change, and then the same check runs again. A review never fixes its own findings unasked.' },
+    { title: 'Document', text: '<code>dev-documentation</code> checks every claim in the docs against the code, or writes the page you ask for.' },
+    { title: 'Deliver', text: '<code>dev-group-and-commit</code> splits the change into small commits, <code>dev-mr</code> raises the request to merge, and <code>dev-bump-version</code> prepares a release. A person makes every merge.' },
+    { title: 'Longer than one session', text: 'Some work takes weeks and many sessions. <code>dev-map</code> keeps its decisions, what is done and what comes next in one file, and hands the next piece to a plan.' },
+    { title: 'Around the work', text: 'The other skills help with setting up a machine, recapping a sprint, holding a retro, and making slides or a video. <code>dev-skill-creator</code> writes a skill for a gap that none of these covers.' },
+  ];
+  const flow = Demo.$('flow');
+  const steps = Demo.stepper({ steps: STEPS, onStep: (now) => {
+    flow.querySelectorAll('[data-from]').forEach((e) => {
+      const from = Number(e.dataset.from);
+      e.classList.toggle('on', from <= now);
+      e.classList.toggle('new', from === now);
+    });
+    flow.querySelectorAll('[data-until]').forEach((e) => e.classList.toggle('off', Number(e.dataset.until) <= now));
+  } });
+  flow.addEventListener('click', steps.next);
+</script>
+</body>
+</html>

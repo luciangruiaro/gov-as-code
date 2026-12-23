@@ -22,10 +22,6 @@ cited_in = ["architecture/**/*.md", "resources/work/**/*.md"]
 # Generated files that repeat citations (the ADR index), so a changed id is not reported twice.
 not_cited_in = ["architecture/decisions/README.md"]
 
-[skills]
-# Upstream of the generic dev-* skills: a local checkout or a git URL. tools/skills/sync_upstream.py copies from it.
-upstream = "https://github.com/luciangruiaro/dev-skills.git"
-
 # Product repositories, cloned next to this one in ../ (the workspace's git/ folder).
 # tools/repos/sync.py keeps them current; the daily digest reads their commits.
 [[repo]]
@@ -53,10 +49,18 @@ slug = "project-test"
 role = "End-to-end and acceptance tests"
 url = ""
 
+# SAMPLE:BEGIN Hello World's database (ADR-004). A new project starts without it.
+[[repo]]
+slug = "project-db"
+role = "Hello World's database (sample)"
+url = ""
+# SAMPLE:END
+
 [backlog]
-system = "jira"                # jira | ado
-project_key = "PRJ"            # Jira project key, or the Azure DevOps project name
-mirror_dir = "Jira"            # folder inside the shared drive that receives the one-way mirror
+# The backlog handler: Jira, Azure DevOps, GitHub Issues, Linear or another. The mirror looks the same for all of them.
+system = "jira"                # jira | ado | github | linear | ...: the adapter tools/mirrors/backlog.py uses
+project_key = "PRJ"            # the prefix of the ticket files: a Jira or Linear key, or a short name you choose
+mirror_dir = "Backlog"         # folder inside the shared drive that receives the one-way mirror
 
 [feedback]
 # The app stores in-app feedback in its own database; tools/mirrors/feedback.py mirrors it to the shared drive.
@@ -64,6 +68,7 @@ mirror_dir = "Feedback"
 table = "feedback"             # the app's table or view that holds the items
 
 [digest]
+# The agent that writes the update follows channel and space. The collector, tools/reporting/digest.py, reads the rest.
 channel = "chat"               # where the update goes: the team chat (webhooks live in .env)
 space = "notifications"        # its default space: test | notifications | discussion (operations/README.md)
 window_hours = 24              # Tuesday to Friday; Mondays look back 72 hours; --since-last resumes from the last sent

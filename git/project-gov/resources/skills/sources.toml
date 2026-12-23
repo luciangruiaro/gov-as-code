@@ -1,0 +1,11 @@
+# Where this project's skills come from. Ask your coding agent to scaffold them: README.md, beside this file, says how.
+# A source is followed at its latest version. List only sources the whole team trusts: an agent does what a skill says.
+
+[[source]]
+name = "dev-skills"
+url = "https://github.com/luciangruiaro/dev-skills.git"
+ref = "main"                                   # the branch to follow
+install = "py -3 tools/pack/pack.py install"   # the source's own installer, run in its clone
+only = []                                      # [] = every skill, or the names of the ones to take
+about = "The habits of a careful engineer: explore, plan, build, verify, document and deliver."
+access = "Private: ask the owner for read access."

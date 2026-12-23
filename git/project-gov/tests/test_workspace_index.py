@@ -47,6 +47,31 @@ class SharedIndex(unittest.TestCase):
         self.assertNotIn("README.md", first)
         self.assertIn("## Decks\n\n_No files yet", first)
 
+    def test_only_a_drive_outside_git_has_dates(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            shared = Path(tmp) / "shared"
+            (shared / "PRD").mkdir(parents=True)
+            (shared / "PRD" / "Master v0.1.docx").write_bytes(b"x")
+            on_a_drive = index.index(shared)
+            (Path(tmp) / ".git").mkdir()
+            in_git = index.index(shared)
+        self.assertRegex(on_a_drive, r"\| 1 B \| \d{4}-\d\d-\d\d \|\n")
+        self.assertIn("| File | Size |\n|---|---|\n| [Master v0.1.docx](PRD/Master%20v0.1.docx) | 1 B |\n", in_git)
+
+    def test_the_tree_reads_the_same_on_every_machine(self):
+        settings = {"project": {"name": "Acme", "slug": "acme"}, "shared": {"path": "../../shared"},
+                    "repo": [{"slug": "acme-fe", "role": "the web app"}, {"slug": "acme-be", "role": "the API"}]}
+        trees = []
+        with tempfile.TemporaryDirectory() as tmp:
+            for machine, folders in (("acme", ["git/acme-gov/tools", "shared/PRD"]),
+                                     ("work", ["git/acme-gov/tools", "shared/PRD", "git/acme-be", "git/mine", "notes"])):
+                for folder in folders:
+                    (Path(tmp) / machine / folder).mkdir(parents=True)
+                trees.append(index.tree(config.Workspace(Path(tmp) / machine / "git" / "acme-gov", settings)))
+        self.assertEqual(trees[0], trees[1])
+        self.assertEqual([line.split("/")[0].strip("├└─│ ") for line in trees[0].splitlines()[1:-1]],
+                         ["<workspace>", "git", "acme-be", "acme-fe", "acme-gov", "tools", "shared", "PRD"])
+
     def test_workspace_md_has_the_tree_markers(self):
         text = (ROOT / "WORKSPACE.md").read_text(encoding="utf-8")
         self.assertIn("<!-- TREE:BEGIN", text)

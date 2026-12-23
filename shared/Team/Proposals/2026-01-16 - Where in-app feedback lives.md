@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | approved |
+| **Status** | promoted |
 | **Proposed by** | <name> (solution architect) |
 | **Date** | 2026-01-16 |
 | **Decision by** | delivery lead and client product owner, before 2026-01-23 |
