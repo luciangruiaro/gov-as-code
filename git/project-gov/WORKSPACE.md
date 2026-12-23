@@ -37,6 +37,9 @@ flowchart LR
         code -.->|"agents and the digest<br/>read the code"| gov
     end
     live -->|"synced or decided"| gov
+    %% GitHub's zoom buttons cover the bottom-right corner: a blank box keeps it free
+    code ~~~ room["#nbsp;"]
+    style room fill:none,stroke:none
 
     classDef stage fill:#ffffff,stroke:#c73a52,stroke-width:2px,color:#2c2d2f
     classDef open fill:#f4f4f4,stroke:#2c2d2f,stroke-width:1px,color:#2c2d2f
@@ -194,6 +197,9 @@ flowchart LR
     sheet -->|"a person<br/>answers"| adr["<b>Decisions</b><br/>architecture/<br/>decisions/"]
     ideas["<b>Ideas, proposals</b><br/>Team/"] -->|"a person decides"| adr
     adr -->|"bind"| code["<b>Code</b><br/>git/"]
+    %% GitHub's zoom buttons cover the bottom-right corner: a blank box keeps it free
+    code ~~~ room["#nbsp;"]
+    style room fill:none,stroke:none
 
     classDef stage fill:#ffffff,stroke:#c73a52,stroke-width:2px,color:#2c2d2f
     classDef open fill:#f4f4f4,stroke:#2c2d2f,stroke-width:1px,color:#2c2d2f

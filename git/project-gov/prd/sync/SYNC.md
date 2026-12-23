@@ -9,6 +9,9 @@ flowchart LR
     mirror -->|"git diff"| ids["<b>Changed ids</b><br/>FR-001, OI-002…"]
     ids -->|"impact.py"| sheet["<b>Worksheet</b><br/>one question<br/>per id"]
     sheet -->|"people answer"| adr["<b>ADRs</b><br/>the law"]
+    %% GitHub's zoom buttons cover the bottom-right corner: a blank box keeps it free
+    adr ~~~ room["#nbsp;"]
+    style room fill:none,stroke:none
 
     classDef stage fill:#ffffff,stroke:#c73a52,stroke-width:2px,color:#2c2d2f
     classDef open fill:#f4f4f4,stroke:#2c2d2f,stroke-width:1px,color:#2c2d2f

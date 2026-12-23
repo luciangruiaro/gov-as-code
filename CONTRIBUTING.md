@@ -76,6 +76,9 @@ If you changed Hello World, run its own checks too:
 - Give each thing one name, and use it everywhere.
 - Put a command in a block of its own, and say what it prints when it works.
 - Give every picture alt text that says what it shows, and put the facts in the text too.
+- Keep the bottom-right corner of a Mermaid diagram empty: GitHub lays its zoom buttons over it.
+  Where the last box would sit there, put a blank one after it, as the diagram in
+  [the sync's page](git/project-gov/prd/sync/SYNC.md) does.
 
 ## Change a drawing
 

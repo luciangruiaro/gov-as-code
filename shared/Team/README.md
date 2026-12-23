@@ -24,6 +24,9 @@ flowchart LR
     proposal --> decision{"A person<br/>decides"}
     decision -->|"approved"| adr["ADR, PRD change,<br/>ticket or plan"]
     decision -->|"rejected"| kept["Kept, with<br/>the reason"]
+    %% GitHub's zoom buttons cover the bottom-right corner: a blank box keeps it free
+    kept ~~~ room["#nbsp;"]
+    style room fill:none,stroke:none
 
     classDef stage fill:#ffffff,stroke:#c73a52,stroke-width:2px,color:#2c2d2f
     classDef open fill:#f4f4f4,stroke:#2c2d2f,stroke-width:1px,color:#2c2d2f

@@ -8,7 +8,7 @@ the map of the whole workspace.
 lives where, who writes it and how it flows.
 
 ```mermaid
-flowchart TB
+flowchart BT
     gov["<b>project-gov</b><br/>requirements, decisions, rules, skills, the map"]
     subgraph product["Product repositories"]
         direction LR
