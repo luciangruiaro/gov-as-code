@@ -99,21 +99,7 @@ the decisions that it touches.
 
 A client changes one sentence in Word. This is how the change reaches the code:
 
-```mermaid
-flowchart LR
-    prd["<b>Requirements</b><br/>in Word, where<br/>the client works"] -->|"sync.py"| mirror["<b>Mirror</b><br/>Markdown in Git,<br/>so a change is a diff"]
-    mirror -->|"impact.py"| sheet["<b>Worksheet</b><br/>the decisions<br/>the change touches"]
-    sheet -->|"a person<br/>answers"| adr["<b>Decisions</b><br/>records (ADRs)<br/>that bind"]
-    adr -->|"people and agents<br/>build inside them"| code["<b>Code</b><br/>the product<br/>repositories"]
-    code -->|"feedback, reviews, the daily digest"| prd
-
-    classDef stage fill:#ffffff,stroke:#c73a52,stroke-width:2px,color:#2c2d2f
-    classDef open fill:#f4f4f4,stroke:#2c2d2f,stroke-width:1px,color:#2c2d2f
-    classDef aside fill:#ffffff,stroke:#1cb9c8,stroke-width:2px,color:#2c2d2f
-    class adr stage
-    class prd,code open
-    class mirror,sheet aside
-```
+![The loop, in five numbered steps. 1: sync.py mirrors the requirement that the client changed in Word into Git, where the difference shows the new words. 2: impact.py lists the three decisions that cite it. 3: a person answers, and the decisions change. 4: people and agents build inside them, and reviews check the code against them. 5: feedback, reviews and the daily digest start the next round](docs/images/requirement-loop.svg)
 
 1. **The requirements stay in Word.** A script mirrors them into Markdown, so Git shows
    exactly what changed.
@@ -125,6 +111,9 @@ flowchart LR
    every time becomes a check.
 5. **What the team learns starts the next round:** feedback from users, reviews, and a daily
    digest of what moved.
+
+The drawing follows one change to the sample product. Make it yourself in
+[the walkthrough](docs/walkthrough.md#7-change-the-requirement).
 
 ## Does it fit your project?
 
